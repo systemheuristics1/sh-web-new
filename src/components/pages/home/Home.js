@@ -1,5 +1,18 @@
-import HomeMain from "@/components/website/home/HomeMain";
+import HomeHero from "@/components/website/home/home-hero/HomeHero";
+import HomeClients from "@/components/website/home/home-clients/HomeClients";
+import HomeReview from "@/components/website/home/home-review/HomeReview";
+import HomeProblems from "@/components/website/home/home-problems/HomeProblems";
+import ServicesOffer from "@/components/website/services/services-offer/ServicesOffer";
+import shared from "@/components/website/home/home-shared.module.css";
 
 export default function Home() {
-  return <HomeMain />;
+  return (
+    <div className={shared.page}>
+      <HomeHero />
+      <HomeClients />
+      <HomeReview />
+      <HomeProblems />
+      <ServicesOffer />
+    </div>
+  );
 }

@@ -7,7 +7,7 @@
   align-items: center;
   text-decoration: none;
   font-family: var(--font-family-primary);
-  filter: drop-shadow(0 12px 28px rgba(0, 24, 48, 0.22));
+  filter: drop-shadow(0 12px 28px rgba(10, 20, 36, 0.22));
   transition: transform 0.2s ease;
 }
 
@@ -33,7 +33,7 @@
   overflow: hidden;
   white-space: nowrap;
   color: #ffffff;
-  background: #001830;
+  background: var(--color-dark);
   border-radius: 999px 0 0 999px;
   font-size: 15px;
   font-weight: var(--font-weight-bold);
@@ -69,8 +69,8 @@
   min-height: 64px;
   border-radius: 50%;
   background: var(--color-primary);
-  color: #ffffff;
-  box-shadow: 0 8px 20px rgba(0, 179, 255, 0.35);
+  color: var(--color-on-primary);
+  box-shadow: 0 8px 20px rgba(19, 41, 75, 0.3);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 

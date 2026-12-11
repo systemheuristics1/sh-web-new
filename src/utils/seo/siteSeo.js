@@ -278,7 +278,6 @@ export const SITE_NAV_LINKS = [
   { name: "Projects", path: "/projects" },
   { name: "Healthcare Projects", path: "/projects?industry=healthcare" },
   { name: "Construction Projects", path: "/projects?industry=construction" },
-  { name: "Careers", path: "/careers" },
   { name: "Contact", path: "/contact" },
   { name: "Privacy Policy", path: "/privacy-policy" },
   { name: "Terms and Conditions", path: "/terms-and-conditions" },

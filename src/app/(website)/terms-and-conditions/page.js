@@ -1,4 +1,3 @@
-import TermsAndConditions from "@/components/pages/legal/TermsAndConditions";
 import JsonLd from "@/utils/seo/JsonLd";
 import { breadcrumbSchema, webPageSchema } from "@/utils/seo/schemas";
 import { buildPageMetadata } from "@/utils/seo/siteSeo";
@@ -27,7 +26,6 @@ export default function TermsAndConditionsPage() {
           ]),
         ]}
       />
-      <TermsAndConditions />
     </>
   );
 }

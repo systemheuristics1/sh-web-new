@@ -94,7 +94,7 @@ export function siteNavigationSchema() {
     "@id": `${SITE_URL}/#sitenavigation`,
     name: `${SITE_NAME} primary navigation`,
     itemListElement: SITE_NAV_LINKS.filter((link) =>
-      ["/", "/about", "/case-studies", "/projects", "/careers", "/contact"].includes(
+      ["/", "/about", "/case-studies", "/projects", "/contact"].includes(
         link.path.split("?")[0],
       ),
     ).map((link, index) => ({
@@ -152,47 +152,6 @@ export function webPageSchema({
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-US",
-  };
-}
-
-export function jobPostingSchema(job) {
-  if (!job) return null;
-
-  const description =
-    job.shortDescription ||
-    job.description ||
-    `Join System Heuristics as a ${job.title}.`;
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "JobPosting",
-    title: job.title,
-    description,
-    identifier: {
-      "@type": "PropertyValue",
-      name: SITE_NAME,
-      value: job.slug,
-    },
-    datePosted: job.datePosted || undefined,
-    employmentType: job.employmentType || "FULL_TIME",
-    hiringOrganization: {
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      sameAs: SITE_URL,
-    },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: job.location || "Remote",
-        addressCountry: "PK",
-      },
-    },
-    jobLocationType: job.workMode?.toLowerCase().includes("remote")
-      ? "TELECOMMUTE"
-      : undefined,
-    url: absoluteUrl(`/careers/${job.slug}`),
-    directApply: true,
   };
 }
 

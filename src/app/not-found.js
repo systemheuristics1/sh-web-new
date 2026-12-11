@@ -1,7 +1,6 @@
+import DotField from "@/components/ui/dot-field/DotField";
 import Navbar from "@/utils/navbar/Navbar";
 import Footer from "@/utils/footer/Footer";
-import FloatingCta from "@/utils/floating-cta/FloatingCta";
-import NotFoundView from "@/components/website/not-found/NotFound";
 
 export const metadata = {
   title: "Page Not Found",
@@ -16,12 +15,10 @@ export const metadata = {
 export default function NotFound() {
   return (
     <>
+      <DotField />
       <Navbar />
-      <main id="main-content">
-        <NotFoundView />
-      </main>
+      <main id="main-content" />
       <Footer />
-      <FloatingCta />
     </>
   );
 }

@@ -1,4 +1,3 @@
-import Projects from "@/components/pages/projects/Projects";
 import JsonLd from "@/utils/seo/JsonLd";
 import { breadcrumbSchema, webPageSchema } from "@/utils/seo/schemas";
 import { buildPageMetadata, PRIMARY_KEYWORDS } from "@/utils/seo/siteSeo";
@@ -17,9 +16,7 @@ export const metadata = buildPageMetadata({
   ],
 });
 
-export default async function ProjectsPage({ searchParams }) {
-  const params = await searchParams;
-
+export default function ProjectsPage() {
   return (
     <>
       <JsonLd
@@ -36,7 +33,6 @@ export default async function ProjectsPage({ searchParams }) {
           ]),
         ]}
       />
-      <Projects industryParam={params?.industry} />
     </>
   );
 }

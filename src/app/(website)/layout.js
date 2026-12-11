@@ -1,6 +1,6 @@
+import DotField from "@/components/ui/dot-field/DotField";
 import Navbar from "@/utils/navbar/Navbar";
 import Footer from "@/utils/footer/Footer";
-import FloatingCta from "@/utils/floating-cta/FloatingCta";
 import { DEFAULT_DESCRIPTION, SITE_NAME } from "@/utils/seo/siteSeo";
 
 export const metadata = {
@@ -17,10 +17,10 @@ export default function WebsiteLayout({ children }) {
       <a href="#main-content" className="sr-only">
         Skip to main content
       </a>
+      <DotField />
       <Navbar />
       <main id="main-content">{children}</main>
       <Footer />
-      <FloatingCta />
     </>
   );
 }

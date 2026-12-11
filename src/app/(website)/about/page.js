@@ -1,4 +1,3 @@
-import About from "@/components/pages/about/About";
 import JsonLd from "@/utils/seo/JsonLd";
 import { breadcrumbSchema, webPageSchema } from "@/utils/seo/schemas";
 import { buildPageMetadata, PRIMARY_KEYWORDS } from "@/utils/seo/siteSeo";
@@ -32,7 +31,6 @@ export default function AboutPage() {
           ]),
         ]}
       />
-      <About />
     </>
   );
 }

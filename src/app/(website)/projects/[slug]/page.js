@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import ProjectDetailMain from "@/components/website/projects/project-detail/ProjectDetailMain";
 import {
   getAllProjectsIncludingPrivate,
   getProjectBySlug,
@@ -74,7 +73,6 @@ export default async function ProjectDetailsPage({ params }) {
           creativeWorkSchema(project),
         ]}
       />
-      <ProjectDetailMain project={project} />
     </>
   );
 }

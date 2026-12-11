@@ -1,0 +1,40 @@
+.pending {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Sideways entrances */
+.pending.fromLeft,
+.pending.fromRight {
+  transition:
+    opacity 0.9s ease,
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pending.fromLeft {
+  transform: translateX(-120px);
+}
+
+.pending.fromRight {
+  transform: translateX(120px);
+}
+
+.pending.in {
+  opacity: 1;
+  transform: none;
+}
+
+.d2 {
+  transition-delay: 0.1s;
+}
+
+.d3 {
+  transition-delay: 0.2s;
+}
+
+.d4 {
+  transition-delay: 0.3s;
+}

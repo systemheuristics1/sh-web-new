@@ -1,139 +1,61 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import { HomeData } from "@/data/pages/home/HomeData";
-import { PrimaryButton, SecondaryButton } from "@/utils/buttons";
+import { HomeLandingData } from "@/data/pages/home/HomeLandingData";
+import Eyebrow from "@/components/ui/eyebrow/Eyebrow";
+import PillButton from "@/components/ui/pill-button/PillButton";
+import shared from "../home-shared.module.css";
+import RotatingWord from "./RotatingWord";
 import styles from "./home-hero.module.css";
 
 export default function HomeHero() {
-  const { hero } = HomeData;
-  const media = hero.media || [];
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    if (media.length < 2) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return undefined;
-    }
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % media.length);
-    }, 3500);
-
-    return () => window.clearInterval(timer);
-  }, [media.length]);
-
-  const activeMedia = media[activeIndex] || media[0];
+  const { hero } = HomeLandingData;
 
   return (
-    <section className={styles.hero} aria-labelledby="home-hero-heading">
-      <div className={styles.split}>
-        <div className={styles.copyPanel}>
-          <div className={styles.copyInner}>
-            <div className={styles.eyebrowRow}>
-              <span className={styles.eyebrowMark} aria-hidden="true" />
-              <p className={styles.eyebrow}>{hero.eyebrow}</p>
-            </div>
+    <section id="top" className={styles.hero}>
+      <div className={styles.mesh} aria-hidden="true">
+        <i className={styles.b1} />
+        <i className={styles.b2} />
+        <i className={styles.b3} />
+      </div>
 
-            <h1 id="home-hero-heading" className={styles.heading}>
-              {hero.heading}
-            </h1>
+      <div className={`${shared.wrap} ${styles.inner}`}>
+        <div className={styles.hc}>
+          <Eyebrow className={styles.ld} style={{ animationDelay: ".05s" }}>
+            {hero.eyebrow}
+          </Eyebrow>
 
-            <p className={styles.description}>{hero.description}</p>
-            <p className={styles.supporting}>{hero.supporting}</p>
+          <h1 className={`${styles.h1} ${styles.ld}`} style={{ animationDelay: ".15s" }}>
+            <span className="sr-only">{hero.srHeading}</span>
+            <span aria-hidden="true" className={styles.block}>
+              <span className={styles.block}>
+                <span className={styles.lt}>{hero.headingLead}</span>{" "}
+                <RotatingWord words={hero.rotatingWords} className={styles.rot} />
+              </span>
+              <span className={styles.block}>{hero.headingTail}</span>
+            </span>
+          </h1>
 
-            {hero.proofPoints?.length ? (
-              <ul className={styles.proofList}>
-                {hero.proofPoints.map((point) => (
-                  <li key={point} className={styles.proofItem}>
-                    <span className={styles.proofCheck} aria-hidden="true">
-                      <svg viewBox="0 0 16 16" fill="none">
-                        <path
-                          d="M3.5 8.5 6.5 11.5 12.5 4.5"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+          <p className={`${shared.muted} ${styles.lead} ${styles.ld}`} style={{ animationDelay: ".3s" }}>
+            {hero.description}
+          </p>
 
-            <div className={styles.actions}>
-              <PrimaryButton
-                text={hero.primaryCta.label}
-                href={hero.primaryCta.href}
-                height={48}
-              />
-              <SecondaryButton
-                text={hero.secondaryCta.label}
-                href={hero.secondaryCta.href}
-                height={48}
-                className={styles.ctaPulse}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.mediaPanel}>
-          <div className={styles.diagonal} aria-hidden="true" />
-
-          <div className={styles.mediaStage}>
-            {media.map((item, index) => (
-              <div
-                key={item.src}
-                className={`${styles.mediaSlide} ${
-                  index === activeIndex ? styles.mediaSlideActive : ""
-                }`}
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  priority={index === 0}
-                  fetchPriority={index === 0 ? "high" : "auto"}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  quality={index === 0 ? 72 : 65}
-                  sizes="(max-width: 900px) 100vw, 52vw"
-                  className={styles.mediaImage}
-                />
+          <div className={`${styles.ctaRow} ${styles.ld}`} style={{ animationDelay: ".42s" }}>
+            <div className={styles.bw}>
+              <div className={styles.doodle} aria-hidden="true">
+                <svg className={styles.ln} viewBox="0 0 90 100">
+                  <path
+                    className={styles.dl}
+                    pathLength="1"
+                    d="M80 79 C 60 86, 38 84, 31 71 C 25 59, 40 51, 46 61 C 52 72, 30 76, 22 62 C 13 46, 28 28, 73 24"
+                  />
+                </svg>
+                <svg className={styles.ah} viewBox="0 0 14 20">
+                  <path d="M2.5 1.5 C 5.5 4.5, 8.5 7.2, 12 10 C 8.5 12.6, 5.5 15.4, 2.5 18.5" />
+                </svg>
               </div>
-            ))}
-
-            <div className={styles.mediaShade} aria-hidden="true" />
-            <div className={styles.mediaGrain} aria-hidden="true" />
-
-            <div className={styles.mediaCaption}>
-              <span className={styles.mediaLive} aria-hidden="true" />
-              <span>{activeMedia?.label}</span>
+              <PillButton href={hero.cta.href} size="lg" prefetch={false} className={styles.hit}>
+                {hero.cta.label}
+              </PillButton>
             </div>
-
-            <div className={styles.mediaStats} aria-hidden="true">
-              <div className={styles.statCard}>
-                <span className={styles.statValue}>2x</span>
-                <span className={styles.statLabel}>Faster follow-ups</span>
-              </div>
-              <div className={styles.statCard}>
-                <span className={styles.statValue}>24/7</span>
-                <span className={styles.statLabel}>Agents that work</span>
-              </div>
-            </div>
-
-            <div className={styles.mediaDots} aria-hidden="true">
-              {media.map((item, index) => (
-                <span
-                  key={item.src}
-                  className={`${styles.mediaDot} ${
-                    index === activeIndex ? styles.mediaDotActive : ""
-                  }`}
-                />
-              ))}
-            </div>
+            <div className={`${shared.muted} ${styles.note}`}>{hero.note}</div>
           </div>
         </div>
       </div>

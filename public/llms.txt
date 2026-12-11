@@ -18,7 +18,6 @@ AI crawlers and agents (including ChatGPT, Claude, Cursor, Google AI / Gemini, G
 - [About](https://systemheuristics.com/about)
 - [Case Studies](https://systemheuristics.com/case-studies)
 - [Projects](https://systemheuristics.com/projects)
-- [Careers](https://systemheuristics.com/careers)
 - [Contact](https://systemheuristics.com/contact)
 - [Privacy Policy](https://systemheuristics.com/privacy-policy)
 - [Terms and Conditions](https://systemheuristics.com/terms-and-conditions)

@@ -1,4 +1,4 @@
-import { Quicksand } from "next/font/google";
+import { Inter, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { ConfigProvider } from "antd";
@@ -17,11 +17,27 @@ import {
   SITE_URL,
 } from "@/utils/seo/siteSeo";
 
-const quicksand = Quicksand({
+/* Body */
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-quicksand",
+  variable: "--font-inter",
+});
+
+/* Display / headings */
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jakarta",
+});
+
+/* Italic accent words */
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-instrument",
 });
 
 export const metadata = {
@@ -114,7 +130,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${quicksand.variable} ${quicksand.className}`}
+      className={`${inter.variable} ${jakarta.variable} ${instrumentSerif.variable}`}
       style={cssVariables}
     >
       <body>
@@ -132,6 +148,14 @@ export default function RootLayout({ children }) {
               token: {
                 fontFamily: fonts.primary,
                 colorPrimary: colors.primary,
+                colorText: colors.text,
+                colorTextSecondary: colors.muted,
+                colorBorder: colors.border,
+                colorBgLayout: colors.bg,
+                colorSuccess: colors.success,
+                colorWarning: colors.warning,
+                colorError: colors.danger,
+                colorInfo: colors.info,
               },
             }}
           >

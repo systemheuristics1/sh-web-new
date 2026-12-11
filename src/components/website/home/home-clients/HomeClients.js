@@ -1,82 +1,59 @@
 import Image from "next/image";
-import { HomeData } from "@/data/pages/home/HomeData";
+import { HomeLandingData } from "@/data/pages/home/HomeLandingData";
+import Eyebrow from "@/components/ui/eyebrow/Eyebrow";
+import Reveal from "@/components/ui/reveal/Reveal";
 import shared from "../home-shared.module.css";
 import styles from "./home-clients.module.css";
 
-function LogoRow({ items, direction }) {
-  const rowClass =
-    direction === "left" ? styles.rowLeft : styles.rowRight;
-
+function LogoSet({ logos, hidden = false }) {
   return (
-    <div className={`${styles.row} ${rowClass}`}>
-      <div className={styles.rowTrack}>
-        {[0, 1].map((copy) => (
-          <div key={copy} className={styles.rowItems}>
-            {items.map((client) => (
-              <a
-                key={`${client.name}-${copy}`}
-                href={client.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.logoCard}
-                aria-label={`Open ${client.name} website`}
-              >
-                <Image
-                  src={client.logo}
-                  alt=""
-                  width={140}
-                  height={48}
-                  className={styles.logo}
-                />
-                <span className={styles.logoName}>{client.name}</span>
-                <span className={styles.tooltip} role="tooltip">
-                  <svg
-                    className={styles.tooltipIcon}
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.5 3.5H4.2A1.7 1.7 0 0 0 2.5 5.2v6.6A1.7 1.7 0 0 0 4.2 13.5h6.6a1.7 1.7 0 0 0 1.7-1.7V9.5M9.5 2.5H13.5V6.5M7.5 8.5 13.5 2.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  Open Website
-                </span>
-              </a>
-            ))}
+    <div className={styles.set} aria-hidden={hidden || undefined}>
+      {logos.map((client) => (
+        <div key={client.name} className={styles.item}>
+          <div className={styles.slot}>
+            <div className={styles.logo}>
+              <Image
+                src={client.logo}
+                alt={hidden ? "" : client.name}
+                fill
+                sizes="210px"
+                className={styles.img}
+              />
+            </div>
           </div>
-        ))}
-      </div>
+          <div className={`${shared.muted} ${styles.cap}`}>{client.caption}</div>
+        </div>
+      ))}
     </div>
   );
 }
 
 export default function HomeClients() {
-  const { clients } = HomeData;
+  const { clients } = HomeLandingData;
 
   return (
-    <section
-      className={`${shared.section} ${shared.sectionAlt} ${styles.section}`}
-      aria-labelledby="home-clients-heading"
-    >
-      <div className={styles.glow} aria-hidden="true" />
-      <div className={shared.inner}>
-        <div className={`${shared.header} ${styles.header}`}>
-          <p className={shared.eyebrow}>{clients.eyebrow}</p>
-          <h2 id="home-clients-heading" className={styles.heading}>
-            {clients.heading}
-          </h2>
-          <p className={shared.description}>{clients.description}</p>
+    <section className={`${shared.wrap} ${styles.clients}`}>
+      <Reveal className={styles.box}>
+        <Eyebrow>{clients.eyebrow}</Eyebrow>
+
+        {/* Two identical sets slide left forever; pauses on hover */}
+        <div className={styles.marquee} aria-label="Clients">
+          <div className={styles.track}>
+            <LogoSet logos={clients.logos} />
+            <LogoSet logos={clients.logos} hidden />
+          </div>
         </div>
 
-        <div className={styles.marqueeWrap}>
-          <LogoRow items={clients.items} direction="left" />
-        </div>
-      </div>
+        <figure className={styles.quote}>
+          <span className={styles.qm} aria-hidden="true">
+            &ldquo;
+          </span>
+          <blockquote className={styles.qt}>
+            {clients.quote.text}{" "}
+            <figcaption className={styles.author}>{clients.quote.author}</figcaption>
+          </blockquote>
+        </figure>
+      </Reveal>
     </section>
   );
 }

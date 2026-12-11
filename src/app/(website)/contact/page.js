@@ -1,4 +1,3 @@
-import Contact from "@/components/pages/contact/Contact";
 import JsonLd from "@/utils/seo/JsonLd";
 import { breadcrumbSchema, webPageSchema } from "@/utils/seo/schemas";
 import { buildPageMetadata, PRIMARY_KEYWORDS } from "@/utils/seo/siteSeo";
@@ -33,7 +32,6 @@ export default function ContactPage() {
           ]),
         ]}
       />
-      <Contact />
     </>
   );
 }

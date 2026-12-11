@@ -1,11 +1,6 @@
 import Home from "@/components/pages/home/Home";
-import { HomeData } from "@/data/pages/home/HomeData";
 import JsonLd from "@/utils/seo/JsonLd";
-import {
-  breadcrumbSchema,
-  faqPageSchema,
-  webPageSchema,
-} from "@/utils/seo/schemas";
+import { breadcrumbSchema, webPageSchema } from "@/utils/seo/schemas";
 import { buildPageMetadata, PRIMARY_KEYWORDS } from "@/utils/seo/siteSeo";
 
 export const metadata = buildPageMetadata({
@@ -22,8 +17,6 @@ export const metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  const faqItems = HomeData?.faq?.items || [];
-
   return (
     <>
       <JsonLd
@@ -35,7 +28,6 @@ export default function HomePage() {
             type: "WebPage",
           }),
           breadcrumbSchema([{ name: "Home", path: "/" }]),
-          faqPageSchema(faqItems),
         ]}
       />
       <Home />

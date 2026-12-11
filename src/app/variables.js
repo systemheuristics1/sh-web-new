@@ -2,10 +2,11 @@
    Design tokens
 ========================= */
 
+/* Loaded with next/font in app/layout.js */
 export const fonts = {
-  primary: '"Quicksand", sans-serif',
-  secondary: '"Arial", sans-serif',
-  tertiary: '"Times New Roman", serif',
+  primary: 'var(--font-inter), Inter, system-ui, sans-serif',
+  display: 'var(--font-jakarta), "Plus Jakarta Sans", Inter, sans-serif',
+  serif: 'var(--font-instrument), "Instrument Serif", Georgia, serif',
 };
 
 export const fontSize = {
@@ -48,23 +49,53 @@ export const layout = {
   boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.1)",
 };
 
+/* Theme 11C — Sapphire & Saffron (light). Mirrors the CSS variables in
+   globals.css; use these only where JS needs a value (e.g. Ant Design). */
 export const colors = {
-  primary: "#00b3ff",
-  primaryHover: "#0092d0",
-  primaryLight: "#daedff",
-  primaryLightHover: "#b3d9ff",
+  bg: "#F7F5F0",
+  surface: "#FFFFFF",
+  tint: "#EDEFF4",
+  border: "#DEDCD4",
+  text: "#0B1B2E",
+  muted: "#5A6577",
+  primary: "#13294B",
+  primaryHover: "#0B1B2E",
+  onPrimary: "#FFFFFF",
+  accent: "#F2B705",
 
-  text: "#00213a",
-  secondary: "#8f9eae",
-  secondaryLight: "#737e8a",
+  success: "#1E8E5A",
+  warning: "#C77A0A",
+  danger: "#C93A3A",
+  info: "#2A6FD6",
 
-  success: "#28a745",
-  danger: "#dc3545",
-  warning: "#ffc107",
-  info: "#17a2b8",
+  dark: "#0A1424",
+};
 
-  light: "#daedff",
-  dark: "#001830",
+/* Theme 11C — dark mode, applied via [data-theme="dark"] in globals.css */
+export const darkColors = {
+  bg: "#0A1424",
+  surface: "#101D33",
+  tint: "#172742",
+  border: "rgba(242, 183, 5, 0.18)",
+  text: "#F3F1EA",
+  muted: "#A3A9BC",
+  primary: "#F2B705",
+  primaryHover: "#F7CA3A",
+  onPrimary: "#0A1424",
+  accent: "#F7CA3A",
+};
+
+export const primaryScale = {
+  50: "#F3F4F6",
+  100: "#E3E5E9",
+  200: "#C2C7D0",
+  300: "#97A1B0",
+  400: "#637288",
+  500: "#344764",
+  600: "#13294B",
+  700: "#0F213C",
+  800: "#0B192D",
+  900: "#081120",
 };
 
 export const cursor = {
@@ -72,18 +103,12 @@ export const cursor = {
   hover: 'url("/images/pages/cursor/cursor-hover.png") 8 8, auto',
 };
 
-/** Apply once on :root / <html> — do not redeclare in components */
+/** Apply once on :root / <html> — do not redeclare in components.
+ *  Colour variables are defined in globals.css (:root + [data-theme="dark"]). */
 export const cssVariables = {
-  "--color-primary": colors.primary,
-  "--color-primary-hover": colors.primaryHover,
-  "--color-primary-light": colors.primaryLight,
-  "--color-primary-light-hover": colors.primaryLightHover,
-  "--color-text": colors.text,
-  "--color-secondary": colors.secondary,
-  "--color-secondary-light": colors.secondaryLight,
-  "--color-dark": colors.dark,
-  "--color-light": colors.light,
   "--font-family-primary": fonts.primary,
+  "--font-display": fonts.display,
+  "--font-serif": fonts.serif,
   "--font-size-xxs": fontSize.xxs,
   "--font-size-xs": fontSize.xs,
   "--font-size-sm": fontSize.sm,

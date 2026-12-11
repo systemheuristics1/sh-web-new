@@ -1,5 +1,6 @@
 import { getProjects } from "@/data/pages/projects/ProjectsData";
-import { CareersData } from "@/data/pages/careers/CareersData";
+import { getServices } from "@/data/pages/services/ServicesData";
+import { getIndustries } from "@/data/pages/industries/IndustriesData";
 import { SITE_URL } from "@/utils/seo/siteSeo";
 
 export default function sitemap() {
@@ -20,7 +21,12 @@ export default function sitemap() {
       priority: 0.85,
       changeFrequency: "weekly",
     },
-    { path: "/careers", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/industries", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/tech-review", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/how-it-works", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/ownership-security", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.85, changeFrequency: "monthly" },
     { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
     {
@@ -38,15 +44,24 @@ export default function sitemap() {
       changeFrequency: "monthly",
     }));
 
-  const careerRoutes = (CareersData.jobs || [])
-    .filter((job) => job.active !== false && job.slug)
-    .map((job) => ({
-      path: `/careers/${job.slug}`,
-      priority: 0.6,
-      changeFrequency: "weekly",
-    }));
+  const serviceRoutes = getServices().map((item) => ({
+    path: `/services/${item.slug}`,
+    priority: 0.8,
+    changeFrequency: "monthly",
+  }));
 
-  return [...staticRoutes, ...projectRoutes, ...careerRoutes].map((route) => ({
+  const industryRoutes = getIndustries().map((item) => ({
+    path: `/industries/${item.slug}`,
+    priority: 0.8,
+    changeFrequency: "monthly",
+  }));
+
+  return [
+    ...staticRoutes,
+    ...projectRoutes,
+    ...serviceRoutes,
+    ...industryRoutes,
+  ].map((route) => ({
     url: `${SITE_URL}${route.path === "/" ? "" : route.path}`,
     lastModified: now,
     changeFrequency: route.changeFrequency,

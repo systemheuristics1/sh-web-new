@@ -99,7 +99,7 @@ export const careersJobs = [
       "Familiarity with cloud AI platforms (AWS SageMaker, Azure ML, GCP AI Platform)",
       "Knowledge of deep learning, NLP, or computer vision techniques",
       "Hands-on experience with Docker and Kubernetes",
-      "Exposure to Agile/Scrum methodologies",
+      "Exposure to Agile/Scrum methodologies",//221 q                                                                                                                                                                                                                                                                                                                                 
     ],
     personalAttributes:
       "An analytical thinker who is passionate about AI, enjoys solving complex problems, and communicates effectively with cross-functional teams.",

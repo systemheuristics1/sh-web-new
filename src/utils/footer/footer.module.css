@@ -51,7 +51,7 @@
 }
 
 .brand:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -65,11 +65,10 @@
   height: 36px;
 }
 
+/* Fixed width + auto height keeps the logo's aspect ratio (it isn't square) */
 .logo {
-  width: auto !important;
+  width: 30px !important;
   height: auto !important;
-  max-width: 100%;
-  max-height: 100%;
   object-fit: contain;
   /* Logo art is dark; invert for contrast on dark footer */
   filter: brightness(0) invert(1);
@@ -92,7 +91,7 @@
 
 .description {
   margin: 0;
-  color: var(--color-secondary);
+  color: var(--color-dark-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
   line-height: 1.65;
@@ -115,9 +114,9 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius);
-  border: 1px solid rgba(143, 158, 174, 0.35);
+  border: 1px solid rgba(163, 169, 188, 0.3);
   background: rgba(255, 255, 255, 0.04);
-  color: var(--color-secondary);
+  color: var(--color-dark-muted);
   text-decoration: none;
   transition:
     color 0.2s ease,
@@ -127,16 +126,16 @@
 }
 
 .contactLink:hover {
-  color: var(--color-primary);
-  border-color: rgba(0, 179, 255, 0.55);
-  background: rgba(0, 179, 255, 0.1);
+  color: var(--color-accent);
+  border-color: rgba(242, 183, 5, 0.55);
+  background: rgba(242, 183, 5, 0.1);
   transform: translateY(-1px);
 }
 
 .contactLink:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .contactIcon {
@@ -169,7 +168,7 @@
 
 .link {
   display: inline-flex;
-  color: var(--color-secondary);
+  color: var(--color-dark-muted);
   text-decoration: none;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
@@ -178,15 +177,15 @@
 }
 
 .link:hover {
-  color: var(--color-primary);
+  color: var(--color-accent);
   transform: translateX(2px);
 }
 
 .link:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .bottom {
@@ -196,12 +195,12 @@
   gap: 16px 24px;
   margin-top: 48px;
   padding-top: 22px;
-  border-top: 1px solid rgba(143, 158, 174, 0.22);
+  border-top: 1px solid rgba(242, 183, 5, 0.18);
 }
 
 .copyright {
   margin: 0;
-  color: var(--color-secondary-light);
+  color: var(--color-dark-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-regular);
   line-height: 1.5;
@@ -218,7 +217,7 @@
 }
 
 .legalLink {
-  color: var(--color-secondary);
+  color: var(--color-dark-muted);
   text-decoration: none;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-regular);
@@ -226,14 +225,14 @@
 }
 
 .legalLink:hover {
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .legalLink:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 @media (max-width: 1100px) {
