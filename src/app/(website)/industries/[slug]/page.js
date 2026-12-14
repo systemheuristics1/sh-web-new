@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import IndustryDetail from "@/components/pages/industries/IndustryDetail";
 import {
   getIndustries,
   getIndustryBySlug,
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }) {
 
   return buildPageMetadata({
     title: `${item.title} Software & Automation`,
-    description: `${item.title} software, AI automation, and integrations from System Heuristics.`,
+    description: item.description,
     path: `/industries/${item.slug}`,
     keywords: [...PRIMARY_KEYWORDS, item.title, "industry software"],
   });
@@ -45,7 +46,7 @@ export default async function IndustryDetailPage({ params }) {
           webPageSchema({
             path: `/industries/${item.slug}`,
             name: item.title,
-            description: `${item.title} software, AI automation, and integrations from System Heuristics.`,
+            description: item.description,
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -54,6 +55,7 @@ export default async function IndustryDetailPage({ params }) {
           ]),
         ]}
       />
+      <IndustryDetail industry={item} />
     </>
   );
 }

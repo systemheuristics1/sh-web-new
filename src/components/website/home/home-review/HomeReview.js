@@ -29,7 +29,7 @@ export default function HomeReview() {
 
   return (
     <section id="review" className={`${shared.wrap} ${shared.sec}`}>
-      <Reveal className={`${shared.head} ${shared.headCenter}`}>
+      <Reveal stagger className={`${shared.head} ${shared.headCenter}`}>
         <Eyebrow>{review.eyebrow}</Eyebrow>
         <h2 className={shared.h2}>
           {review.headingLead}{" "}
@@ -38,7 +38,7 @@ export default function HomeReview() {
         <p className={`${shared.muted} ${styles.sub}`}>{review.description}</p>
       </Reveal>
 
-      <Reveal className={styles.trv}>
+      <Reveal from="zoom" className={styles.trv}>
         <TiltCard
           className={styles.win}
           activeClassName={styles.tilting}

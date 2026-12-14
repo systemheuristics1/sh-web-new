@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import ServiceDetail from "@/components/pages/services/ServiceDetail";
 import {
   getServices,
   getServiceBySlug,
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }) {
 
   return buildPageMetadata({
     title: `${item.title} — Services`,
-    description: `${item.title} from System Heuristics: built, maintained, and owned by your business.`,
+    description: `${item.title} from System Heuristics: ${item.description}`,
     path: `/services/${item.slug}`,
     keywords: [...PRIMARY_KEYWORDS, item.title, "software services"],
   });
@@ -45,7 +46,7 @@ export default async function ServiceDetailPage({ params }) {
           webPageSchema({
             path: `/services/${item.slug}`,
             name: item.title,
-            description: `${item.title} from System Heuristics: built, maintained, and owned by your business.`,
+            description: `${item.title} from System Heuristics: ${item.description}`,
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -54,6 +55,7 @@ export default async function ServiceDetailPage({ params }) {
           ]),
         ]}
       />
+      <ServiceDetail service={item} />
     </>
   );
 }

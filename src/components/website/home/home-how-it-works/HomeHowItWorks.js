@@ -11,7 +11,7 @@ export default function HomeHowItWorks() {
   return (
     <section id="how" className={`${shared.wrap} ${shared.sec}`}>
       <div className={styles.how}>
-        <Reveal className={`${shared.head} ${styles.side}`}>
+        <Reveal stagger className={`${shared.head} ${styles.side}`}>
           <Eyebrow>{howItWorks.eyebrow}</Eyebrow>
           <h2 className={shared.h2}>
             {howItWorks.headingLead}{" "}
@@ -39,7 +39,7 @@ export default function HomeHowItWorks() {
         </HowTimeline>
       </div>
 
-      <Reveal className={styles.rev}>
+      <Reveal from="zoom" className={styles.rev}>
         <div className={styles.revCopy}>
           <Eyebrow>{howItWorks.review.eyebrow}</Eyebrow>
           <h3 className={styles.revTitle}>{howItWorks.review.title}</h3>

@@ -1,3 +1,4 @@
+import Industries from "@/components/pages/industries/Industries";
 import JsonLd from "@/utils/seo/JsonLd";
 import { breadcrumbSchema, webPageSchema } from "@/utils/seo/schemas";
 import { buildPageMetadata, PRIMARY_KEYWORDS } from "@/utils/seo/siteSeo";
@@ -32,6 +33,7 @@ export default function IndustriesPage() {
           ]),
         ]}
       />
+      <Industries />
     </>
   );
 }

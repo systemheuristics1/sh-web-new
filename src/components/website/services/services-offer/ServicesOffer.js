@@ -24,7 +24,7 @@ export default function ServicesOffer() {
 
   return (
     <section id="what" className={`${shared.wrap} ${shared.sec}`}>
-      <Reveal className={styles.head}>
+      <Reveal stagger className={styles.head}>
         <div className={styles.headMain}>
           <Eyebrow>{whatWeDo.eyebrow}</Eyebrow>
           <h2 className={`${shared.h2} ${styles.title}`}>

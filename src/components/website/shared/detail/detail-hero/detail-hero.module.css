@@ -1,0 +1,177 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 48px 72px;
+  align-items: center;
+  padding-top: clamp(40px, 5vw, 72px);
+}
+
+.copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Breadcrumb */
+.crumbs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: var(--color-border);
+}
+
+.crumbs a {
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.crumbs a:hover {
+  color: var(--color-primary);
+}
+
+.crumbs [aria-current] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.title {
+  font-size: clamp(40px, 5.2vw, 68px);
+  line-height: 1.04;
+}
+
+.lead {
+  margin: 0;
+  max-width: 560px;
+  font-size: 19px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 6px;
+}
+
+/* Photo with tinted panel and saffron disc, matching the home team section */
+.ph {
+  position: relative;
+  min-width: 0;
+  padding: 26px;
+}
+
+.ph::before {
+  content: "";
+  position: absolute;
+  inset: 0 40px 60px 0;
+  border-radius: 30px;
+  background: var(--color-tint);
+}
+
+.blob {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.photo {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--color-tint);
+  box-shadow: 0 30px 60px -30px rgba(11, 27, 46, 0.35);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  bottom: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Load-in */
+.ld {
+  animation: up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.l2 {
+  animation-delay: 0.08s;
+}
+
+.l3 {
+  animation-delay: 0.16s;
+}
+
+.l4 {
+  animation-delay: 0.24s;
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ph {
+    max-width: 620px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .ph {
+    padding: 16px;
+  }
+
+  .blob {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld {
+    animation: none;
+  }
+}

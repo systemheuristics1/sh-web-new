@@ -52,8 +52,7 @@ export const HomeLandingData = {
     eyebrow: "Start with a tech review",
     headingLead: "Your written plan in 5 working",
     headingAccent: "days.",
-    description:
-      "Yours to use with any team, whether or not we work together.",
+    description: "Yours to use with any team, whether or not we work together.",
     sample: {
       title: "Tech Review: Your Plan",
       badge: "Sample",
@@ -62,9 +61,16 @@ export const HomeLandingData = {
           title: "What to do, in order",
           type: "chips",
           rows: [
-            { label: "Customer portal slows down at busy times", value: "This week", hot: true },
+            {
+              label: "Customer portal slows down at busy times",
+              value: "This week",
+              hot: true,
+            },
             { label: "CRM and billing don't share data", value: "This month" },
-            { label: "Automate weekly intake paperwork", value: "This quarter" },
+            {
+              label: "Automate weekly intake paperwork",
+              value: "This quarter",
+            },
           ],
         },
         {
@@ -72,7 +78,11 @@ export const HomeLandingData = {
           type: "values",
           rows: [
             { label: "Backups", value: "Working, tested" },
-            { label: "Former contractors' access", value: "Needs attention", bad: true },
+            {
+              label: "Former contractors' access",
+              value: "Needs attention",
+              bad: true,
+            },
           ],
         },
         {
@@ -96,7 +106,8 @@ export const HomeLandingData = {
 
   problems: {
     eyebrow: "Sound familiar?",
-    headingLead: "Most small businesses outgrow their tech setup before they hire a",
+    headingLead:
+      "Most small businesses outgrow their tech setup before they hire a",
     headingHighlight: "CTO.",
     items: [
       {
@@ -155,6 +166,55 @@ export const HomeLandingData = {
         ],
       },
     ],
+  },
+
+  // Draft copy, adapted from AboutData / CaseStudiesData. Card titles and
+  // links come from IndustriesData (matched by slug).
+  industries: {
+    eyebrow: "Industries",
+    headingLead: "Different industries, similar",
+    headingAccent: "operational challenges.",
+    description:
+      "Every industry has different workflows, but the underlying problems are often the same: manual processes, disconnected systems, slow handoffs and poor visibility.",
+    linkLabel: "Explore",
+    items: [
+      {
+        slug: "healthcare",
+        caption: "Clinicians and care teams",
+        description:
+          "Connected administrative workflows, communication and operational systems for clinics, hospitals, and care teams.",
+        tags: [
+          "Administrative workflows",
+          "Communication",
+          "Scheduling",
+          "AI systems",
+        ],
+        image: {
+          src: "/images/pages/case-studies/healthcare.jpg",
+          alt: "Smiling doctor in a white coat standing outdoors",
+        },
+      },
+      {
+        slug: "construction",
+        caption: "Engineers and field crews",
+        description:
+          "Practical systems for sales, project operations, scheduling and reporting on active job sites.",
+        tags: [
+          "Sales",
+          "Project operations",
+          "Scheduling",
+          "Reporting & billing",
+        ],
+        image: {
+          src: "/images/pages/case-studies/construction.jpg",
+          alt: "Civil engineers and construction workers reviewing plans on site",
+        },
+      },
+    ],
+    note: {
+      text: "Don't see your industry? Our approach starts with understanding your workflow, not fitting your business into a predefined template.",
+      cta: { label: "Book a 15-minute intro", href: "/discovery-call" },
+    },
   },
 
   ownership: {
@@ -219,5 +279,94 @@ export const HomeLandingData = {
         "If your systems are in good shape, we'll tell you so",
       ],
     },
+  },
+
+  results: {
+    eyebrow: "Real results",
+    headingLead: "Built for teams of 5 to 20 that need things to",
+    headingAccent: "just work.",
+    labels: {
+      problem: "The problem",
+      solution: "What we did",
+      result: "The result",
+    },
+    items: [
+      {
+        industry: "Healthcare · Team of 5–10",
+        problem:
+          "Manual patient intake and scattered health data slowed doctors down.",
+        solution:
+          "Built an AI platform for patient intake, clinical summaries, and health goal tracking.",
+        result:
+          "Clinical summaries now generate automatically from patient questionnaires.",
+      },
+      {
+        industry: "Healthcare · Team of 10–15",
+        problem:
+          "Blood reports and patient data sat in separate places, with no clear insights.",
+        solution:
+          "Built one patient platform with AI blood-report analysis and secure doctor-patient chat.",
+        result:
+          "Patient records, report insights, and care plans now live together in one secure place.",
+      },
+      {
+        industry: "Hospitality · Team of 15–20",
+        problem:
+          "Manual WhatsApp bookings and complex pricing kept staff busy all day.",
+        solution:
+          "Built Lesta, an AI booking assistant on WhatsApp, synced with QuickBooks.",
+        result:
+          "Guests book 24/7 on WhatsApp, and every booking lands in QuickBooks automatically.",
+      },
+    ],
+  },
+
+  // "[Your name]" is a placeholder from the design: replace before launch.
+  team: {
+    eyebrow: "Who you're working with",
+    headingLead: "A dedicated, full-time team, not a rotating pool of",
+    headingAccent: "freelancers.",
+    description:
+      "Led directly by [Your name], our full-time engineering team is based in Lahore, Pakistan, and works directly with US small businesses every day.",
+    image: {
+      src: "/images/pages/home/team/team.jpg",
+      alt: "The System Heuristics engineering team working together at a shared table",
+      width: 1400,
+      height: 934,
+    },
+    items: [
+      {
+        icon: "clock",
+        title: "Daily overlap with US business hours",
+        description:
+          "Real-time Slack, Zoom, and phone availability during your morning and early afternoon.",
+      },
+      {
+        icon: "moon",
+        title: "Overnight progress",
+        description:
+          "Issues flagged at the end of your workday are often fixed and tested before you open your laptop the next morning.",
+      },
+      {
+        icon: "user",
+        title: "Direct senior access",
+        description:
+          "You talk directly to the people designing and maintaining your systems, with no account managers playing telephone.",
+      },
+    ],
+  },
+
+  // Answers come from FaqData (the /faq page), so each one is written once.
+  faq: {
+    eyebrow: "FAQ",
+    headingLead: "Straight",
+    headingAccent: "answers.",
+    questions: [
+      "Do we have to sign a long-term lock-in contract?",
+      "What if we just need someone to maintain our current software and fix bugs?",
+      "How do communication and time zones work day-to-day?",
+      "What happens if something critical breaks during US business hours?",
+      "We're not technical. How do we know we're not being overcharged or sold things we don't need?",
+    ],
   },
 };

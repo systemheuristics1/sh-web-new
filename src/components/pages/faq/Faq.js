@@ -1,6 +1,6 @@
 import FaqHero from "@/components/website/faq/faq-hero/FaqHero";
 import FaqBrowser from "@/components/website/faq/faq-browser/FaqBrowser";
-import FaqCta from "@/components/website/faq/faq-cta/FaqCta";
+import FinalCta from "@/components/website/shared/final-cta/FinalCta";
 import shared from "@/components/website/home/home-shared.module.css";
 
 export default function Faq() {
@@ -10,7 +10,7 @@ export default function Faq() {
       <div className={shared.wrap} style={{ paddingTop: "clamp(56px, 7vw, 96px)" }}>
         <FaqBrowser />
       </div>
-      <FaqCta />
+      <FinalCta />
     </div>
   );
 }

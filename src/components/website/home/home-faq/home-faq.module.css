@@ -1,0 +1,26 @@
+/* Heading sticks on the left while the questions scroll on the right */
+.fq {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 40px 80px;
+  align-items: start;
+}
+
+.side {
+  position: sticky;
+  top: 120px;
+}
+
+.main {
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .fq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+  }
+}

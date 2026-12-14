@@ -40,7 +40,7 @@ export default function HomeProblems() {
       id="problems"
       className={`${shared.wrap} ${shared.sec} ${styles.section}`}
     >
-      <Reveal className={`${shared.head} ${shared.headCenter} ${styles.head}`}>
+      <Reveal stagger className={`${shared.head} ${shared.headCenter} ${styles.head}`}>
         <Eyebrow>{problems.eyebrow}</Eyebrow>
         <h2 className={`${shared.h2} ${styles.title}`}>
           {problems.headingLead}{" "}

@@ -1,14 +1,18 @@
+/* Default: rise and come into focus */
 .pending {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(48px);
+  filter: blur(8px);
   transition:
     opacity 0.9s ease,
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease;
 }
 
 /* Sideways entrances */
 .pending.fromLeft,
 .pending.fromRight {
+  filter: none;
   transition:
     opacity 0.9s ease,
     transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
@@ -22,9 +26,44 @@
   transform: translateX(120px);
 }
 
+/* Big blocks and photos: grow into place */
+.pending.zoom {
+  transform: translateY(40px) scale(0.92);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s ease,
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease;
+}
+
 .pending.in {
   opacity: 1;
   transform: none;
+  filter: none;
+}
+
+/* Stagger: the wrapper stays put, its children cascade in */
+.pending.stagger {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.pending.stagger > * {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(6px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s ease;
+  transition-delay: calc(var(--reveal-i, 0) * 110ms);
+}
+
+.pending.stagger.in > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 .d2 {
