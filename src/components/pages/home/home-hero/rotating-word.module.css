@@ -1,0 +1,60 @@
+/* Old and new word share one grid cell so they overlap while swapping */
+.rot {
+  perspective: 600px;
+}
+
+.in,
+.out {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.ch {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity, filter;
+}
+
+/* New word: letters rise and flip up into place, left to right */
+.in .ch {
+  animation: letterIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 40ms + 0.18s);
+}
+
+/* Old word: letters lift away and blur out, left to right */
+.out .ch {
+  animation: letterOut 0.45s cubic-bezier(0.55, 0, 0.75, 0.2) forwards;
+  animation-delay: calc(var(--i) * 25ms);
+}
+
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotateX(-80deg);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes letterOut {
+  to {
+    opacity: 0;
+    transform: translateY(-0.35em) rotateX(60deg);
+    filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in .ch,
+  .out .ch {
+    animation: none;
+  }
+
+  .out {
+    display: none;
+  }
+}

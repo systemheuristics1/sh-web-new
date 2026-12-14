@@ -3,9 +3,14 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: var(--color-accent);
-  color: var(--color-text);
-  font-family: var(--font-display);
+  /* Same blue gradient + white text as the site's default Button */
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-hover) 100%
+  );
+  color: #fff;
+  font-family: var(--sh-font-display, var(--font-family-primary));
   font-weight: 700;
   line-height: 1.6;
   text-decoration: none;
@@ -24,7 +29,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--color-primary);
+  background: var(--sh-navy, var(--color-text));
   transform: translateY(101%);
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -32,7 +37,7 @@
 .btn:hover {
   transform: translateY(-2px);
   color: #fff;
-  box-shadow: 0 14px 30px -12px rgba(11, 27, 46, 0.55);
+  box-shadow: 0 14px 30px -12px rgba(0, 33, 58, 0.55);
 }
 
 .btn:hover::before {
@@ -40,7 +45,7 @@
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--sh-navy, var(--color-text));
   outline-offset: 3px;
 }
 
@@ -51,7 +56,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(11, 27, 46, 0.12);
+  background: rgba(255, 255, 255, 0.22);
   transition:
     transform 0.3s,
     background 0.3s;

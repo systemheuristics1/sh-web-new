@@ -1,0 +1,308 @@
+.grid {
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Reveal sits on the slot; the card inside owns the hover lift */
+.slot {
+  display: flex;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.card {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 30px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow: 0 1px 2px rgba(0, 33, 58, 0.04);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.45s,
+    border-color 0.45s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 33, 58, 0.28);
+  box-shadow: 0 34px 60px -34px rgba(0, 33, 58, 0.5);
+}
+
+/* ---------- Header: icon, number, industry + team chip ---------- */
+.top {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 18px;
+  padding: 20px 20px 22px;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      120% 90% at 100% 0%,
+      rgba(0, 179, 255, 0.16),
+      transparent 55%
+    ),
+    var(--sh-tint);
+}
+
+/* Soft rings in the corner */
+.top::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -34px;
+  top: -44px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 20px solid rgba(255, 255, 255, 0.6);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover .top::after {
+  transform: scale(1.15);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--sh-accent);
+  border: 1px solid rgba(0, 33, 58, 0.08);
+  color: var(--color-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.badge svg {
+  width: 22px;
+  height: 22px;
+}
+
+.card:hover .badge {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.num {
+  justify-self: end;
+  font-family: var(--font-family-primary);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--sh-accent);
+}
+
+.ind {
+  grid-column: 1 / -1;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.name {
+  font-family: var(--sh-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.team {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  font-family: var(--font-family-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--sh-navy);
+}
+
+.team svg {
+  width: 15px;
+  height: 15px;
+  color: var(--sh-accent);
+}
+
+/* ---------- Problem → what we did, joined by a line ---------- */
+.body {
+  flex: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px 14px 24px;
+}
+
+/* Dashed connector from the problem icon down to the next icon */
+.problem::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 42px;
+  bottom: -18px;
+  border-left: 2px dashed var(--sh-border);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  font-size: 15px;
+}
+
+.step dt {
+  margin-bottom: 2px;
+  font-family: var(--sh-font-display);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.step dd {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--sh-muted);
+}
+
+.ico {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sh-accent);
+  border: 1px solid var(--sh-border);
+  color: var(--color-text);
+}
+
+.ico svg {
+  width: 17px;
+  height: 17px;
+}
+
+.solution .ico {
+  background: var(--sh-accent);
+  border-color: transparent;
+  color: var(--color-text);
+}
+
+/* ---------- The result: navy panel pinned to the bottom ---------- */
+.res {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 20px 22px;
+  border-radius: 22px;
+  background: var(--sh-navy);
+  font-size: 15px;
+}
+
+.res::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -50px;
+  bottom: -70px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 26px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover .res::after {
+  transform: translate(-14px, -10px);
+}
+
+.resIco {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--sh-accent);
+  color: var(--color-text);
+}
+
+.resIco svg {
+  width: 19px;
+  height: 19px;
+}
+
+.res dt {
+  margin-bottom: 4px;
+  font-family: var(--sh-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sh-accent);
+}
+
+.res dd {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #eaf6ff;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .top::after,
+  .badge,
+  .res::after {
+    transition: none;
+  }
+}

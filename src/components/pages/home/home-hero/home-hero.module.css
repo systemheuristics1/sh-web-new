@@ -1,0 +1,232 @@
+/* The site navbar is fixed, so the hero clears it with top padding.
+   No background of its own: the site-wide background shows through. */
+.hero {
+  position: relative;
+  padding-top: clamp(96px, 8vw, 104px);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: clamp(20px, 3vw, 40px);
+}
+
+.hc > :first-child {
+  align-self: center;
+}
+
+.h1 {
+  position: relative;
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-weight: 800;
+  font-size: clamp(42px, 5.2vw, 74px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.block {
+  display: block;
+}
+
+.lt {
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+/* Always on its own line, centered, whatever the heading size */
+.rot {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  color: var(--sh-accent);
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.06em 0.1em 0;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.rot > span {
+  grid-area: 1 / 1;
+}
+
+.lead {
+  margin: 0;
+  font-size: 19.5px;
+  line-height: 1.65;
+  max-width: 880px;
+}
+
+.ctaRow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+  margin-top: 6px;
+}
+
+.bw {
+  position: relative;
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Load-in */
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ld {
+  opacity: 0;
+  animation: up 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* Hand-drawn arrow pointing at the CTA */
+.doodle {
+  position: absolute;
+  left: -86px;
+  top: 5px;
+  width: 90px;
+  height: 100px;
+  color: var(--sh-accent);
+  pointer-events: none;
+}
+
+.doodle svg {
+  position: absolute;
+  overflow: visible;
+}
+
+.doodle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ln {
+  left: 0;
+  top: 0;
+  width: 90px;
+  height: 100px;
+}
+
+.dl {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.4s cubic-bezier(0.55, 0, 0.35, 1) 1.2s forwards;
+}
+
+.ah {
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 20px;
+  offset-path: path("M80 79 C 60 86, 38 84, 31 71 C 25 59, 40 51, 46 61 C 52 72, 30 76, 22 62 C 13 46, 28 28, 73 24");
+  offset-anchor: 86% 50%;
+  offset-rotate: auto;
+  offset-distance: 0%;
+  opacity: 0;
+  animation: along 1.4s cubic-bezier(0.55, 0, 0.35, 1) 1.2s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes along {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+}
+
+/* CTA nudges right when the arrow lands */
+.hit {
+  translate: -12px 0;
+  animation: hit 0.7s cubic-bezier(0.25, 0.8, 0.3, 1) 2.5s both;
+}
+
+@keyframes hit {
+  0% {
+    translate: -12px 0;
+  }
+  50% {
+    translate: 4px 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .doodle {
+    display: none;
+  }
+
+  .hit {
+    translate: none;
+    animation: none;
+  }
+
+  .note {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ld {
+    animation: none;
+    opacity: 1;
+  }
+
+  .dl {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .ah {
+    animation: none;
+    opacity: 1;
+    offset-distance: 100%;
+  }
+
+  .hit {
+    translate: none;
+    animation: none;
+  }
+}
