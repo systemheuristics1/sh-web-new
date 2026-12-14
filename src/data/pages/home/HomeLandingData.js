@@ -156,4 +156,68 @@ export const HomeLandingData = {
       },
     ],
   },
+
+  ownership: {
+    eyebrow: "Ownership and security",
+    headingLead: "You never lose the",
+    headingAccent: "keys",
+    headingTail: "to your own business.",
+    description:
+      "Too many small businesses get burned by agencies that hold code, domains, or accounts hostage. We operate on the opposite rule.",
+    items: [
+      {
+        icon: "code",
+        title: "Your code, from day one",
+        description:
+          "Everything we write is pushed directly to your private repositories.",
+      },
+      {
+        icon: "building",
+        title: "Your accounts and billing",
+        description:
+          "Cloud servers, APIs, and software subscriptions stay in your company's name, never locked behind ours.",
+      },
+      {
+        icon: "exit",
+        title: "Walk away cleanly, anytime",
+        description:
+          "We keep plain-English documentation so any engineer could step in tomorrow if you ever decide to switch.",
+      },
+    ],
+  },
+
+  howItWorks: {
+    eyebrow: "How it works",
+    headingLead: "Know exactly what you're getting,",
+    headingAccent: "before you commit.",
+    steps: [
+      {
+        title: "15-minute intro",
+        description:
+          "Tell us what you're dealing with. We'll explain how we work and suggest the right next step.",
+      },
+      {
+        title: "Tech review, in 5 working days",
+        description:
+          "We review your software, security, and bottlenecks, then hand you a plain-English plan: what to fix this week, this month, and this quarter. Use it with us, or take it to any other team.",
+      },
+      {
+        title: "Ongoing ownership",
+        description:
+          "We step in as your external tech department, with weekly plain-English updates, clear priorities, and zero jargon.",
+      },
+    ],
+    review: {
+      eyebrow: "The tech review",
+      title: "Know exactly what to fix, in 5 working days.",
+      description:
+        "A short kickoff call, a hands-on review of your systems, and a walkthrough of your plan. Yours to keep, whether or not we work together.",
+      items: [
+        "Your systems, explained in plain English",
+        "What's at risk: security, backups, and who owns what",
+        "What to fix, build, or leave alone: this week, this month, this quarter",
+        "If your systems are in good shape, we'll tell you so",
+      ],
+    },
+  },
 };

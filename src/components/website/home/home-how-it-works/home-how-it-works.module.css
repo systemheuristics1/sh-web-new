@@ -1,0 +1,247 @@
+/* Heading sticks on the left while the three steps scroll past on the right */
+.how {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px 80px;
+  align-items: start;
+}
+
+.side {
+  position: sticky;
+  top: 120px;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Grey track from circle 1 to circle 3, and the saffron fill drawn over it */
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 31px;
+  top: var(--lt, 56px);
+  height: var(--lh, 0px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+
+.timeline::after {
+  background: var(--color-accent);
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 24px 26px 26px 0;
+  border-radius: 22px;
+}
+
+/* White card fades in behind the text on hover */
+.step::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 64px;
+  right: 0;
+  border-radius: 22px;
+  background: var(--color-surface);
+  box-shadow: 0 18px 36px -28px rgba(11, 27, 46, 0.35);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.step:hover::before {
+  opacity: 1;
+}
+
+.num {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-primary);
+  box-shadow: 0 0 0 8px var(--color-bg);
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+
+/* The fill has reached this step, or it's hovered */
+.reached,
+.step:hover .num {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+.tt {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  margin: 6px 0 0;
+  font-size: 16px;
+}
+
+/* ---------- Tech review box ---------- */
+.rev {
+  position: relative;
+  overflow: hidden;
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px 60px;
+  align-items: center;
+  padding: clamp(28px, 4.5vw, 56px);
+  border-radius: 30px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+/* Folded page corner */
+.rev::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(225deg, var(--color-bg) 50%, var(--color-tint) 50%);
+  border-bottom-left-radius: 18px;
+}
+
+.revCopy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.revTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.revCopy .text {
+  margin: 0;
+}
+
+/* Saffron-tick checklist */
+.chk {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chk li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--color-bg);
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+.chk li:hover {
+  transform: translateX(4px);
+}
+
+.chk li::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--color-accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='%230B1B2E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 22px no-repeat;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+  }
+
+  .rev {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .step {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .step::before {
+    left: 52px;
+  }
+
+  .num {
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+
+  .timeline::before,
+  .timeline::after {
+    left: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step::before,
+  .num,
+  .chk li {
+    transition: none;
+  }
+}
