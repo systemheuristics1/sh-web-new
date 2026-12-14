@@ -231,3 +231,12 @@
 .headless {
   padding-top: clamp(16px, 3vw, 40px);
 }
+
+/* Non-clickable cards (linkCards: false in the data): no pointer, no lift */
+.static {
+  cursor: default;
+}
+
+.static:hover {
+  transform: none;
+}

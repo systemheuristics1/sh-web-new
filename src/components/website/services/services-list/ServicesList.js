@@ -40,6 +40,8 @@ const pad = (n) => String(n).padStart(2, "0");
    /services. With head={false} the page hero already shows the heading. */
 export default function ServicesList({ head = true }) {
   const { section, items } = ServicesData;
+  const linked = section.linkCards;
+  const Card = linked ? Link : "div";
 
   return (
     <section
@@ -69,7 +71,10 @@ export default function ServicesList({ head = true }) {
             delay={(i % 3) + 1}
             className={`${styles.slot} ${i < 2 ? styles.wide : ""}`}
           >
-            <Link href={`/services/${item.slug}`} className={styles.card}>
+            <Card
+              {...(linked ? { href: `/services/${item.slug}` } : {})}
+              className={`${styles.card} ${linked ? "" : styles.static}`}
+            >
               <div className={styles.top}>
                 <span className={styles.ico} aria-hidden="true">
                   <svg
@@ -99,23 +104,25 @@ export default function ServicesList({ head = true }) {
                 ))}
               </ul>
 
-              <span className={styles.more}>
-                {section.linkLabel}
-                <span className={styles.srOnly}> about {item.title}</span>
-                <span className={styles.arrow} aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+              {linked && (
+                <span className={styles.more}>
+                  {section.linkLabel}
+                  <span className={styles.srOnly}> about {item.title}</span>
+                  <span className={styles.arrow} aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
                 </span>
-              </span>
-            </Link>
+              )}
+            </Card>
           </Reveal>
         ))}
       </ul>

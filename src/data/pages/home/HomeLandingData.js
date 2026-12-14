@@ -177,6 +177,8 @@ export const HomeLandingData = {
     description:
       "Every industry has different workflows, but the underlying problems are often the same: manual processes, disconnected systems, slow handoffs and poor visibility.",
     linkLabel: "Explore",
+    // false = cards are not clickable and hide "Explore" (set true to link to /industries/[slug])
+    linkCards: false,
     items: [
       {
         slug: "healthcare",

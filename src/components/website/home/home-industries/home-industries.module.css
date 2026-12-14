@@ -283,3 +283,12 @@
     transition: none;
   }
 }
+
+/* Non-clickable cards (linkCards: false in the data): no pointer, no lift */
+.static {
+  cursor: default;
+}
+
+.static:hover {
+  transform: none;
+}

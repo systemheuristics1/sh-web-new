@@ -11,6 +11,8 @@ export const ServicesData = {
     description:
       "We combine strategy, automation, AI and software engineering to improve how businesses sell, market and operate.",
     linkLabel: "Learn more",
+    // false = cards are not clickable and hide "Learn more" (set true to link to /services/[slug])
+    linkCards: false,
   },
 
   // Shared labels for every service detail page (/services/[slug])

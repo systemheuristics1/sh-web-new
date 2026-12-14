@@ -3,7 +3,7 @@ import HomeClients from "@/components/website/home/home-clients/HomeClients";
 import HomeReview from "@/components/website/home/home-review/HomeReview";
 import HomeProblems from "@/components/website/home/home-problems/HomeProblems";
 import ServicesOffer from "@/components/website/services/services-offer/ServicesOffer";
-// import ServicesList from "@/components/website/services/services-list/ServicesList";
+import ServicesList from "@/components/website/services/services-list/ServicesList";
 import HomeIndustries from "@/components/website/home/home-industries/HomeIndustries";
 import HomeOwnership from "@/components/website/home/home-ownership/HomeOwnership";
 import HomeHowItWorks from "@/components/website/home/home-how-it-works/HomeHowItWorks";
@@ -21,8 +21,7 @@ export default function Home() {
       <HomeReview />
       <HomeProblems />
       <ServicesOffer />
-      {/* Services section hidden for now — re-enable with the import above */}
-      {/* <ServicesList /> */}
+      <ServicesList />
       <HomeIndustries />
       <HomeOwnership />
       <HomeHowItWorks />

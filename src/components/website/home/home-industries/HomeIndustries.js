@@ -12,6 +12,8 @@ const pad = (n) => String(n).padStart(2, "0");
 
 export default function HomeIndustries() {
   const { industries } = HomeLandingData;
+  const linked = industries.linkCards;
+  const Card = linked ? Link : "div";
 
   // Title and link come from IndustriesData so they match /industries/[slug].
   const items = industries.items
@@ -34,7 +36,10 @@ export default function HomeIndustries() {
       <ul className={styles.grid}>
         {items.map((item, i) => (
           <Reveal as="li" key={item.slug} delay={i + 1} className={styles.slot}>
-            <Link href={`/industries/${item.slug}`} className={styles.card}>
+            <Card
+              {...(linked ? { href: `/industries/${item.slug}` } : {})}
+              className={`${styles.card} ${linked ? "" : styles.static}`}
+            >
               <div className={styles.media}>
                 <Image
                   src={item.image.src}
@@ -58,23 +63,25 @@ export default function HomeIndustries() {
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
-                <span className={styles.more}>
-                  {industries.linkLabel} {item.industry.title.toLowerCase()}
-                  <span className={styles.arrow} aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
+                {linked && (
+                  <span className={styles.more}>
+                    {industries.linkLabel} {item.industry.title.toLowerCase()}
+                    <span className={styles.arrow} aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
                   </span>
-                </span>
+                )}
               </div>
-            </Link>
+            </Card>
           </Reveal>
         ))}
       </ul>
