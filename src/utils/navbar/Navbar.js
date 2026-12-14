@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteNavData } from "@/data/components/site-nav/SiteNavData";
 import PillButton from "@/components/ui/pill-button/PillButton";
+import NavbarShell from "./NavbarShell";
 import styles from "./navbar.module.css";
 
 export default function Navbar() {
   const { brand, links, cta } = SiteNavData;
 
   return (
-    <header className={styles.nav}>
+    <NavbarShell>
       <div className={styles.in}>
         <Link href={brand.href} className={styles.logo}>
           <Image
@@ -34,6 +35,6 @@ export default function Navbar() {
           {cta.label}
         </PillButton>
       </div>
-    </header>
+    </NavbarShell>
   );
 }
