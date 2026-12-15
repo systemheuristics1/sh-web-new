@@ -167,34 +167,163 @@ export const HomeLandingData = {
     headingAccent: "what's next.",
     description:
       "Most teams need both. We look after the systems you have today and build the ones you need next.",
-    // Each tile: short title + the detail line under it
+    // Two tabs (Run / Build). Each service has the detail line under its
+    // title and a small example screen ("demo") shown beside the list:
+    // window title, a note, and rows of label + value (done: ticked).
     cards: [
       {
         variant: "dark",
         icon: "shield",
         label: "Run",
+        tab: "Run what you have",
         title: "Run and protect what you have",
-        summary: "Keep the software you already rely on working, fast, and secure.",
-        status: "All systems normal",
+        summary:
+          "Keep the software you already rely on working, fast, and secure.",
         items: [
-          { title: "Take over", text: "Existing apps, websites, and internal tools" },
-          { title: "Fix", text: "Bugs, broken integrations, and slow performance" },
-          { title: "Protect", text: "Security monitoring, backups, and updates" },
-          { title: "Clean up", text: "Messy hosting, domains, and vendor accounts" },
+          {
+            title: "Take over",
+            text: "Existing apps, websites, and internal tools",
+            demo: {
+              window: "Handover checklist",
+              note: "Week 1",
+              rows: [
+                {
+                  label: "Code and repositories",
+                  value: "Moved to you",
+                  done: true,
+                },
+                {
+                  label: "Hosting and logins",
+                  value: "Documented",
+                  done: true,
+                },
+                {
+                  label: "How it all fits together",
+                  value: "Written up",
+                  done: true,
+                },
+                { label: "Day-to-day support", value: "Live", done: true },
+              ],
+            },
+          },
+          {
+            title: "Fix",
+            text: "Bugs, broken integrations, and slow performance",
+            demo: {
+              window: "Issues",
+              note: "This week",
+              rows: [
+                { label: "Checkout times out", value: "Fixed", done: true },
+                { label: "CRM sync stopped", value: "Fixed", done: true },
+                {
+                  label: "Reports page load",
+                  value: "6.2s → 0.8s",
+                  done: true,
+                },
+                { label: "Email bounces", value: "In progress" },
+              ],
+            },
+          },
+          {
+            title: "Protect",
+            text: "Security monitoring, backups, and updates",
+            demo: {
+              window: "Security",
+              note: "Checked daily",
+              rows: [
+                { label: "Backups", value: "Tested", done: true },
+                { label: "Software updates", value: "Up to date", done: true },
+                { label: "Former staff access", value: "Removed", done: true },
+                { label: "Uptime, 30 days", value: "99.98%", done: true },
+              ],
+            },
+          },
+          {
+            title: "Clean up",
+            text: "Messy hosting, domains, and vendor accounts",
+            demo: {
+              window: "Accounts",
+              note: "Before → after",
+              rows: [
+                { label: "Domain registrars", value: "4 → 1", done: true },
+                { label: "Hosting accounts", value: "3 → 1", done: true },
+                {
+                  label: "Unused subscriptions",
+                  value: "Cancelled",
+                  done: true,
+                },
+                { label: "Owner on every account", value: "You", done: true },
+              ],
+            },
+          },
         ],
       },
       {
         variant: "light",
         icon: "wrench",
         label: "Build",
+        tab: "Build what's next",
         title: "Build what your business needs next",
         summary: "New tools and automations, shaped around how your team works.",
-        flow: ["Your data", "Automation", "Your team"],
+        // Build examples are drawn as a pipeline: from where work starts
+        // (first step) to the result (last step, highlighted)
         items: [
-          { title: "Internal tools", text: "Shaped around how your team actually works" },
-          { title: "Automations", text: "Workflows connecting your existing software" },
-          { title: "Practical AI", text: "Document processing, lead routing, internal assistants" },
-          { title: "Beyond spreadsheets", text: "Reliable software in place of fragile spreadsheets" },
+          {
+            title: "Internal tools",
+            text: "Shaped around how your team actually works",
+            demo: {
+              window: "Quote to invoice",
+              note: "One app, no copy-paste",
+              rows: [
+                { label: "Quote requested", value: "Web form" },
+                { label: "Approved", value: "Manager, one tap" },
+                { label: "Job scheduled", value: "Crew calendar" },
+                { label: "Invoice sent", value: "Automatically" },
+              ],
+            },
+          },
+          {
+            title: "Automations",
+            text: "Workflows connecting your existing software",
+            demo: {
+              window: "New enquiry",
+              note: "Runs on its own",
+              rows: [
+                { label: "Form received", value: "09:14" },
+                { label: "Added to CRM", value: "09:14" },
+                { label: "Assigned to sales", value: "09:14" },
+                { label: "Reply sent", value: "09:15" },
+              ],
+            },
+          },
+          {
+            title: "Practical AI",
+            text: "Document processing, lead routing, internal assistants",
+            demo: {
+              window: "Supplier invoice",
+              note: "Read in 3 seconds",
+              rows: [
+                { label: "PDF arrives", value: "By email" },
+                { label: "AI reads it", value: "Supplier, amount, due date" },
+                { label: "Checked", value: "Matches the order" },
+                { label: "In accounts", value: "Ready to pay" },
+              ],
+            },
+          },
+          {
+            title: "Beyond spreadsheets",
+            text: "Reliable software in place of fragile spreadsheets",
+            demo: {
+              window: "stock-final-v7.xlsx → Stock app",
+              note: "One version",
+              rows: [
+                { label: "Spreadsheet", value: "7 copies by email" },
+                { label: "Imported", value: "2,400 items" },
+                { label: "Low stock alerts", value: "On" },
+                { label: "Whole team", value: "On their phones" },
+              ],
+            },
+          },
         ],
       },
     ],
@@ -439,8 +568,7 @@ export const HomeLandingData = {
     },
     items: [
       {
-        question:
-          "Do we have to sign a long-term lock-in contract?",
+        question: "Do we have to sign a long-term lock-in contract?",
         answer:
           "Your code, accounts, and data are never locked up, so you can leave at any time with everything you need. Our monthly arrangement has [your minimum term], and we tell you the exact terms before you commit.",
       },
@@ -451,8 +579,7 @@ export const HomeLandingData = {
           "That's a common way to start. We take over what's already running, document it, secure it, and keep it working. New builds are optional and happen only when you decide they're worth it.",
       },
       {
-        question:
-          "How do communication and time zones work day-to-day?",
+        question: "How do communication and time zones work day-to-day?",
         answer:
           "We overlap with US business hours every day ([your overlap hours]), and you reach the same named lead through [Slack, email, or phone]. Updates come in plain English, with no jargon to translate.",
       },

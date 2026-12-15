@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HomeLandingData } from "../../../../data/pages/home/HomeLandingData";
 import Eyebrow from "../../../ui/eyebrow/Eyebrow";
 import Reveal from "../../../ui/reveal/Reveal";
@@ -99,62 +99,140 @@ const Icon = ({ name, width = 1.9 }) => (
 
 const pad = (n) => String(n).padStart(2, "0");
 
-/* Run visual: a small monitoring panel with a heartbeat line and status bars */
-function Monitor({ status }) {
+const Tick = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+);
+
+/* Example screen for the selected service: a small app window */
+function Demo({ demo, icon }) {
   return (
-    <div className={styles.monitor} aria-hidden="true">
-      <div className={styles.monTop}>
-        <span className={styles.monLabel}>Monitoring</span>
-        <span className={styles.status}>
-          <span className={styles.statusDot} />
-          {status}
+    <div className={styles.window}>
+      <div className={styles.winBar}>
+        <span className={styles.winDots} aria-hidden="true">
+          <i />
+          <i />
+          <i />
         </span>
-      </div>
-      <svg className={styles.pulse} viewBox="0 0 400 60" preserveAspectRatio="none">
-        <path
-          className={styles.pulseBase}
-          d="M0 34 H70 L82 14 L94 52 L106 34 H170 L180 22 L188 44 L196 34 H270 L282 8 L294 56 L306 34 H400"
-        />
-        <path
-          className={styles.pulseRun}
-          d="M0 34 H70 L82 14 L94 52 L106 34 H170 L180 22 L188 44 L196 34 H270 L282 8 L294 56 L306 34 H400"
-          pathLength="100"
-        />
-      </svg>
-      <div className={styles.bars}>
-        {Array.from({ length: 28 }, (_, i) => (
-          <span key={i} style={{ "--i": i }} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* Build visual: data flowing through an automation to the team */
-const FLOW_ICONS = ["sheet", "ai", "users"];
-
-function Flow({ steps }) {
-  return (
-    <div className={styles.flow} aria-hidden="true">
-      {steps.map((step, i) => (
-        <Fragment key={step}>
-          {i > 0 && <span className={styles.wire} />}
-          <span className={`${styles.node} ${i === 1 ? styles.nodeMain : ""}`}>
-            <span className={styles.nodeIco}>
-              <Icon name={FLOW_ICONS[i] || "flow"} width={2} />
-            </span>
-            {step}
+        <span className={styles.winTitle}>
+          <span className={styles.winIco}>
+            <Icon name={icon} width={2} />
           </span>
-        </Fragment>
-      ))}
+          {demo.window}
+        </span>
+        {demo.note && <span className={styles.winNote}>{demo.note}</span>}
+      </div>
+
+      <ul className={styles.winRows}>
+        {demo.rows.map((row, i) => (
+          <li key={row.label} className={styles.winRow} style={{ "--i": i }}>
+            <span
+              className={`${styles.mark} ${row.done ? styles.markDone : ""}`}
+            >
+              {row.done ? <Tick /> : <span className={styles.markDot} />}
+            </span>
+            <span className={styles.winLabel}>{row.label}</span>
+            <span
+              className={`${styles.winValue} ${row.done ? styles.winValueDone : ""}`}
+            >
+              {row.value}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-/* "What we do": a bento grid. Each side gets a large feature tile (Run on the
-   left, Build on the right) with its four services as smaller tiles beside it. */
+/* Build example: a pipeline from where work starts to the result */
+function Pipeline({ demo, icon }) {
+  const last = demo.rows.length - 1;
+  return (
+    <div className={styles.pipe}>
+      <div className={styles.pipeHead}>
+        <span className={styles.pipeIco}>
+          <Icon name={icon} width={2} />
+        </span>
+        <span className={styles.pipeTitle}>{demo.window}</span>
+        {demo.note && <span className={styles.pipeNote}>{demo.note}</span>}
+      </div>
+
+      <ol className={styles.steps}>
+        {demo.rows.map((row, i) => (
+          <li
+            key={row.label}
+            className={`${styles.step} ${i === last ? styles.stepEnd : ""}`}
+            style={{ "--i": i }}
+          >
+            <span className={styles.stepN}>
+              {i === last ? <Tick /> : pad(i + 1)}
+            </span>
+            <span className={styles.stepLabel}>{row.label}</span>
+            <span className={styles.stepValue}>{row.value}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/* "What we do": a Run / Build switch over one board. The left lists the four
+   services of the chosen side (they advance on their own, pausing on hover);
+   the other side shows an example for the selected one: an app window for
+   Run, and (mirrored, on a navy blueprint) a pipeline for Build. */
 export default function HomeWhatWeDo() {
   const { whatWeDo } = HomeLandingData;
+  const tabs = whatWeDo.cards;
+
+  const boardRef = useRef(null);
+  const [tab, setTab] = useState(0);
+  const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(false);
+
+  const card = tabs[tab];
+  const icons = ITEM_ICONS[card.icon] || [];
+  const item = card.items[active];
+  const build = card.variant !== "dark";
+
+  // Only advance while the board is on screen
+  useEffect(() => {
+    const el = boardRef.current;
+    if (!el || !("IntersectionObserver" in window)) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      {
+        threshold: 0.35,
+      },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const selectTab = (i) => {
+    setTab(i);
+    setActive(0);
+  };
+
+  const onTabKey = (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next =
+      (tab + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+    selectTab(next);
+    e.currentTarget.parentElement.children[next]?.focus();
+  };
+
+  // The progress bar's animation ending moves to the next service
+  const next = () => setActive((a) => (a + 1) % card.items.length);
 
   return (
     <section id="what" className={`${shared.wrap} ${shared.sec}`}>
@@ -169,63 +247,103 @@ export default function HomeWhatWeDo() {
         </p>
       </Reveal>
 
-      <div className={styles.bento}>
-        {whatWeDo.cards.map((card, i) => {
-          const dark = card.variant === "dark";
-          const icons = ITEM_ICONS[card.icon] || [];
-          return (
-            <div
-              key={card.title}
-              className={`${styles.group} ${dark ? "" : styles.flip}`}
+      <Reveal className={styles.tabsWrap}>
+        <div
+          className={styles.tabs}
+          role="tablist"
+          aria-label={whatWeDo.eyebrow}
+          style={{ "--tab": tab, "--tabs": tabs.length }}
+        >
+          <span className={styles.thumb} aria-hidden="true" />
+          {tabs.map((t, i) => (
+            <button
+              key={t.label}
+              type="button"
+              role="tab"
+              id={`what-tab-${i}`}
+              aria-selected={tab === i}
+              aria-controls="what-panel"
+              tabIndex={tab === i ? 0 : -1}
+              className={`${styles.tab} ${tab === i ? styles.tabOn : ""}`}
+              onClick={() => selectTab(i)}
+              onKeyDown={onTabKey}
             >
-              <Reveal
-                from={dark ? "left" : "right"}
-                className={`${styles.slot} ${styles.featureSlot}`}
-              >
-                <article
-                  id={`offer-${i + 1}`}
-                  className={`${styles.feature} ${dark ? styles.dark : styles.blue}`}
-                >
-                  <header className={styles.top}>
-                    <span className={styles.ico}>
-                      <Icon name={card.icon} />
-                    </span>
-                    <span className={styles.tag}>
-                      {pad(i + 1)} · {card.label}
-                    </span>
-                  </header>
+              <span className={styles.tabIco}>
+                <Icon name={t.icon} width={2} />
+              </span>
+              {t.tab || t.label}
+            </button>
+          ))}
+        </div>
+      </Reveal>
 
-                  <h3 className={styles.title}>{card.title}</h3>
-                  <p className={styles.summary}>{card.summary}</p>
+      <Reveal from="zoom">
+        <div
+          ref={boardRef}
+          id="what-panel"
+          role="tabpanel"
+          aria-labelledby={`what-tab-${tab}`}
+          className={`${styles.board} ${build ? styles.boardBuild : ""} ${inView ? styles.playing : ""}`}
+        >
+          <div className={styles.side} key={`side-${tab}`}>
+            <p className={styles.kicker}>
+              {pad(tab + 1)} · {card.label}
+            </p>
+            <h3 className={styles.title}>{card.title}</h3>
+            <p className={styles.summary}>{card.summary}</p>
 
-                  {dark ? (
-                    <Monitor status={card.status} />
-                  ) : (
-                    <Flow steps={card.flow || []} />
-                  )}
-                </article>
-              </Reveal>
-
-              {card.items.map((item, k) => (
-                <Reveal key={item.title} delay={k + 1} className={styles.slot}>
-                  <div className={styles.tile}>
-                    <div className={styles.tileTop}>
-                      <span className={styles.tileIco}>
+            <ul className={styles.list}>
+              {card.items.map((it, k) => {
+                const on = k === active;
+                return (
+                  <li key={it.title}>
+                    <button
+                      type="button"
+                      className={`${styles.item} ${on ? styles.itemOn : ""}`}
+                      aria-expanded={on}
+                      onClick={() => setActive(k)}
+                    >
+                      <span className={styles.itemIco}>
                         <Icon name={icons[k] || card.icon} />
                       </span>
-                      <span className={styles.tileTag}>
-                        {card.label} · {pad(k + 1)}
+                      <span className={styles.itemBody}>
+                        <span className={styles.itemHead}>
+                          <span className={styles.itemTitle}>{it.title}</span>
+                          <span className={styles.itemNum}>{pad(k + 1)}</span>
+                        </span>
+                        <span className={styles.itemText}>{it.text}</span>
                       </span>
-                    </div>
-                    <h4 className={styles.tileTitle}>{item.title}</h4>
-                    <p className={styles.tileText}>{item.text}</p>
-                  </div>
-                </Reveal>
-              ))}
+                      {on && (
+                        <span
+                          key={`${tab}-${k}`}
+                          className={styles.progress}
+                          onAnimationEnd={next}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className={`${styles.stage} ${build ? styles.stageBuild : ""}`}>
+            <span className={styles.stageNum} aria-hidden="true">
+              {pad(active + 1)}
+            </span>
+            <span className={styles.ghost} aria-hidden="true" />
+            <div className={styles.demo} key={`${tab}-${active}`}>
+              {build ? (
+                <Pipeline demo={item.demo} icon={icons[active] || card.icon} />
+              ) : (
+                <Demo demo={item.demo} icon={icons[active] || card.icon} />
+              )}
             </div>
-          );
-        })}
-      </div>
+            <p className={styles.caption}>Example · {item.title}</p>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

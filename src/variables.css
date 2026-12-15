@@ -66,6 +66,10 @@ Variables:
      visual, Build tile, "Yours" badges) */
   --color-blue: #00b3ff;
   --color-blue-hover: #0092d0;
+  /* Saffron accent (fixed): small highlights such as section labels */
+  --color-saffron: #ff9933;
+  --color-saffron-dark: #b85f00; /* text on light saffron */
+  --color-saffron-light: #fff0dd;
 
   --color-text: #00213a;
   --color-secondary: #8f9eae;

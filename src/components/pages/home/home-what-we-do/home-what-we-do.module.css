@@ -1,531 +1,846 @@
-/* "What we do": bento grid. Two groups (Run, Build), each a large feature tile
-   plus four service tiles, mirrored so the feature tiles zig-zag. */
+/* What we do: a Run / Build switch over one board. Run: services on the left,
+   an app window on the right. Build: mirrored, a pipeline on a navy blueprint. */
+
 .lead {
-  margin: 0;
-  max-width: 36em;
-  font-size: 18px;
+  max-width: 600px;
 }
 
-.bento {
-  margin-top: clamp(44px, 5vw, 68px);
+/* ---------- Run / Build switch ---------- */
+.tabsWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(32px, 4vw, 44px);
+}
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow: 0 14px 30px -22px rgba(0, 33, 58, 0.4);
+}
+
+/* Navy pill that slides under the selected tab */
+.thumb {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / var(--tabs));
+  border-radius: 999px;
+  background: var(--sh-navy);
+  box-shadow: 0 10px 22px -12px rgba(0, 33, 58, 0.7);
+  transform: translateX(calc(var(--tab) * 100%));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px clamp(16px, 2.4vw, 28px);
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--sh-navy);
+  transition: color 0.35s;
+}
+
+.tabOn {
+  color: #fff;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+.tabIco {
+  display: grid;
+  width: 18px;
+  height: 18px;
+}
+
+.tabIco svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Board ---------- */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 12px;
+  margin-top: 28px;
+  padding: 12px;
+  border-radius: 34px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow:
+    0 1px 2px rgba(0, 33, 58, 0.04),
+    0 40px 80px -50px rgba(0, 33, 58, 0.45);
+}
+
+/* ---------- Left: the services ---------- */
+.side {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  padding: clamp(18px, 2.6vw, 34px) clamp(14px, 2vw, 26px) clamp(14px, 2vw, 22px);
+  animation: sideIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.group {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-flow: dense;
-  gap: 18px;
+/* "01 · Run": a small saffron badge */
+.kicker {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  background: var(--color-saffron-light);
+  border: 1px solid color-mix(in srgb, var(--color-saffron) 35%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-saffron-dark);
 }
 
-.slot {
+.kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-saffron);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-saffron) 25%, transparent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sh-navy);
+}
+
+.summary {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: var(--sh-muted);
+}
+
+.list {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--sh-navy);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.item:hover {
+  background: var(--sh-bg);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.itemOn,
+.itemOn:hover {
+  background: var(--sh-surface);
+  border-color: var(--hover-border-color);
+  box-shadow: 0 16px 32px -22px rgba(0, 33, 58, 0.45);
+}
+
+.itemIco {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.itemIco svg {
+  width: 20px;
+  height: 20px;
+}
+
+.itemOn .itemIco {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.itemBody {
+  flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-.featureSlot {
-  grid-column: 1 / 3;
-  grid-row: 1 / 3;
+.itemHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
 }
 
-.flip .featureSlot {
-  grid-column: 3 / 5;
+.itemTitle {
+  font-size: 17px;
+  font-weight: 700;
 }
 
-/* ---------- Feature tiles ---------- */
-.feature {
+.itemNum {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #9aaabb;
+}
+
+/* Selected service's number: saffron badge to match the label */
+.itemOn .itemNum {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--color-saffron-light);
+  color: var(--color-saffron-dark);
+}
+
+/* Detail line opens under the selected service */
+.itemText {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sh-muted);
+  transition:
+    max-height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.3s;
+}
+
+.itemOn .itemText {
+  max-height: 80px;
+  opacity: 1;
+}
+
+/* Time until the next service: fills along the bottom of the selected row */
+.progress {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-blue);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: fill 6s linear forwards;
+  animation-play-state: paused;
+}
+
+/* Runs only while the board is on screen, and pauses while hovered */
+.playing .progress {
+  animation-play-state: running;
+}
+
+.playing:hover .progress,
+.playing:focus-within .progress {
+  animation-play-state: paused;
+}
+
+/* ---------- Right: the example screen ---------- */
+.stage {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: clamp(26px, 3vw, 40px);
-  border-radius: 30px;
-}
-
-.dark {
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  padding: clamp(40px, 5vw, 64px) clamp(18px, 4vw, 56px) 56px;
+  border-radius: 24px;
   background:
-    radial-gradient(90% 70% at 100% 0%, #0a3a63 0%, transparent 60%),
-    linear-gradient(160deg, #002a4a 0%, var(--sh-dark) 70%);
-  color: #fff;
-  box-shadow: 0 40px 80px -50px rgba(0, 24, 48, 0.9);
+    radial-gradient(70% 60% at 85% 10%, color-mix(in srgb, var(--color-blue) 22%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 10% 100%, rgba(62, 111, 216, 0.16), transparent 70%),
+    linear-gradient(160deg, #eaf4ff 0%, #f5f8fc 100%);
 }
 
-/* Faint grid in the dark tile */
-.dark::before {
+/* Dot grid, fading toward the edges */
+.stage::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(90% 90% at 90% 10%, #000, transparent 70%);
+  background-image: radial-gradient(rgba(0, 33, 58, 0.14) 1px, transparent 1.4px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(75% 70% at 50% 50%, #000 0%, transparent 80%);
 }
 
-.blue {
-  background:
-    radial-gradient(80% 70% at 0% 100%, rgba(255, 255, 255, 0.35), transparent 60%),
-    linear-gradient(140deg, color-mix(in srgb, var(--color-blue) 72%, #fff) 0%, var(--color-blue) 55%, var(--color-blue-hover) 100%);
-  color: var(--color-text);
-  box-shadow: 0 40px 80px -50px color-mix(in srgb, var(--color-blue-hover) 70%, transparent);
-}
-
-/* Soft rings in the blue tile */
-.blue::before {
-  content: "";
+/* Big outlined number of the selected service */
+.stageNum {
   position: absolute;
   z-index: -1;
-  right: -120px;
-  top: -120px;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 0 0 50px rgba(255, 255, 255, 0.06),
-    0 0 0 100px rgba(255, 255, 255, 0.05);
-}
-
-.top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.ico {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
-}
-
-.ico svg {
-  width: 23px;
-  height: 23px;
-}
-
-.dark .ico {
-
-  background: var(--icon-bg);
-  border: var(--icon-border-width) solid var(--icon-border-color);
-  color: var(--icon-color);
-}
-
-.blue .ico {
-
-  background: var(--icon-bg);
-  border: var(--icon-border-width) solid var(--icon-border-color);
-  color: var(--icon-color);
-}
-
-.tag {
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.dark .tag {
-  background: rgba(255, 255, 255, 0.08);
-  color: #dbe4ee;
-}
-
-.blue .tag {
-  background: rgba(255, 255, 255, 0.35);
-  color: var(--color-text);
-}
-
-.title {
-  margin: 12px 0 0;
-  max-width: 13em;
+  top: -0.12em;
+  right: 0.06em;
   font-family: var(--sh-font-display);
-  font-size: clamp(26px, 2.7vw, 38px);
+  font-size: clamp(130px, 16vw, 210px);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-blue) 30%, transparent);
 }
 
-.summary {
-  margin: 0;
-  max-width: 28em;
-  font-size: 16.5px;
-  line-height: 1.6;
-}
-
-.dark .summary {
-  color: #a9c1d6;
-}
-
-.blue .summary {
-  color: rgba(0, 33, 58, 0.78);
-}
-
-/* ---------- Run visual: monitor ----------
-   The heartbeat line and bars, like the Build tile, use the fixed
-   --color-blue rather than the theme colour. */
-.monitor {
-  margin-top: auto;
-  padding: 18px 20px 20px;
+/* A second window peeking out behind the first, for depth */
+.ghost {
+  position: absolute;
+  z-index: -1;
+  width: min(78%, 420px);
+  height: 52%;
+  top: 50%;
+  left: 50%;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 50px -36px rgba(0, 33, 58, 0.5);
+  transform: translate(-44%, -64%) rotate(4deg);
 }
 
-.monTop {
+.demo {
+  width: min(100%, 460px);
+  animation: demoIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.window {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--sh-surface);
+  border: 1px solid rgba(0, 33, 58, 0.08);
+  box-shadow:
+    0 1px 2px rgba(0, 33, 58, 0.06),
+    0 34px 70px -36px rgba(0, 33, 58, 0.55);
+}
+
+.winBar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #edf1f6;
+  background: #fbfcfe;
 }
 
-.monLabel {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #8fa9bf;
+.winDots {
+  display: flex;
+  gap: 6px;
 }
 
-.status {
+.winDots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dbe3ec;
+}
+
+.winTitle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sh-navy);
+}
+
+.winIco {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  color: var(--color-blue);
+}
+
+.winIco svg {
+  width: 100%;
+  height: 100%;
+}
+
+.winNote {
+  margin-left: auto;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
-  color: color-mix(in srgb, var(--color-primary) 35%, #fff);
-  font-size: 12.5px;
+  background: color-mix(in srgb, var(--color-blue) 10%, #fff);
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
+  color: color-mix(in srgb, var(--color-blue) 70%, var(--sh-navy));
 }
 
-.statusDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--sh-accent);
-  animation: ping 2.2s ease-out infinite;
+.winRows {
+  margin: 0;
+  padding: 8px 10px 10px;
+  list-style: none;
 }
 
-.pulse {
-  display: block;
-  width: 100%;
-  height: 60px;
-  margin: 14px 0 12px;
-  overflow: visible;
-}
-
-.pulse path {
-  fill: none;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.pulseBase {
-  stroke: color-mix(in srgb, var(--color-blue) 22%, transparent);
-}
-
-.pulseRun {
-  stroke: var(--color-blue);
-  stroke-dasharray: 22 78;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-blue) 90%, transparent));
-  animation: trace 3.2s linear infinite;
-}
-
-.bars {
-  display: flex;
-  gap: 4px;
-  height: 22px;
-}
-
-.bars span {
-  flex: 1;
-  border-radius: 3px;
-  background: var(--color-blue);
-  opacity: 0.85;
-  animation: bar 3.2s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.11s);
-}
-
-/* ---------- Build visual: flow ---------- */
-.flow {
-  margin-top: auto;
+.winRow {
   display: flex;
   align-items: center;
-  padding: 18px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  gap: 12px;
+  padding: 13px 10px;
+  animation: rowIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.12s + var(--i) * 0.09s);
 }
 
-.node {
+.winRow + .winRow {
+  border-top: 1px dashed #e6ecf3;
+}
+
+.mark {
   flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--color-text);
-  text-align: center;
-}
-
-.nodeIco {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
   display: grid;
   place-items: center;
-  background: #fff;
-  color: var(--color-text);
-  box-shadow: 0 12px 24px -14px rgba(0, 33, 58, 0.5);
-}
-
-.nodeIco svg {
   width: 24px;
   height: 24px;
-}
-
-.nodeMain .nodeIco {
-  width: 62px;
-  height: 62px;
-  border-radius: 19px;
-  background: var(--color-text);
-  color: var(--sh-accent);
-  box-shadow:
-    0 0 0 6px rgba(255, 255, 255, 0.45),
-    0 16px 30px -14px rgba(0, 33, 58, 0.7);
-  animation: hum 3s ease-in-out infinite;
-}
-
-.nodeMain .nodeIco svg {
-  width: 28px;
-  height: 28px;
-}
-
-/* Dashed wire with packets moving along it */
-.wire {
-  flex: 1;
-  min-width: 20px;
-  height: 2px;
-  margin: 0 8px 26px;
-  background-image: linear-gradient(
-    90deg,
-    var(--color-text) 0 8px,
-    transparent 8px 16px
-  );
-  background-size: 16px 2px;
-  opacity: 0.55;
-  animation: wire 0.9s linear infinite;
-}
-
-/* ---------- Service tiles ---------- */
-.tile {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px;
-  border-radius: 24px;
-  background: var(--sh-surface);
-  box-shadow:
-    0 24px 50px -40px rgba(0, 33, 58, 0.45),
-    inset 0 0 0 1px var(--sh-border);
-  transition:
-    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.4s;
-}
-
-/* Glow in the hover-border colour that rises from the corner on hover */
-.tile::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  right: -60px;
-  top: -60px;
-  width: 180px;
-  height: 180px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--hover-border-color) 22%, transparent),
-    transparent 70%
-  );
-  opacity: 0;
-  transform: scale(0.6);
-  transition:
-    opacity 0.45s,
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  border: 1.5px solid #d3dce6;
+  color: #fff;
 }
 
-.tile:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 30px 60px -36px rgba(0, 33, 58, 0.5),
-    inset 0 0 0 1.5px var(--hover-border-color);
+.markDone {
+  border-color: var(--color-blue);
+  background: var(--color-blue);
 }
 
-.tile:hover::before {
-  opacity: 1;
-  transform: none;
+.mark svg {
+  width: 13px;
+  height: 13px;
 }
 
-.tileTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
+/* Not finished yet: a slow amber blink */
+.markDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f0a500;
+  animation: blink 1.4s ease-in-out infinite;
 }
 
-.tileIco {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
-  background: var(--icon-bg);
-  border: var(--icon-border-width) solid var(--icon-border-color);
-  color: var(--icon-color);
-}
-
-.tileIco svg {
-  width: 22px;
-  height: 22px;
-}
-
-.tile:hover .tileIco {
-  transform: rotate(-8deg) scale(1.06);
-}
-
-.tileTag {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9aaabb;
-}
-
-.tileTitle {
-  margin: 0;
-  font-family: var(--sh-font-display);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-}
-
-.tileText {
-  margin: 0;
+.winLabel {
+  flex: 1;
+  min-width: 0;
   font-size: 15px;
-  line-height: 1.55;
+  font-weight: 600;
+  color: var(--sh-navy);
+}
+
+.winValue {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
   color: var(--sh-muted);
 }
 
-@keyframes ping {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 60%, transparent);
-  }
-  80%,
-  100% {
-    box-shadow: 0 0 0 8px transparent;
+.winValueDone {
+  color: var(--sh-navy);
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a9bad;
+}
+
+/* ---------- Build: mirrored, navy blueprint, pipeline ---------- */
+.boardBuild {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+
+.boardBuild .side {
+  order: 2;
+}
+
+.stageBuild {
+  background:
+    radial-gradient(70% 60% at 15% 0%, color-mix(in srgb, var(--color-blue) 38%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, rgba(62, 111, 216, 0.45), transparent 70%),
+    linear-gradient(160deg, #03294a 0%, #001a33 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Blueprint grid instead of dots */
+.stageBuild::before {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(85% 80% at 50% 45%, #000 0%, transparent 85%);
+}
+
+.stageBuild .stageNum {
+  top: auto;
+  bottom: -0.2em;
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.12);
+}
+
+.stageBuild .ghost {
+  display: none;
+}
+
+.stageBuild .caption {
+  color: rgba(219, 228, 238, 0.55);
+}
+
+.pipe {
+  width: 100%;
+  color: #fff;
+}
+
+.pipeHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.pipeIco {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #7fd3ff;
+}
+
+.pipeIco svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pipeTitle {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pipeNote {
+  margin-left: auto;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(127, 211, 255, 0.14);
+  border: 1px solid rgba(127, 211, 255, 0.3);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #a8e1ff;
+}
+
+.steps {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The wire joining the steps, and a light that runs down it */
+.steps::before,
+.steps::after {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.steps::before {
+  background: linear-gradient(
+    rgba(127, 211, 255, 0.15),
+    rgba(127, 211, 255, 0.5)
+  );
+}
+
+.steps::after {
+  background: linear-gradient(transparent, #7fd3ff 60%, #fff);
+  height: 46px;
+  bottom: auto;
+  box-shadow: 0 0 12px #7fd3ff;
+  animation: run 2.8s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: stepIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.1s + var(--i) * 0.1s);
+}
+
+.stepN {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #04213d;
+  border: 1px solid rgba(127, 211, 255, 0.45);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #a8e1ff;
+}
+
+.stepN svg {
+  width: 15px;
+  height: 15px;
+}
+
+.stepLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.stepValue {
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: right;
+  color: rgba(219, 228, 238, 0.75);
+}
+
+/* The result: lit up */
+.stepEnd {
+  background: linear-gradient(120deg, var(--color-blue), #3e6fd8);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-blue) 80%, transparent);
+}
+
+.stepEnd .stepN {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-blue);
+}
+
+.stepEnd .stepValue {
+  color: #fff;
+}
+
+/* ---------- Motion ---------- */
+@keyframes fill {
+  to {
+    transform: scaleX(1);
   }
 }
 
-@keyframes trace {
+@keyframes sideIn {
   from {
-    stroke-dashoffset: 100;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes demoIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes run {
+  from {
+    top: 10px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
   }
   to {
-    stroke-dashoffset: 0;
+    top: calc(100% - 56px);
+    opacity: 0;
   }
 }
 
-@keyframes bar {
-  0%,
-  100% {
-    opacity: 0.85;
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
+}
+
+@keyframes blink {
   50% {
-    opacity: 0.35;
-  }
-}
-
-@keyframes wire {
-  to {
-    background-position: 16px 0;
-  }
-}
-
-@keyframes hum {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
+    opacity: 0.3;
   }
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1000px) {
-  .group {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 960px) {
+  .board,
+  .boardBuild {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .featureSlot,
-  .flip .featureSlot {
-    grid-column: 1 / -1;
-    grid-row: auto;
+  .boardBuild .side {
+    order: 0;
+  }
+
+  .stage {
+    min-height: 0;
   }
 }
 
 @media (max-width: 560px) {
-  .group {
-    grid-template-columns: minmax(0, 1fr);
+  .tabs {
+    width: 100%;
   }
 
-  .flow {
-    padding: 16px 12px;
+  .tab {
+    gap: 8px;
+    padding: 11px 10px;
+    font-size: 14px;
   }
 
-  .wire {
-    margin: 0 4px 26px;
+  .tabIco {
+    display: none;
   }
 
-  .node {
-    font-size: 12.5px;
+  .board {
+    padding: 8px;
+    border-radius: 26px;
+  }
+
+  .item {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .stage {
+    padding: 40px 12px 48px;
+  }
+
+  .winBar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .winNote {
+    margin-left: 0;
+  }
+
+  .winDots {
+    display: none;
+  }
+
+  .pipeNote {
+    margin-left: 0;
+  }
+
+  .step {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .stepValue {
+    flex-basis: 100%;
+    padding-left: 48px;
+    text-align: left;
+  }
+
+  .steps::before,
+  .steps::after {
+    left: 28px;
   }
 }
 
+/* Reduced motion: no auto-advance and no entrance animations */
 @media (prefers-reduced-motion: reduce) {
-  .statusDot,
-  .pulseRun,
-  .bars span,
-  .wire,
-  .nodeMain .nodeIco {
+  .side,
+  .demo,
+  .winRow,
+  .markDot,
+  .step,
+  .steps::after {
     animation: none;
   }
 
-  .tile,
-  .tile::before,
-  .tileIco {
+  .steps::after {
+    display: none;
+  }
+
+  .progress {
+    display: none;
+  }
+
+  .thumb,
+  .itemText {
     transition: none;
   }
 }
