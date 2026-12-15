@@ -39,7 +39,7 @@
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: rgba(0, 33, 58, 0.28);
+  border-color: var(--hover-border-color);
   box-shadow: 0 34px 60px -34px rgba(0, 33, 58, 0.5);
 }
 

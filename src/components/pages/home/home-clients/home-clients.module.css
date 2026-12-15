@@ -70,7 +70,7 @@
 }
 
 .item:hover .slot {
-  border-color: var(--sh-accent);
+  border-color: var(--hover-border-color);
   box-shadow: 0 12px 24px -16px rgba(0, 33, 58, 0.35);
 }
 

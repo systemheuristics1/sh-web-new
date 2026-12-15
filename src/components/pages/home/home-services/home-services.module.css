@@ -70,7 +70,7 @@
 
 .card:hover {
   transform: translateY(-5px);
-  border-color: var(--sh-navy);
+  border-color: var(--hover-border-color);
   box-shadow: 0 26px 46px -28px rgba(0, 33, 58, 0.4);
 }
 

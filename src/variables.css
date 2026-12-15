@@ -112,4 +112,8 @@ Variables:
      /images/pages/cursor/base/. --splash-color tints the fluid trail. */
   --cursor-color: #f2b705;
   --splash-color: var(--color-primary);
+
+  /* Card borders on hover (and the open FAQ item). Fixed blue by default,
+     so the yellow theme doesn't change them; editable in the Style panel. */
+  --hover-border-color: var(--color-blue);
 }

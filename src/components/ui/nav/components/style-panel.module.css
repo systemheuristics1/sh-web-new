@@ -430,3 +430,21 @@
   color: color-mix(in srgb, var(--color-text) 70%, transparent);
   cursor: var(--hover-cursor);
 }
+
+/* Hover-border preview: a plain card next to a hovered one */
+.hoverCard {
+  flex: 1;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(0, 33, 58, 0.12);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.hoverCardOn {
+  border-color: var(--hover-border-color);
+  box-shadow: 0 12px 24px -16px rgba(0, 33, 58, 0.35);
+}

@@ -151,6 +151,17 @@ export const CURSOR_PRESETS = [
   },
 ];
 
+export const HOVER_VARS = [
+  { cssVar: "--hover-border-color", label: "Hover border" },
+];
+
+// "Blue" matches variables.css: the fixed blue, whatever the theme
+export const HOVER_PRESETS = [
+  { label: "Blue", values: { "--hover-border-color": "var(--color-blue)" } },
+  { label: "Theme", values: { "--hover-border-color": "var(--color-primary)" } },
+  { label: "Navy", values: { "--hover-border-color": "#00213a" } },
+];
+
 const root = () => document.documentElement;
 
 function readStore() {

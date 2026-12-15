@@ -9,6 +9,8 @@ import {
   BUTTON_WIDTH_VAR,
   CURSOR_PRESETS,
   CURSOR_VARS,
+  HOVER_PRESETS,
+  HOVER_VARS,
   ICON_PRESETS,
   ICON_VARS,
   THEME_PRESETS,
@@ -57,6 +59,14 @@ const SECTIONS = [
     rows: CURSOR_VARS,
     preview: "cursor",
   },
+  {
+    id: "hover",
+    title: "Hover borders",
+    presets: HOVER_PRESETS,
+    dotVars: ["--hover-border-color"],
+    rows: HOVER_VARS,
+    preview: "hover",
+  },
 ];
 
 const SECTION_VARS = (section) => [
@@ -65,7 +75,7 @@ const SECTION_VARS = (section) => [
 ];
 
 // Everything the panel shows, plus colours used for swatches
-const SWATCH_VARS = ["--color-text", "--color-light", "--color-dark"];
+const SWATCH_VARS = ["--color-text", "--color-light", "--color-dark", "--color-blue"];
 const ALL_VARS = [...SECTIONS.flatMap(SECTION_VARS), ...SWATCH_VARS];
 
 const same = (a = "", b = "") => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -84,6 +94,7 @@ function buildSwatches(values) {
     { label: "Primary hover", value: values["--color-primary-hover"] },
     { label: "Primary light", value: values["--color-primary-light"] },
     { label: "Yellow", value: "#f2b705" },
+    { label: "Blue (fixed)", value: values["--color-blue"] },
     { label: "Royal blue", value: "#3e6fd8" },
     { label: "Page background", value: values["--color-light"] },
     { label: "Dark", value: values["--color-dark"] },
@@ -97,6 +108,7 @@ function buildSwatches(values) {
  *  - Buttons: every pill button, normal and hover colours
  *  - Theme colours: the four --color-primary* variables, site-wide
  *  - Cursor: pointer colour and the colour of the splash trail
+ *  - Hover borders: the border cards get on hover
  * Values are CSS variables from variables.css; changes are saved in this browser.
  */
 export default function StylePanel() {
@@ -256,7 +268,12 @@ export default function StylePanel() {
   };
 
   const renderPreview = (kind) =>
-    kind === "cursor" ? (
+    kind === "hover" ? (
+      <div className={styles.previewRow} aria-hidden="true">
+        <span className={styles.hoverCard}>Card</span>
+        <span className={`${styles.hoverCard} ${styles.hoverCardOn}`}>Hovered</span>
+      </div>
+    ) : kind === "cursor" ? (
       <div className={`${styles.previewRow} ${styles.cursorPreview}`}>
         <span className={styles.trail} />
         <span className={styles.pointerDot} />
@@ -300,7 +317,7 @@ export default function StylePanel() {
         aria-label="Style"
         aria-expanded={open}
         aria-haspopup="dialog"
-        title="Icon, button, theme and cursor colours"
+        title="Icon, button, theme, cursor and hover colours"
         onClick={toggle}
       >
         <Palette size={18} strokeWidth={2} />
@@ -319,7 +336,7 @@ export default function StylePanel() {
             <header className={styles.head}>
               <div>
                 <p className={styles.title}>Style</p>
-                <p className={styles.sub}>Icons, buttons, theme and cursor colours, applied live</p>
+                <p className={styles.sub}>Icons, buttons, theme, cursor and hover colours, applied live</p>
               </div>
               <button
                 type="button"
