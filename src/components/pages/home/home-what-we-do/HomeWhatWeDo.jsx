@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { HomeLandingData } from "../../../../data/pages/home/HomeLandingData";
 import Eyebrow from "../../../ui/eyebrow/Eyebrow";
 import Reveal from "../../../ui/reveal/Reveal";
+import SwapText from "../../../ui/swap-text/SwapText";
 import shared from "../home-shared.module.css";
 import styles from "./home-what-we-do.module.css";
 
@@ -127,24 +128,31 @@ function Demo({ demo, icon }) {
           <span className={styles.winIco}>
             <Icon name={icon} width={2} />
           </span>
-          {demo.window}
+          <SwapText text={demo.window} />
         </span>
-        {demo.note && <span className={styles.winNote}>{demo.note}</span>}
+        {demo.note && (
+          <span className={styles.winNote}>
+            <SwapText text={demo.note} />
+          </span>
+        )}
       </div>
 
       <ul className={styles.winRows}>
         {demo.rows.map((row, i) => (
-          <li key={row.label} className={styles.winRow} style={{ "--i": i }}>
+          // Rows stay put between examples; only their text changes
+          <li key={i} className={styles.winRow} style={{ "--i": i }}>
             <span
               className={`${styles.mark} ${row.done ? styles.markDone : ""}`}
             >
               {row.done ? <Tick /> : <span className={styles.markDot} />}
             </span>
-            <span className={styles.winLabel}>{row.label}</span>
+            <span className={styles.winLabel}>
+              <SwapText text={row.label} />
+            </span>
             <span
               className={`${styles.winValue} ${row.done ? styles.winValueDone : ""}`}
             >
-              {row.value}
+              <SwapText text={row.value} align="end" />
             </span>
           </li>
         ))}
@@ -162,22 +170,32 @@ function Pipeline({ demo, icon }) {
         <span className={styles.pipeIco}>
           <Icon name={icon} width={2} />
         </span>
-        <span className={styles.pipeTitle}>{demo.window}</span>
-        {demo.note && <span className={styles.pipeNote}>{demo.note}</span>}
+        <span className={styles.pipeTitle}>
+          <SwapText text={demo.window} />
+        </span>
+        {demo.note && (
+          <span className={styles.pipeNote}>
+            <SwapText text={demo.note} />
+          </span>
+        )}
       </div>
 
       <ol className={styles.steps}>
         {demo.rows.map((row, i) => (
           <li
-            key={row.label}
+            key={i}
             className={`${styles.step} ${i === last ? styles.stepEnd : ""}`}
             style={{ "--i": i }}
           >
             <span className={styles.stepN}>
               {i === last ? <Tick /> : pad(i + 1)}
             </span>
-            <span className={styles.stepLabel}>{row.label}</span>
-            <span className={styles.stepValue}>{row.value}</span>
+            <span className={styles.stepLabel}>
+              <SwapText text={row.label} />
+            </span>
+            <span className={styles.stepValue}>
+              <SwapText text={row.value} align="end" />
+            </span>
           </li>
         ))}
       </ol>
@@ -311,7 +329,9 @@ export default function HomeWhatWeDo() {
                           <span className={styles.itemTitle}>{it.title}</span>
                           <span className={styles.itemNum}>{pad(k + 1)}</span>
                         </span>
-                        <span className={styles.itemText}>{it.text}</span>
+                        <span className={styles.itemText}>
+                          <span className={styles.itemTextIn}>{it.text}</span>
+                        </span>
                       </span>
                       {on && (
                         <span
@@ -330,17 +350,21 @@ export default function HomeWhatWeDo() {
 
           <div className={`${styles.stage} ${build ? styles.stageBuild : ""}`}>
             <span className={styles.stageNum} aria-hidden="true">
-              {pad(active + 1)}
+              <SwapText text={pad(active + 1)} />
             </span>
             <span className={styles.ghost} aria-hidden="true" />
-            <div className={styles.demo} key={`${tab}-${active}`}>
+            {/* The card stays; only the text in it changes (SwapText). It is
+                keyed by tab, so switching Run / Build brings a fresh card. */}
+            <div className={styles.demo} key={tab}>
               {build ? (
                 <Pipeline demo={item.demo} icon={icons[active] || card.icon} />
               ) : (
                 <Demo demo={item.demo} icon={icons[active] || card.icon} />
               )}
             </div>
-            <p className={styles.caption}>Example · {item.title}</p>
+            <p className={styles.caption}>
+              Example · <SwapText text={item.title} />
+            </p>
           </div>
         </div>
       </Reveal>

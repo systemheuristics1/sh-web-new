@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import styles from "./rotating-word.module.css";
+import styles from "../../../ui/swap-text/swap-text.module.css";
 
 const INTERVAL_MS = 2800;
 

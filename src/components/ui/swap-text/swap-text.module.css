@@ -1,6 +1,29 @@
-/* Old and new word share one grid cell so they overlap while swapping */
+/* Letter-by-letter text swap: the old text's letters lift and blur away
+   while the new text's letters rise in with a slight 3D flip. Used by the
+   hero's rotating word and by SwapText. Old and new text share one grid
+   cell so they overlap while swapping. */
 .rot {
   perspective: 600px;
+}
+
+/* SwapText: inline, sized by the new text only. The old text is laid over
+   it (from the start, or from the end for right-aligned text) so a longer
+   old text doesn't leave a gap behind. */
+.swap {
+  position: relative;
+  display: inline-grid;
+  vertical-align: bottom;
+}
+
+.swap > .out {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.swapEnd > .out {
+  left: auto;
+  right: 0;
 }
 
 .in,
@@ -18,13 +41,13 @@
 /* New word: letters rise and flip up into place, left to right */
 .in .ch {
   animation: letterIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 40ms + 0.18s);
+  animation-delay: calc(var(--i) * var(--stagger-in, 40ms) + 0.18s);
 }
 
 /* Old word: letters lift away and blur out, left to right */
 .out .ch {
   animation: letterOut 0.45s cubic-bezier(0.55, 0, 0.75, 0.2) forwards;
-  animation-delay: calc(var(--i) * 25ms);
+  animation-delay: calc(var(--i) * var(--stagger-out, 25ms));
 }
 
 @keyframes letterIn {
