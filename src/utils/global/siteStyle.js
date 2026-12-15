@@ -129,25 +129,26 @@ export const THEME_PRESETS = [
 
 export const CURSOR_VARS = [
   { cssVar: "--cursor-color", label: "Pointer" },
-  { cssVar: "--splash-color", label: "Splash trail" },
+  // Splash animation is turned off in App.jsx; restore this row with it
+  // { cssVar: "--splash-color", label: "Splash trail" },
 ];
 
 // "Theme" follows the theme colours; the others are fixed.
+// (With the splash animation back on, add "--splash-color" to each preset.)
 export const CURSOR_PRESETS = [
   {
     label: "Theme",
     values: {
       "--cursor-color": "var(--color-primary)",
-      "--splash-color": "var(--color-primary)",
     },
   },
   {
     label: "Yellow",
-    values: { "--cursor-color": "#f2b705", "--splash-color": "#f2b705" },
+    values: { "--cursor-color": "#f2b705" },
   },
   {
     label: "Blue",
-    values: { "--cursor-color": "#00b3ff", "--splash-color": "#00b3ff" },
+    values: { "--cursor-color": "#00b3ff" },
   },
 ];
 
@@ -217,6 +218,9 @@ export function syncAccentUnderline() {
    drawn in CURSOR_PNG_COLOR; for any other colour the blue originals in
    /cursor/base/ (pure blue, lightened towards white) are redrawn on a canvas
    in the new colour and handed to CSS as --cursor / --hover-cursor. */
+// Off: the site uses the simple browser cursor (see variables.css), so the
+// colour option is hidden in the panel and saved cursor colours are ignored.
+export const CUSTOM_CURSOR = false;
 const CURSOR_PNG_COLOR = { r: 242, g: 183, b: 5, a: 1 };
 const CURSOR_IMAGES = [
   { cssVar: "--cursor", src: "/images/pages/cursor/base/cursor.png" },
@@ -262,6 +266,7 @@ export function syncCursor() {
     getComputedStyle(root()).getPropertyValue("--cursor-color").trim(),
   );
   const isDefault =
+    !CUSTOM_CURSOR ||
     !color ||
     ["r", "g", "b", "a"].every((k) => color[k] === CURSOR_PNG_COLOR[k]);
 

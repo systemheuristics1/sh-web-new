@@ -9,6 +9,7 @@ import {
   BUTTON_WIDTH_VAR,
   CURSOR_PRESETS,
   CURSOR_VARS,
+  CUSTOM_CURSOR,
   HOVER_PRESETS,
   HOVER_VARS,
   ICON_PRESETS,
@@ -51,7 +52,7 @@ const SECTIONS = [
     dotVars: THEME_VARS.map((v) => v.cssVar),
     rows: THEME_VARS,
   },
-  {
+  CUSTOM_CURSOR && {
     id: "cursor",
     title: "Cursor",
     presets: CURSOR_PRESETS,
@@ -67,7 +68,7 @@ const SECTIONS = [
     rows: HOVER_VARS,
     preview: "hover",
   },
-];
+].filter(Boolean);
 
 const SECTION_VARS = (section) => [
   ...section.rows.map((r) => r.cssVar),
@@ -107,7 +108,7 @@ function buildSwatches(values) {
  *  - Icons: every icon tile on the home page
  *  - Buttons: every pill button, normal and hover colours
  *  - Theme colours: the four --color-primary* variables, site-wide
- *  - Cursor: pointer colour and the colour of the splash trail
+ *  - Cursor: pointer colour (splash-trail colour returns with the animation)
  *  - Hover borders: the border cards get on hover
  * Values are CSS variables from variables.css; changes are saved in this browser.
  */
@@ -275,7 +276,6 @@ export default function StylePanel() {
       </div>
     ) : kind === "cursor" ? (
       <div className={`${styles.previewRow} ${styles.cursorPreview}`}>
-        <span className={styles.trail} />
         <span className={styles.pointerDot} />
         <span className={styles.tryIt}>Hover here to try it</span>
       </div>
@@ -317,7 +317,7 @@ export default function StylePanel() {
         aria-label="Style"
         aria-expanded={open}
         aria-haspopup="dialog"
-        title="Icon, button, theme, cursor and hover colours"
+        title="Icon, button, theme and hover colours"
         onClick={toggle}
       >
         <Palette size={18} strokeWidth={2} />
@@ -336,7 +336,7 @@ export default function StylePanel() {
             <header className={styles.head}>
               <div>
                 <p className={styles.title}>Style</p>
-                <p className={styles.sub}>Icons, buttons, theme, cursor and hover colours, applied live</p>
+                <p className={styles.sub}>Icons, buttons, theme and hover colours, applied live</p>
               </div>
               <button
                 type="button"

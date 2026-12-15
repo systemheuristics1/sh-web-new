@@ -36,11 +36,11 @@
 .steps::before {
   content: "";
   position: absolute;
-  left: 19px;
+  left: 19.5px;
   top: 20px;
   bottom: 20px;
-  width: 2px;
-  background: var(--color-blue); /* fixed blue, not the theme colour */
+  width: 1px;
+  background: var(--sh-navy); /* navy, like the step circles */
 }
 
 .steps li {
@@ -57,8 +57,10 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--color-blue); /* fixed blue, not the theme colour */
-  color: #fff;
+  /* Navy outline, like the icons in the report card (this section only) */
+  background: #fff;
+  border: 1px solid var(--sh-navy);
+  color: var(--sh-navy);
   font-weight: 700;
   box-shadow: 0 0 0 6px var(--sh-bg);
 }

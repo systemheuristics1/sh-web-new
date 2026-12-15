@@ -104,8 +104,12 @@ Variables:
   --rounded: 100px;
   --box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 
-  --cursor: url("/images/pages/cursor/cursor.png") 8 8, auto;
-  --hover-cursor: url("/images/pages/cursor/cursor-hover.png") 8 8, auto;
+  /* Simple browser cursors. For the custom dot/hand PNGs instead, swap in
+     the two commented lines and set CUSTOM_CURSOR = true in siteStyle.js. */
+  --cursor: auto;
+  --hover-cursor: pointer;
+  /* --cursor: url("/images/pages/cursor/cursor.png") 8 8, auto; */
+  /* --hover-cursor: url("/images/pages/cursor/cursor-hover.png") 8 8, auto; */
 
   /* Cursor colours (navbar Style panel). The PNGs above are drawn in
      --cursor-color; any other colour is recoloured at runtime from

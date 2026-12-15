@@ -26,8 +26,9 @@ const HomeMain = () => {
       <HomeReview />
       <HomeProblems />
       <HomeWhatWeDo />
-      <HomeServices />
-      <HomeIndustries />
+      {/* Hidden for now */}
+      {/* <HomeServices /> */}
+      {/* <HomeIndustries /> */}
       <HomeOwnership />
       <HomeHowItWorks />
       <HomeResults />

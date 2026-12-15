@@ -64,112 +64,132 @@ export default function HomeOwnership() {
 
   return (
     <section id="ownership" className={`${shared.wrap} ${shared.sec}`}>
-      <div className={styles.vault}>
-        <div className={styles.grid} aria-hidden="true" />
-        <div className={styles.glow} aria-hidden="true" />
-        <svg
-          className={styles.watermark}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          {ICONS.key}
-        </svg>
+      <div className={styles.scene}>
+        {/* Soft halo around the panel */}
+        <span className={`${styles.orb} ${styles.orbA}`} aria-hidden="true" />
+        <span className={`${styles.orb} ${styles.orbB}`} aria-hidden="true" />
+        <div className={styles.vault}>
+          {/* Lights drifting under the frosted surface */}
+          <span
+            className={`${styles.light} ${styles.lightA}`}
+            aria-hidden="true"
+          />
+          <span
+            className={`${styles.light} ${styles.lightB}`}
+            aria-hidden="true"
+          />
+          <span
+            className={`${styles.light} ${styles.lightC}`}
+            aria-hidden="true"
+          />
+          <div className={styles.grid} aria-hidden="true" />
+          <div className={styles.glow} aria-hidden="true" />
+          <svg
+            className={styles.watermark}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            {ICONS.key}
+          </svg>
 
-        <div className={styles.top}>
-          <Reveal from="left" className={styles.copy}>
-            <Eyebrow className={styles.eyebrow}>{ownership.eyebrow}</Eyebrow>
-            <h2 className={`${shared.h2} ${styles.h2}`}>
-              {ownership.headingLead}{" "}
-              <span className={shared.accent}>{ownership.headingAccent}</span>{" "}
-              {ownership.headingTail}
-            </h2>
-            <p className={styles.lead}>{ownership.description}</p>
+          <div className={styles.top}>
+            <Reveal from="left" className={styles.copy}>
+              <Eyebrow className={styles.eyebrow}>{ownership.eyebrow}</Eyebrow>
+              <h2 className={`${shared.h2} ${styles.h2}`}>
+                {ownership.headingLead}{" "}
+                <span className={shared.accent}>{ownership.headingAccent}</span>{" "}
+                {ownership.headingTail}
+              </h2>
+              <p className={styles.lead}>{ownership.description}</p>
 
-            <p className={styles.rule}>
-              <span className={styles.ruleIco}>
-                <Icon name="shieldCheck" width={2} />
-              </span>
-              <span>
-                <span className={styles.ruleLabel}>Our rule</span>
-                {ownership.rule}
-              </span>
-            </p>
-          </Reveal>
-
-          <Reveal from="right" delay={1} className={styles.stage}>
-            <TiltCard
-              className={styles.register}
-              activeClassName={styles.tilting}
-              max={5}
-            >
-              <header className={styles.rh}>
-                <span className={styles.rhIco}>
-                  <Icon name="key" width={1.9} />
+              <p className={styles.rule}>
+                <span className={styles.ruleIco}>
+                  <Icon name="shieldCheck" width={2} />
                 </span>
-                <span className={styles.rhText}>
-                  <span className={styles.rhTitle}>{register.title}</span>
-                  <span className={styles.rhSub}>{register.subtitle}</span>
+                <span>
+                  <span className={styles.ruleLabel}>Our rule</span>
+                  {ownership.rule}
                 </span>
-                <span className={styles.live}>
-                  <span className={styles.liveDot} aria-hidden="true" />
-                  All yours
-                </span>
-              </header>
-
-              <ul className={styles.rows}>
-                {register.rows.map((row, i) => (
-                  <li
-                    key={row.label}
-                    className={styles.row}
-                    style={{ "--i": i }}
-                  >
-                    <span className={styles.rowIco}>
-                      <Icon name={row.icon} />
-                    </span>
-                    <span className={styles.rowText}>
-                      <span className={styles.rowLabel}>{row.label}</span>
-                      <span className={styles.rowValue}>{row.value}</span>
-                    </span>
-                    <span className={styles.owner}>
-                      <Icon name="check" width={2.6} />
-                      {register.owner}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <footer className={styles.rf}>
-                <span>{register.footer.label}</span>
-                <strong className={styles.zero}>{register.footer.value}</strong>
-              </footer>
-            </TiltCard>
-          </Reveal>
-        </div>
-
-        <ul className={styles.promises}>
-          {ownership.items.map((item, i) => (
-            <Reveal
-              as="li"
-              key={item.title}
-              delay={i + 1}
-              className={styles.promise}
-            >
-              <div className={styles.pTop}>
-                <span className={styles.pIco}>
-                  <Icon name={item.icon} />
-                </span>
-                <span className={styles.pNum}>{pad(i + 1)}</span>
-              </div>
-              <h3 className={styles.pTitle}>{item.title}</h3>
-              <p className={styles.pText}>{item.description}</p>
+              </p>
             </Reveal>
-          ))}
-        </ul>
+
+            <Reveal from="right" delay={1} className={styles.stage}>
+              <TiltCard
+                className={styles.register}
+                activeClassName={styles.tilting}
+                max={5}
+              >
+                <header className={styles.rh}>
+                  <span className={styles.rhIco}>
+                    <Icon name="key" width={1.9} />
+                  </span>
+                  <span className={styles.rhText}>
+                    <span className={styles.rhTitle}>{register.title}</span>
+                    <span className={styles.rhSub}>{register.subtitle}</span>
+                  </span>
+                  <span className={styles.live}>
+                    <span className={styles.liveDot} aria-hidden="true" />
+                    All yours
+                  </span>
+                </header>
+
+                <ul className={styles.rows}>
+                  {register.rows.map((row, i) => (
+                    <li
+                      key={row.label}
+                      className={styles.row}
+                      style={{ "--i": i }}
+                    >
+                      <span className={styles.rowIco}>
+                        <Icon name={row.icon} />
+                      </span>
+                      <span className={styles.rowText}>
+                        <span className={styles.rowLabel}>{row.label}</span>
+                        <span className={styles.rowValue}>{row.value}</span>
+                      </span>
+                      <span className={styles.owner}>
+                        <Icon name="check" width={2.6} />
+                        {register.owner}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <footer className={styles.rf}>
+                  <span>{register.footer.label}</span>
+                  <strong className={styles.zero}>
+                    {register.footer.value}
+                  </strong>
+                </footer>
+              </TiltCard>
+            </Reveal>
+          </div>
+
+          <ul className={styles.promises}>
+            {ownership.items.map((item, i) => (
+              <Reveal
+                as="li"
+                key={item.title}
+                delay={i + 1}
+                className={styles.promise}
+              >
+                <div className={styles.pTop}>
+                  <span className={styles.pIco}>
+                    <Icon name={item.icon} />
+                  </span>
+                  <span className={styles.pNum}>{pad(i + 1)}</span>
+                </div>
+                <h3 className={styles.pTitle}>{item.title}</h3>
+                <p className={styles.pText}>{item.description}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

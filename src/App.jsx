@@ -13,7 +13,8 @@ const App = () => {
     <div className="app">
       {/* <Reb2bTracker /> */}
       <Toaster position="top-center" />
-      <IdleSplashCursor />
+      {/* Splash-cursor animation: turned off for now */}
+      {/* <IdleSplashCursor /> */}
       <BrowserRouter>
         <ProjectRoutes />
       </BrowserRouter>
