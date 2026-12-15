@@ -10,6 +10,192 @@
   z-index: 1;
 }
 
+/* ---------- Background layers ----------
+   Both sit on top of the page background; --hero-grid / --hero-lights
+   (variables.css, navbar Style panel) show or hide each one. */
+
+/* Fine blueprint grid, strongest around the
+   heading and fading out toward the edges */
+.grid {
+  position: absolute;
+  inset: -100px 0 -60px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--hero-grid, 1);
+  transition: opacity 0.5s;
+  background-image:
+    linear-gradient(rgba(0, 33, 58, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 33, 58, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(70% 62% at 50% 42%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 78%);
+  mask-image: radial-gradient(70% 62% at 50% 42%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 78%);
+}
+
+/* Interactive grid: the same grid in blue, with a soft glow, shown only in a
+   circle around the mouse (--mx / --my, set in HomeHero.jsx). The lines line
+   up with .grid because both boxes are the same size. */
+.spot {
+  position: absolute;
+  inset: -100px 0 -60px;
+  z-index: 0;
+  pointer-events: none;
+  --mx: 50%;
+  --my: 40%;
+  opacity: calc(var(--hero-spot, 1) * var(--spot-on, 0));
+  transition: opacity 0.45s;
+  background-image:
+    radial-gradient(240px circle at var(--mx) var(--my), color-mix(in srgb, var(--color-blue) 14%, transparent), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--color-blue) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-blue) 28%, transparent) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    56px 56px,
+    56px 56px;
+  background-repeat: no-repeat, repeat, repeat;
+  background-position:
+    0 0,
+    center center,
+    center center;
+  -webkit-mask-image: radial-gradient(190px circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+  mask-image: radial-gradient(190px circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+}
+
+/* Soft lights: large blurred glows on the sides, drifting slowly. The middle
+   stays clear so the headline reads cleanly. */
+.lights {
+  position: absolute;
+  inset: -40px 0 -120px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--hero-lights, 0);
+  transition: opacity 0.5s;
+}
+
+/* Mouse lights: each light sits in a wrapper that eases toward the mouse
+   (--px / --py, -1…1, set in HomeHero.jsx). Different distances per light
+   give depth; the slow transition makes them float after the cursor.
+   --hero-follow 0 keeps them still. */
+.follow {
+  position: absolute;
+  inset: 0;
+  --reach-x: 200px;
+  --reach-y: 120px;
+  transform: translate(
+    calc(var(--px, 0) * var(--reach-x) * var(--hero-follow, 0)),
+    calc(var(--py, 0) * var(--reach-y) * var(--hero-follow, 0))
+  );
+  transition: transform 1.6s cubic-bezier(0.16, 0.8, 0.24, 1);
+  will-change: transform;
+}
+
+.followBlue {
+  --reach-x: 260px;
+  --reach-y: 150px;
+}
+
+.followSaffron {
+  --reach-x: 180px;
+  --reach-y: 110px;
+  transition-duration: 2.1s;
+}
+
+.followRoyal {
+  --reach-x: 320px;
+  --reach-y: 90px;
+  transition-duration: 2.6s;
+}
+
+.light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  will-change: transform;
+  animation: float 22s ease-in-out infinite alternate;
+}
+
+/* Blue, upper left */
+.lightBlue {
+  width: clamp(340px, 40vw, 620px);
+  aspect-ratio: 1;
+  top: 2%;
+  left: -12%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-blue) 38%, transparent) 0%,
+    transparent 68%
+  );
+}
+
+/* A little saffron, right */
+.lightSaffron {
+  width: clamp(300px, 34vw, 520px);
+  aspect-ratio: 1;
+  top: 18%;
+  right: -4%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-saffron) 30%, transparent) 0%,
+    transparent 68%
+  );
+  animation-duration: 26s;
+  animation-delay: -8s;
+  animation-direction: alternate-reverse;
+}
+
+/* Faint royal blue, low behind the button */
+.lightRoyal {
+  width: clamp(260px, 30vw, 460px);
+  aspect-ratio: 1;
+  bottom: 0;
+  left: 26%;
+  background: radial-gradient(
+    circle,
+    rgba(62, 111, 216, 0.16) 0%,
+    transparent 68%
+  );
+  animation-duration: 30s;
+  animation-delay: -15s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, 40px) scale(1.08);
+  }
+  100% {
+    transform: translate(-30px, 80px) scale(0.96);
+  }
+}
+
+@media (max-width: 700px) {
+  .lightBlue {
+    top: -4%;
+    left: -40%;
+  }
+
+  .lightSaffron {
+    top: 40%;
+    right: -45%;
+  }
+
+  .lightRoyal {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light {
+    animation: none;
+  }
+
+  .follow {
+    transform: none;
+  }
+}
+
 .hc {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,150 @@
+/* Orbit rings behind the hero headline. The rings fade softly toward the
+   middle; the icons fade out fully there, so they only show beside the text
+   and seem to slip behind it. */
+.orbit {
+  position: absolute;
+  inset: 0 0 -40px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--hero-orbit, 0);
+  transition: opacity 0.6s;
+  --warm: #f2b705;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* A little parallax with the mouse (--px / --py from HomeHero.jsx) */
+  transform: translate(
+    calc(var(--px, 0) * -12px * var(--hero-follow, 0)),
+    calc(var(--py, 0) * -8px * var(--hero-follow, 0))
+  );
+  transition: transform 1.4s cubic-bezier(0.16, 0.8, 0.24, 1);
+  animation: orbitIn 1.2s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rings {
+  -webkit-mask-image: radial-gradient(36% 46% at 50% 48%, transparent 30%, rgba(0, 0, 0, 0.4) 70%, #000 100%);
+  mask-image: radial-gradient(36% 46% at 50% 48%, transparent 30%, rgba(0, 0, 0, 0.4) 70%, #000 100%);
+}
+
+/* Shown at the sides only, and faded at the top and bottom edges */
+.travellers {
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 16%, transparent 32%, transparent 68%, #000 84%),
+    linear-gradient(180deg, transparent 2%, #000 16%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, #000 16%, transparent 32%, transparent 68%, #000 84%),
+    linear-gradient(180deg, transparent 2%, #000 16%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.ring {
+  stroke: rgba(0, 33, 58, 0.12);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.ringDashed {
+  stroke: color-mix(in srgb, var(--color-blue) 30%, transparent);
+  stroke-dasharray: 4 7;
+}
+
+/* ---------- Tool dots ----------
+   A small coloured dot; with the mouse on it (.active, set in HeroOrbit.jsx)
+   it opens into the tool's logo in a white chip, with its name below. */
+.dot {
+  fill: var(--color-blue);
+  filter: drop-shadow(0 0 5px var(--color-blue));
+  transition: opacity 0.25s;
+}
+
+.warm .dot {
+  fill: var(--warm);
+  filter: drop-shadow(0 0 5px var(--warm));
+}
+
+.chip,
+.label {
+  opacity: 0;
+  transform: scale(0.2);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.25s,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+}
+
+.label {
+  transform: translateY(-6px);
+}
+
+.chipBg {
+  fill: #fff;
+  stroke: color-mix(in srgb, var(--brand) 35%, transparent);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 10px 18px rgba(0, 33, 58, 0.16));
+}
+
+.logo {
+  fill: var(--brand);
+}
+
+.letters {
+  fill: var(--brand);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-anchor: middle;
+}
+
+.label rect {
+  fill: var(--sh-navy, #00213a);
+}
+
+.label text {
+  fill: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.active .dot {
+  opacity: 0;
+}
+
+.active .chip {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.active .label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes orbitIn {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+/* Too tight beside the text on small screens */
+@media (max-width: 899px) {
+  .orbit {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg {
+    transform: none;
+    animation: none;
+  }
+}

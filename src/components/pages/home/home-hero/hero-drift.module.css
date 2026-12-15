@@ -1,0 +1,183 @@
+/* Floating dots behind the hero. Faded out toward the middle so they stay
+   clear of the text. */
+.drift {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--hero-drift, 0);
+  transition: opacity 0.6s;
+  --warm: #f2b705;
+  -webkit-mask-image: linear-gradient(90deg, #000 16%, transparent 32%, transparent 68%, #000 84%);
+  mask-image: linear-gradient(90deg, #000 16%, transparent 32%, transparent 68%, #000 84%);
+}
+
+/* A dot: wanders on its own loop; all hold still while one is open */
+.dot {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: wander var(--dur, 18s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.paused .dot {
+  animation-play-state: paused;
+}
+
+.core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size, 8px);
+  height: var(--size, 8px);
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--color-blue);
+  box-shadow: 0 0 10px var(--color-blue);
+  transition:
+    opacity 0.25s,
+    scale 0.25s;
+}
+
+.warm .core {
+  background: var(--warm);
+  box-shadow: 0 0 10px var(--warm);
+}
+
+.navy .core {
+  background: var(--color-text);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+.active .core {
+  opacity: 0;
+  scale: 0.3;
+}
+
+@keyframes wander {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(var(--dx), calc(var(--dy) * -0.6));
+  }
+  66% {
+    transform: translate(calc(var(--dx) * -0.5), var(--dy));
+  }
+  100% {
+    transform: translate(calc(var(--dx) * 0.4), calc(var(--dy) * -1));
+  }
+}
+
+/* ---------- Open dot ---------- */
+.open {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  translate: -50% -32px;
+  animation: openIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.4px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  box-shadow: 0 12px 24px rgba(0, 33, 58, 0.16);
+  transition: border-color 0.2s;
+}
+
+/* Each tool zooms in, holds, and zooms out within its half second */
+.logo {
+  display: grid;
+  place-items: center;
+  animation: zoom 0.5s ease-in-out both;
+}
+
+.logoSvg {
+  width: 28px;
+  height: 28px;
+  fill: var(--brand);
+}
+
+.letters {
+  color: var(--brand);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.name {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--sh-navy, #00213a);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: nameIn 0.5s ease-in-out both;
+}
+
+@keyframes openIn {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+@keyframes zoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  45%,
+  72% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes nameIn {
+  0% {
+    opacity: 0.4;
+  }
+  25%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+/* No hover on small screens, and little room beside the text */
+@media (max-width: 899px) {
+  .drift {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .open {
+    animation: none;
+  }
+
+  .logo {
+    animation: none;
+  }
+}

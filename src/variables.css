@@ -124,4 +124,24 @@ Variables:
   /* Card borders on hover (and the open FAQ item). Fixed blue by default,
      so the yellow theme doesn't change them; editable in the Style panel. */
   --hover-border-color: var(--color-blue);
+
+  /* Home hero background layers, 1 = shown, 0 = hidden (Style panel,
+     "Hero background"). --hero-spot lights the grid up around the mouse;
+     --hero-follow makes the soft lights drift toward the mouse;
+     --hero-network shows the connected-systems network (wide screens);
+     --hero-reveal shows it faintly, lighting each side up on mouse hover;
+     --hero-orbit shows thin rings with dots travelling round the headline;
+     --hero-mesh shows a slowly shifting gradient mesh;
+     --hero-globe shows a turning wireframe globe;
+     --hero-drift shows floating dots that open into tool logos on hover. */
+  --hero-grid: 0;
+  --hero-spot: 0;
+  --hero-lights: 0;
+  --hero-follow: 1;
+  --hero-network: 0;
+  --hero-reveal: 0;
+  --hero-orbit: 0;
+  --hero-mesh: 0;
+  --hero-globe: 0;
+  --hero-drift: 1;
 }

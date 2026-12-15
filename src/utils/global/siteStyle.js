@@ -163,6 +163,59 @@ export const HOVER_PRESETS = [
   { label: "Navy", values: { "--hover-border-color": "#00213a" } },
 ];
 
+// Home hero background: each layer is 1 (shown) or 0 (hidden). --hero-spot
+// lights the grid up around the mouse; --hero-follow makes the soft lights
+// drift toward it; --hero-network shows the connected-systems network;
+// --hero-reveal shows it faintly and lights each side up on hover;
+// --hero-orbit shows rings with dots travelling round the headline;
+// --hero-mesh shows a slowly shifting gradient mesh;
+// --hero-globe shows a turning wireframe globe;
+// --hero-drift shows floating dots that open into tool logos on hover.
+// "Hover network" matches variables.css.
+export const HERO_BG_VARS = [
+  "--hero-grid",
+  "--hero-spot",
+  "--hero-lights",
+  "--hero-follow",
+  "--hero-network",
+  "--hero-reveal",
+  "--hero-orbit",
+  "--hero-mesh",
+  "--hero-globe",
+  "--hero-drift",
+];
+
+const heroBg = (grid, spot, lights, follow, network = 0, reveal = 0, orbit = 0, mesh = 0, globe = 0, drift = 0) => ({
+  "--hero-grid": String(grid),
+  "--hero-spot": String(spot),
+  "--hero-lights": String(lights),
+  "--hero-follow": String(follow),
+  "--hero-network": String(network),
+  "--hero-reveal": String(reveal),
+  "--hero-orbit": String(orbit),
+  "--hero-mesh": String(mesh),
+  "--hero-globe": String(globe),
+  "--hero-drift": String(drift),
+});
+
+export const HERO_BG_PRESETS = [
+  { label: "Floating dots", values: heroBg(0, 0, 0, 1, 0, 0, 0, 0, 0, 1) },
+  { label: "Globe", values: heroBg(0, 0, 0, 1, 0, 0, 0, 0, 1) },
+  { label: "Globe + mesh", values: heroBg(0, 0, 0, 1, 0, 0, 0, 1, 1) },
+  { label: "Gradient mesh", values: heroBg(0, 0, 0, 1, 0, 0, 0, 1) },
+  { label: "Mesh + orbit", values: heroBg(0, 0, 0, 1, 0, 0, 1, 1) },
+  { label: "Orbit rings", values: heroBg(0, 0, 0, 1, 0, 0, 1) },
+  { label: "Hover network", values: heroBg(0, 0, 0, 1, 0, 1) },
+  { label: "Network", values: heroBg(0, 0, 1, 1, 1) },
+  { label: "Mouse lights", values: heroBg(0, 0, 1, 1) },
+  { label: "Soft lights", values: heroBg(0, 0, 1, 0) },
+  { label: "Interactive", values: heroBg(1, 1, 0, 0) },
+  { label: "Grid", values: heroBg(1, 0, 0, 0) },
+  { label: "Grid + lights", values: heroBg(1, 0, 1, 0) },
+  { label: "All", values: heroBg(1, 1, 1, 1, 1) },
+  { label: "Off", values: heroBg(0, 0, 0, 0) },
+];
+
 const root = () => document.documentElement;
 
 function readStore() {

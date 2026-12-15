@@ -10,6 +10,8 @@ import {
   CURSOR_PRESETS,
   CURSOR_VARS,
   CUSTOM_CURSOR,
+  HERO_BG_PRESETS,
+  HERO_BG_VARS,
   HOVER_PRESETS,
   HOVER_VARS,
   ICON_PRESETS,
@@ -27,6 +29,15 @@ const PANEL_WIDTH = 340;
 /* One entry per panel section. Each gets presets, an optional preview, its
    colour rows, an optional border-width slider and its own Reset. */
 const SECTIONS = [
+  {
+    id: "hero",
+    title: "Hero background",
+    presets: HERO_BG_PRESETS,
+    dotVars: [],
+    rows: [],
+    vars: HERO_BG_VARS, // switched by the presets only
+    preview: "hero",
+  },
   {
     id: "icons",
     title: "Icons",
@@ -72,14 +83,21 @@ const SECTIONS = [
 
 const SECTION_VARS = (section) => [
   ...section.rows.map((r) => r.cssVar),
+  ...(section.vars || []),
   ...(section.widthVar ? [section.widthVar] : []),
 ];
 
 // Everything the panel shows, plus colours used for swatches
-const SWATCH_VARS = ["--color-text", "--color-light", "--color-dark", "--color-blue"];
+const SWATCH_VARS = [
+  "--color-text",
+  "--color-light",
+  "--color-dark",
+  "--color-blue",
+];
 const ALL_VARS = [...SECTIONS.flatMap(SECTION_VARS), ...SWATCH_VARS];
 
-const same = (a = "", b = "") => a.trim().toLowerCase() === b.trim().toLowerCase();
+const same = (a = "", b = "") =>
+  a.trim().toLowerCase() === b.trim().toLowerCase();
 
 /** Preset values may be var(--x): resolve them against the current values */
 const resolve = (value, values) => {
@@ -100,11 +118,15 @@ function buildSwatches(values) {
     { label: "Page background", value: values["--color-light"] },
     { label: "Dark", value: values["--color-dark"] },
     { label: "Transparent", value: "rgba(0, 0, 0, 0)" },
-  ].filter((s, i, list) => s.value && list.findIndex((o) => same(o.value, s.value)) === i);
+  ].filter(
+    (s, i, list) =>
+      s.value && list.findIndex((o) => same(o.value, s.value)) === i,
+  );
 }
 
 /**
  * Navbar button + floating panel to restyle, live:
+ *  - Hero background: the animated background behind the home hero
  *  - Icons: every icon tile on the home page
  *  - Buttons: every pill button, normal and hover colours
  *  - Theme colours: the four --color-primary* variables, site-wide
@@ -202,7 +224,10 @@ export default function StylePanel() {
           >
             <span className={styles.dots} aria-hidden="true">
               {section.dotVars.map((cssVar) => (
-                <span key={cssVar} style={{ background: preset.values[cssVar] }} />
+                <span
+                  key={cssVar}
+                  style={{ background: preset.values[cssVar] }}
+                />
               ))}
             </span>
             {preset.label}
@@ -269,10 +294,53 @@ export default function StylePanel() {
   };
 
   const renderPreview = (kind) =>
-    kind === "hover" ? (
+    kind === "hero" ? (
+      <div
+        className={`${styles.previewRow} ${styles.heroPreview}`}
+        aria-hidden="true"
+      >
+        <span className={styles.heroMesh} />
+        <span className={styles.heroGrid} />
+        <span className={styles.heroSpot} />
+        <svg className={styles.heroNet} viewBox="0 0 280 78" fill="none">
+          <path d="M18 18 C40 18, 40 46, 62 46 M18 62 C40 62, 40 46, 62 46 M262 22 C240 22, 240 50, 218 50 M262 64 C244 64, 238 50, 218 50" />
+          <circle cx="18" cy="18" r="6" />
+          <circle cx="18" cy="62" r="6" />
+          <circle cx="262" cy="22" r="6" />
+          <circle cx="262" cy="64" r="6" />
+        </svg>
+        <svg className={styles.heroOrbit} viewBox="0 0 280 78" fill="none">
+          <ellipse cx="140" cy="39" rx="78" ry="24" />
+          <ellipse cx="140" cy="39" rx="118" ry="34" />
+          <circle cx="62" cy="39" r="3" />
+          <circle cx="232" cy="25" r="3" />
+          <circle cx="170" cy="72" r="3" />
+        </svg>
+        <svg className={styles.heroGlobe} viewBox="0 0 280 78" fill="none">
+          <circle cx="140" cy="120" r="78" />
+          <ellipse cx="140" cy="120" rx="30" ry="78" />
+          <ellipse cx="140" cy="120" rx="60" ry="78" />
+          <path d="M66 96 Q140 84 214 96" />
+          <path className={styles.heroGlobeArc} d="M100 62 Q130 30 176 56" />
+        </svg>
+        <svg className={styles.heroDrift} viewBox="0 0 280 78" fill="none">
+          <circle cx="24" cy="18" r="3" />
+          <circle cx="52" cy="50" r="2.5" />
+          <circle cx="16" cy="64" r="2" />
+          <circle cx="256" cy="24" r="2.5" />
+          <circle cx="232" cy="58" r="3" />
+          <circle cx="264" cy="66" r="2" />
+        </svg>
+        <span className={styles.heroLights} />
+        <span className={styles.heroLine} />
+        <span className={`${styles.heroLine} ${styles.heroLineShort}`} />
+      </div>
+    ) : kind === "hover" ? (
       <div className={styles.previewRow} aria-hidden="true">
         <span className={styles.hoverCard}>Card</span>
-        <span className={`${styles.hoverCard} ${styles.hoverCardOn}`}>Hovered</span>
+        <span className={`${styles.hoverCard} ${styles.hoverCardOn}`}>
+          Hovered
+        </span>
       </div>
     ) : kind === "cursor" ? (
       <div className={`${styles.previewRow} ${styles.cursorPreview}`}>
@@ -285,14 +353,26 @@ export default function StylePanel() {
           <Palette size={18} />
         </span>
         <span className={`${styles.tile} ${styles.round}`}>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </span>
         <span className={`${styles.tile} ${styles.num}`}>01</span>
       </div>
     ) : (
-      <div className={`${styles.previewRow} ${styles.btnPreview}`} aria-hidden="true">
+      <div
+        className={`${styles.previewRow} ${styles.btnPreview}`}
+        aria-hidden="true"
+      >
         <span className={styles.btnSample}>
           Button
           <span className={styles.btnArrow}>
@@ -336,7 +416,9 @@ export default function StylePanel() {
             <header className={styles.head}>
               <div>
                 <p className={styles.title}>Style</p>
-                <p className={styles.sub}>Icons, buttons, theme and hover colours, applied live</p>
+                <p className={styles.sub}>
+                  Icons, buttons, theme and hover colours, applied live
+                </p>
               </div>
               <button
                 type="button"

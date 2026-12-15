@@ -264,7 +264,8 @@ export const HomeLandingData = {
         label: "Build",
         tab: "Build what's next",
         title: "Build what your business needs next",
-        summary: "New tools and automations, shaped around how your team works.",
+        summary:
+          "New tools and automations, shaped around how your team works.",
         // Build examples are drawn as a pipeline: from where work starts
         // (first step) to the result (last step, highlighted)
         items: [
