@@ -125,8 +125,9 @@
   border-radius: 13px;
   display: grid;
   place-items: center;
-  background: var(--sh-accent);
-  color: var(--color-text);
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .ico svg {

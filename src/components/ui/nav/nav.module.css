@@ -44,6 +44,13 @@
   font-size: var(--font-md-lg);
 }
 
+/* Links, icon style button and mobile menu button */
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
 /* =======================
    Desktop Navigation Links
    ======================= */
@@ -214,6 +221,10 @@
 
   .mobileMenuButton {
     display: block;
+  }
+
+  .navRight {
+    gap: 12px;
   }
 }
 

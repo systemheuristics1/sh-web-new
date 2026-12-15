@@ -3,13 +3,11 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  /* Same blue gradient + white text as the site's default Button */
-  background: linear-gradient(
-    135deg,
-    var(--color-primary) 0%,
-    var(--color-primary-hover) 100%
-  );
-  color: #fff;
+  /* Colours come from the --btn-* variables in variables.css (the navbar
+     Style panel can change them) */
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  border: var(--btn-border-width) solid var(--btn-border-color);
   font-family: var(--sh-font-display, var(--font-family-primary));
   font-weight: 700;
   line-height: 1.6;
@@ -21,23 +19,29 @@
   transition:
     transform 0.3s,
     box-shadow 0.3s,
-    color 0.3s;
+    color 0.3s,
+    border-color 0.3s,
+    background-color 0.45s;
 }
 
+/* Hover fill slides up from the bottom in the opposite colours */
 .btn::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--sh-navy, var(--color-text));
+  background: var(--btn-hover-bg);
   transform: translateY(101%);
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  color: #fff;
-  box-shadow: 0 14px 30px -12px rgba(0, 33, 58, 0.55);
+  /* Base colour fades out too, so a transparent hover background works */
+  background-color: var(--btn-hover-bg);
+  color: var(--btn-hover-color);
+  border-color: var(--btn-hover-border-color);
+  box-shadow: 0 14px 30px -14px rgba(0, 33, 58, 0.4);
 }
 
 .btn:hover::before {
@@ -56,7 +60,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
+  /* Tinted from the text colour, so it works on any button colours */
+  background: color-mix(in srgb, currentColor 18%, transparent);
   transition:
     transform 0.3s,
     background 0.3s;
@@ -68,7 +73,7 @@
 }
 
 .btn:hover .ar {
-  background: rgba(255, 255, 255, 0.16);
+  background: color-mix(in srgb, currentColor 14%, transparent);
   transform: rotate(-45deg);
 }
 
@@ -113,6 +118,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .btn,
   .btn::before,
   .ar {

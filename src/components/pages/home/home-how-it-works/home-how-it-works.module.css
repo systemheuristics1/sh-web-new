@@ -38,7 +38,7 @@
 }
 
 .timeline::after {
-  background: var(--sh-accent);
+  background: var(--color-blue); /* fixed blue, not the theme colour */
   transform-origin: top;
   transform: scaleY(var(--p, 0));
 }
@@ -82,7 +82,7 @@
   display: grid;
   place-items: center;
   background: var(--sh-surface);
-  border: 2px solid var(--sh-accent);
+  border: 2px solid var(--color-blue); /* fixed blue, not the theme colour */
   font-family: var(--sh-font-display);
   font-size: 24px;
   font-weight: 800;
@@ -96,7 +96,7 @@
 /* The fill has reached this step, or it's hovered */
 .reached,
 .step:hover .num {
-  background: var(--sh-accent);
+  background: var(--color-blue); /* fixed blue, not the theme colour */
   color: var(--color-text);
 }
 
@@ -173,6 +173,7 @@
 }
 
 .chk li {
+  position: relative;
   display: flex;
   gap: 14px;
   align-items: flex-start;
@@ -188,6 +189,8 @@
   transform: translateX(4px);
 }
 
+/* Tick circle (::before) and the tick itself (::after), drawn with a mask so
+   both follow the icon style variables */
 .chk li::before {
   content: "";
   flex: none;
@@ -195,9 +198,22 @@
   height: 22px;
   margin-top: 2px;
   border-radius: 50%;
-  background: var(--sh-accent)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='%230B1B2E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / 22px no-repeat;
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+}
+
+.chk li::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 22px;
+  height: 22px;
+  background: var(--icon-color);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
 }
 
 /* ---------- Responsive ---------- */

@@ -96,12 +96,13 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: var(--sh-accent);
-  color: var(--color-text);
   transition:
     background 0.35s,
     color 0.35s,
     transform 0.35s;
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .ico svg {
@@ -110,8 +111,6 @@
 }
 
 .card:hover .ico {
-  background: var(--color-primary-hover);
-  color: var(--color-text);
   transform: rotate(-6deg);
 }
 

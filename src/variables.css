@@ -56,6 +56,16 @@ Variables:
   --color-primary-hover: #0092d0;
   --color-primary-light: #daedff;
   --color-primary-light-hover: #b3d9ff;
+  /* --color-primary: #f2b705;
+  --color-primary-hover: #d9a300;
+  --color-primary-light: #fff4cc;
+  --color-primary-light-hover: #ffe89a; */
+
+  /* Fixed brand blue: parts of the home page that stay blue whatever the
+     primary theme colour is (Sample badge, tech review steps, monitoring
+     visual, Build tile, "Yours" badges) */
+  --color-blue: #00b3ff;
+  --color-blue-hover: #0092d0;
 
   --color-text: #00213a;
   --color-secondary: #8f9eae;
@@ -66,14 +76,40 @@ Variables:
   --color-warning: #ffc107;
   --color-info: #17a2b8;
 
-  --color-light: #daedff;
+  --color-light: #eef2f8;
   --color-dark: #001830;
+
+  /* Icon style: used by every icon tile on the home page.
+     The navbar "Icon style" panel overrides these at runtime
+     (saved in the visitor's browser, see utils/global/iconStyle.js). */
+  --icon-bg: #ffffff;
+  --icon-color: var(--color-text);
+  --icon-border-color: var(--color-text);
+  --icon-border-width: 1px;
+
+  /* Button style: used by every pill button (PillButton).
+     Hover swaps to the opposite colours. The navbar "Style" panel can
+     override these at runtime (saved in the visitor's browser). */
+  --btn-bg: var(--color-primary);
+  --btn-color: #ffffff;
+  --btn-border-color: var(--color-primary);
+  --btn-border-width: 1.5px;
+  --btn-hover-bg: rgba(0, 0, 0, 0);
+  /* transparent */
+  --btn-hover-color: var(--color-primary);
+  --btn-hover-border-color: var(--color-primary);
 
   /* Borders and Shadows */
   --radius: 8px;
-  --rounded: 100px; 
+  --rounded: 100px;
   --box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 
   --cursor: url("/images/pages/cursor/cursor.png") 8 8, auto;
   --hover-cursor: url("/images/pages/cursor/cursor-hover.png") 8 8, auto;
+
+  /* Cursor colours (navbar Style panel). The PNGs above are drawn in
+     --cursor-color; any other colour is recoloured at runtime from
+     /images/pages/cursor/base/. --splash-color tints the fluid trail. */
+  --cursor-color: #f2b705;
+  --splash-color: var(--color-primary);
 }

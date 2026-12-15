@@ -71,9 +71,9 @@
 .blue {
   background:
     radial-gradient(80% 70% at 0% 100%, rgba(255, 255, 255, 0.35), transparent 60%),
-    linear-gradient(140deg, #3ccaff 0%, var(--sh-accent) 55%, #0098e0 100%);
+    linear-gradient(140deg, color-mix(in srgb, var(--color-blue) 72%, #fff) 0%, var(--color-blue) 55%, var(--color-blue-hover) 100%);
   color: var(--color-text);
-  box-shadow: 0 40px 80px -50px rgba(0, 120, 190, 0.9);
+  box-shadow: 0 40px 80px -50px color-mix(in srgb, var(--color-blue-hover) 70%, transparent);
 }
 
 /* Soft rings in the blue tile */
@@ -113,14 +113,17 @@
 }
 
 .dark .ico {
-  background: var(--sh-accent);
-  color: var(--color-text);
-  box-shadow: 0 12px 26px -12px rgba(0, 179, 255, 0.9);
+
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .blue .ico {
-  background: var(--color-text);
-  color: var(--sh-accent);
+
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .tag {
@@ -134,7 +137,7 @@
 
 .dark .tag {
   background: rgba(255, 255, 255, 0.08);
-  color: #cfe7fb;
+  color: #dbe4ee;
 }
 
 .blue .tag {
@@ -167,7 +170,9 @@
   color: rgba(0, 33, 58, 0.78);
 }
 
-/* ---------- Run visual: monitor ---------- */
+/* ---------- Run visual: monitor ----------
+   The heartbeat line and bars, like the Build tile, use the fixed
+   --color-blue rather than the theme colour. */
 .monitor {
   margin-top: auto;
   padding: 18px 20px 20px;
@@ -198,8 +203,8 @@
   gap: 8px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(0, 179, 255, 0.14);
-  color: #bfe9ff;
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  color: color-mix(in srgb, var(--color-primary) 35%, #fff);
   font-size: 12.5px;
   font-weight: 700;
   white-space: nowrap;
@@ -229,13 +234,13 @@
 }
 
 .pulseBase {
-  stroke: rgba(0, 179, 255, 0.22);
+  stroke: color-mix(in srgb, var(--color-blue) 22%, transparent);
 }
 
 .pulseRun {
-  stroke: var(--sh-accent);
+  stroke: var(--color-blue);
   stroke-dasharray: 22 78;
-  filter: drop-shadow(0 0 6px rgba(0, 179, 255, 0.9));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-blue) 90%, transparent));
   animation: trace 3.2s linear infinite;
 }
 
@@ -248,7 +253,7 @@
 .bars span {
   flex: 1;
   border-radius: 3px;
-  background: var(--sh-accent);
+  background: var(--color-blue);
   opacity: 0.85;
   animation: bar 3.2s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.11s);
@@ -358,8 +363,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(0, 179, 255, 0.22),
-    rgba(0, 179, 255, 0) 70%
+    color-mix(in srgb, var(--color-primary) 22%, transparent),
+    transparent 70%
   );
   opacity: 0;
   transform: scale(0.6);
@@ -393,9 +398,10 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: var(--sh-accent);
-  color: var(--color-text);
   transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .tileIco svg {
@@ -434,11 +440,11 @@
 
 @keyframes ping {
   0% {
-    box-shadow: 0 0 0 0 rgba(0, 179, 255, 0.6);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 60%, transparent);
   }
   80%,
   100% {
-    box-shadow: 0 0 0 8px rgba(0, 179, 255, 0);
+    box-shadow: 0 0 0 8px transparent;
   }
 }
 

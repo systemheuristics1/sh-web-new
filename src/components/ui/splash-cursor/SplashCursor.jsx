@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Colors } from "../../../utils/global/Colors";
+import { Colors, getCssVar } from "../../../utils/global/Colors";
+import { parseColor } from "../color-picker/colorUtils";
 
 function SplashCursor({
   SIM_RESOLUTION = 128,
@@ -1138,7 +1139,10 @@ function SplashCursor({
     }
 
     function generateColor() {
-      const PRIMARY_HSV = RGBtoHSV(...Object.values(hexToRgb(Colors.primary())));
+      // --splash-color (navbar Style panel) may be HEX, rgb() or rgba()
+      const splash = parseColor(getCssVar("--splash-color")) ||
+        parseColor(Colors.primary()) || { r: 0, g: 179, b: 255 };
+      const PRIMARY_HSV = RGBtoHSV(splash.r / 255, splash.g / 255, splash.b / 255);
       const LIGHT_HSV = RGBtoHSV(
         ...Object.values(hexToRgb(Colors.primaryLight()))
       );

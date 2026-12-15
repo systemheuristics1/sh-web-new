@@ -25,6 +25,7 @@ import { NavData } from "../../../data/components/nav/NavData";
 import { Constants } from "../../../utils/global/Constants";
 import LazyImage from "../lazy-image/LazyImage";
 import AppLink from "../app-link/AppLink";
+import StylePanel from "./components/StylePanel";
 
 const Nav = () => {
   const navRef = useRef(null);
@@ -121,22 +122,27 @@ const Nav = () => {
             </AppLink>
           </p>
 
-          <ul className={styles.navLinks}>{renderNavLinks()}</ul>
+          <div className={styles.navRight}>
+            <ul className={styles.navLinks}>{renderNavLinks()}</ul>
 
-          <button
-            className={styles.mobileMenuButton}
-            aria-label="Menu"
-            onClick={() =>
-              toggleMobileMenuGsap(
-                mobileMenuRef,
-                isMobileMenuOpen,
-                setIsMobileMenuOpen,
-                styles,
-              )
-            }
-          >
-            {isMobileMenuOpen ? <X /> : <Menu />}
-          </button>
+            {/* Icon and theme colours, applied live */}
+            <StylePanel />
+
+            <button
+              className={styles.mobileMenuButton}
+              aria-label="Menu"
+              onClick={() =>
+                toggleMobileMenuGsap(
+                  mobileMenuRef,
+                  isMobileMenuOpen,
+                  setIsMobileMenuOpen,
+                  styles,
+                )
+              }
+            >
+              {isMobileMenuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
         </div>
       </nav>
 

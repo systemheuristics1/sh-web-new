@@ -75,7 +75,11 @@ function PlanGroup({ group }) {
   return (
     <ul className={styles.rows}>
       {group.rows.map((row) => {
-        const icon = row.bad ? "alert" : group.title.startsWith("Who") ? "lock" : "check";
+        const icon = row.bad
+          ? "alert"
+          : group.title.startsWith("Who")
+            ? "lock"
+            : "check";
         return (
           <li key={row.label}>
             <span className={`${styles.st} ${row.bad ? styles.stBad : ""}`}>
@@ -104,7 +108,9 @@ export default function HomeReview() {
             {review.headingLead}{" "}
             <span className={shared.accent}>{review.headingAccent}</span>
           </h2>
-          <p className={`${shared.muted} ${styles.sub}`}>{review.description}</p>
+          <p className={`${shared.muted} ${styles.sub}`}>
+            {review.description}
+          </p>
 
           <ol className={styles.steps}>
             {review.steps.map((step, i) => (
@@ -131,7 +137,10 @@ export default function HomeReview() {
             ))}
           </ul>
 
-          <AppLink href={review.link.href} className={`${shared.tlink} ${styles.link}`}>
+          <AppLink
+            href={review.link.href}
+            className={`${shared.tlink} ${styles.link}`}
+          >
             {review.link.label}
           </AppLink>
         </Reveal>

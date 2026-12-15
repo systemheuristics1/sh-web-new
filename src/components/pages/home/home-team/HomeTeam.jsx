@@ -50,7 +50,7 @@ export default function HomeTeam() {
               <path
                 d="M66 58a32 32 0 0 1-40 12"
                 fill="none"
-                stroke="#00b3ff"
+                style={{ stroke: "var(--color-primary)" }}
                 strokeWidth="8"
                 strokeLinecap="round"
               />

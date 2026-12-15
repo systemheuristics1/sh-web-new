@@ -85,9 +85,9 @@
   width: var(--icon);
   height: var(--icon);
   border-radius: 50%;
-  background: var(--sh-accent);
-  color: var(--color-text);
-  box-shadow: 0 8px 18px -10px rgba(0, 179, 255, 0.7);
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .icon svg {

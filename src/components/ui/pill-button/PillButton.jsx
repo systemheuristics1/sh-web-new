@@ -4,8 +4,9 @@ import styles from "./pill-button.module.css";
 const isExternal = (href = "") => /^(https?:)?\/\//i.test(href);
 
 /**
- * Pill button with a round arrow. On hover a navy fill slides up from the
- * bottom and the arrow turns -45deg. Pass showArrow={false} for a plain pill.
+ * Pill button with a round arrow. On hover a fill in the opposite colours
+ * slides up from the bottom and the arrow turns -45deg. Colours: the --btn-*
+ * variables in variables.css. Pass showArrow={false} for a plain pill.
  * Internal links go through AppLink (page-reveal transition); external links
  * open in a new tab.
  */

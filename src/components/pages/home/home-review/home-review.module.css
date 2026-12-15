@@ -40,7 +40,7 @@
   top: 20px;
   bottom: 20px;
   width: 2px;
-  background: linear-gradient(var(--sh-accent), rgba(0, 179, 255, 0.15));
+  background: var(--color-blue); /* fixed blue, not the theme colour */
 }
 
 .steps li {
@@ -57,8 +57,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--sh-accent);
-  color: var(--color-text);
+  background: var(--color-blue); /* fixed blue, not the theme colour */
+  color: #fff;
   font-weight: 700;
   box-shadow: 0 0 0 6px var(--sh-bg);
 }
@@ -106,8 +106,9 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--sh-accent);
-  color: var(--color-text);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  background: var(--icon-bg);
+  color: var(--icon-color);
 }
 
 .pi svg {
@@ -132,7 +133,7 @@
   inset: 10% 8%;
   z-index: -1;
   border-radius: 50%;
-  background: rgba(0, 179, 255, 0.35);
+  background: color-mix(in srgb, var(--color-primary) 35%, transparent);
   filter: blur(70px);
   pointer-events: none;
 }
@@ -171,8 +172,9 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: var(--sh-accent);
-  color: var(--color-text);
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .rhIco svg {
@@ -201,7 +203,7 @@
   flex: none;
   padding: 5px 14px;
   border-radius: 999px;
-  background: var(--sh-accent);
+  background: var(--color-blue); /* fixed blue, not the theme colour */
   color: var(--color-text);
   font-size: 13px;
   font-weight: 700;
@@ -216,7 +218,7 @@
   padding: 18px 0;
 }
 
-.group + .group {
+.group+.group {
   border-top: 1px dashed var(--sh-border);
 }
 
@@ -279,8 +281,10 @@
 }
 
 .soon {
-  background: var(--sh-accent);
-  color: var(--color-text);
+
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .later {
@@ -304,8 +308,9 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--sh-accent);
-  color: var(--color-text);
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .st svg {
@@ -315,6 +320,7 @@
 
 .stBad {
   background: rgba(220, 53, 69, 0.14);
+  border-color: transparent;
   color: var(--color-danger);
 }
 

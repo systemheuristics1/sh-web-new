@@ -105,13 +105,13 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: var(--sh-accent);
   font-family: var(--font-family-primary);
   font-weight: 700;
   font-size: 26px;
   line-height: 1;
-  color: var(--color-text);
-  box-shadow: 0 10px 24px -12px rgba(0, 179, 255, 0.7);
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .body {
@@ -232,8 +232,9 @@
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background: var(--sh-accent);
-  color: var(--color-text);
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
 }
 
 .noteIco svg {
@@ -243,20 +244,6 @@
 
 .noteBtn {
   flex: none;
-}
-
-/* navy button fill would vanish on the dark strip: fill white instead */
-.note .noteBtn::before {
-  background: #fff;
-}
-
-.note .noteBtn:hover {
-  color: var(--color-text);
-  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
-}
-
-.note .noteBtn:hover > span {
-  background: rgba(0, 33, 58, 0.12);
 }
 
 /* ---------- Responsive ---------- */
