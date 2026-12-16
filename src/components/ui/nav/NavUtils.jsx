@@ -68,7 +68,10 @@ export const setupNavbarScroll = (navRef, setIsScrolled) => {
         widths.reduced = Math.max(widths.original - 100, 0);
       }
     } else {
-      widths.reduced = Math.max(widths.original - 260, 0);
+      // Below 1500px the bar holds links and the booking button, so it
+      // shrinks less when scrolled
+      const shrink = widths.original < 1500 ? 100 : 260;
+      widths.reduced = Math.max(widths.original - shrink, 0);
     }
     gsap.set(navContainer, { width: widths.original });
   };

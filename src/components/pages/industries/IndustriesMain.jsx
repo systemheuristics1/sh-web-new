@@ -1,45 +1,29 @@
-// Provides an array of sections for the Industries page
-import { lazy, Suspense } from "react";
-import Hero from "./hero/Hero";
-import IndustriesSection from "./industries-section/IndustriesSection";
-import HowWeWorkSection from "./how-we-work/HowWeWorkSection";
-import PageSectionsWrapper from "../../ui/page-sections-wrapper/PageSectionsWrapper";
-import LazyOnVisible from "../../ui/lazy-on-visible/LazyOnVisible";
+// Entry point for the Industries page (redesign).
+// Same look as the redesigned home and Services pages: their shared layout and
+// type (home-shared.module.css), hero background, and colours from the site
+// theme. Copy lives in data/pages/industries/IndustriesLandingData.jsx.
+// The previous page's sections (hero, industries-section, how-we-work) are no
+// longer shown here; the industry pages (/industries/<slug>) are unchanged.
 
-const createLazySection = ({ loader, minHeight = 500, rootMargin = "900px", name = "LazySection" }) => {
-  const ImportedComponent = lazy(loader);
-
-  const LazySection = () => {
-    return (
-      <LazyOnVisible minHeight={minHeight} rootMargin={rootMargin}>
-        <Suspense fallback={null}>
-          <ImportedComponent />
-        </Suspense>
-      </LazyOnVisible>
-    );
-  };
-
-  LazySection.displayName = name;
-
-  return LazySection;
-};
-
-const sections = [
-  { component: Hero, scroll: false },
-  { component: IndustriesSection, scroll: true },
-  { component: HowWeWorkSection, scroll: true },
-  { loader: () => import("../contact/contact-form/ContactForm"), name: "LazyContactForm", scroll: true, minHeight: 760 },
-].map((section) => {
-  if (section.component) return section;
-
-  return {
-    component: createLazySection(section),
-    scroll: section.scroll,
-  };
-});
+import HomeFinalCta from "../home/home-final-cta/HomeFinalCta";
+import HomeHowItWorks from "../home/home-how-it-works/HomeHowItWorks";
+import shared from "../home/home-shared.module.css";
+import IndustriesHero from "./landing/IndustriesHero";
+import IndustriesList from "./landing/IndustriesList";
+import IndustriesOthers from "./landing/IndustriesOthers";
+import IndustriesPattern from "./landing/IndustriesPattern";
 
 const IndustriesMain = () => {
-  return <PageSectionsWrapper sections={sections} parent="industry" />;
+  return (
+    <div className={shared.page}>
+      <IndustriesHero />
+      <IndustriesPattern />
+      <IndustriesList />
+      <IndustriesOthers />
+      <HomeHowItWorks />
+      <HomeFinalCta />
+    </div>
+  );
 };
 
 export default IndustriesMain;

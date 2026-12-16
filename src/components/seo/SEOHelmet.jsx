@@ -2,6 +2,8 @@ import { Helmet } from "react-helmet";
 import { useLocation } from "react-router-dom";
 import { OgData } from "../../data/seo/OgData";
 import { ServiceDetailsData } from "../../data/pages/services/service-details/ServiceDetailsData";
+import { findServiceLanding } from "../../data/pages/services/ServiceLandingDetailsData";
+import { findIndustryLanding } from "../../data/pages/industries/IndustryLandingDetailsData";
 import { IndustryDetailsData } from "../../data/pages/industries/industry-details/IndustryDetailsData";
 import { PortfolioData } from "../../data/pages/portfolio/PortfolioData";
 import { MediaData } from "../../data/pages/media/MediaData";
@@ -112,6 +114,18 @@ const buildFaqSchema = (faqs, canonicalUrl, label) => {
 const getRouteEntity = (normalizedPathname) => {
   if (normalizedPathname.includes("/services/")) {
     const slug = normalizedPathname.split("/").pop();
+    // Redesigned service pages first, in the shape the old data uses
+    const landing = findServiceLanding(slug);
+    if (landing) {
+      return {
+        type: "service",
+        item: {
+          name: landing.title,
+          description: `${landing.summary} ${landing.hero.description}`,
+          faqSection: landing.faq,
+        },
+      };
+    }
     const service = ServiceDetailsData?.eachServiceDetails?.find(
       (item) => item.path === `/${slug}`,
     );
@@ -120,6 +134,18 @@ const getRouteEntity = (normalizedPathname) => {
 
   if (normalizedPathname.includes("/industries/")) {
     const slug = normalizedPathname.split("/").pop();
+    // Redesigned industry pages first, in the shape the old data uses
+    const landing = findIndustryLanding(slug);
+    if (landing) {
+      return {
+        type: "industry",
+        item: {
+          name: landing.title,
+          description: `${landing.hero.description} ${landing.summary}`,
+          faqsSection: landing.faq,
+        },
+      };
+    }
     const industry = IndustryDetailsData.industries?.find(
       (item) => item.path === `/${slug}`,
     );

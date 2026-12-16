@@ -607,7 +607,8 @@ export const HomeLandingData = {
     description:
       "We combine strategy, automation, AI and software engineering to improve how businesses sell, market and operate.",
     linkLabel: "Learn more",
-    linkCards: false,
+    // Each card opens its page (ServiceLandingDetailsData.jsx)
+    linkCards: true,
     items: [
       {
         slug: "sales-automation",

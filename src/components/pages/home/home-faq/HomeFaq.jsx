@@ -27,9 +27,11 @@ const Arrow = () => (
  * Desktop: picking a question on the left swaps the answer into the navy
  * panel on the right (tabs). Phones: the panel is hidden and the answer
  * opens right under the chosen question instead.
+ * Pass `data` (same shape as HomeLandingData.faq) to show other questions,
+ * as the service pages do; `items` may leave out the panel and heading.
  */
-export default function HomeFaq() {
-  const { faq } = HomeLandingData;
+export default function HomeFaq({ data }) {
+  const faq = { ...HomeLandingData.faq, ...data };
   const { items, panel } = faq;
   const [active, setActive] = useState(0);
   const tabsRef = useRef([]);

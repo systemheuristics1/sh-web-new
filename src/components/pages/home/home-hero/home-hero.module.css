@@ -3,6 +3,14 @@
 .hero {
   position: relative;
   padding-top: clamp(96px, 8vw, 104px);
+  /* Every hero (home, services, industries and their detail pages) fills
+     at least the screen, with its content centred in the space below the
+     navbar. svh keeps it steady while mobile address bars show and hide. */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .inner {

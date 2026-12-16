@@ -1,0 +1,677 @@
+/* Industries page (redesign). Built on the home page's shared layout and type
+   (home-shared.module.css) and its colour roles (--sh-*); every colour comes
+   from the site theme in variables.css. The pipeline's styles live in
+   ../../services/landing/services-landing.module.css. */
+
+/* ---------- What we see everywhere ---------- */
+.pattern {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(36px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 30px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow:
+    0 1px 2px rgba(0, 33, 58, 0.04),
+    0 30px 60px -48px rgba(0, 33, 58, 0.45);
+}
+
+.patternItem {
+  padding: clamp(22px, 2.4vw, 32px);
+}
+
+.patternItem + .patternItem {
+  border-left: 1px dashed #e0e8f1;
+}
+
+/* Saffron: these are the pains */
+.patternIco {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: var(--color-saffron-light);
+  border: 1px solid color-mix(in srgb, var(--color-saffron) 35%, transparent);
+  color: var(--color-saffron-dark);
+}
+
+.patternIco svg {
+  width: 22px;
+  height: 22px;
+}
+
+.patternTitle {
+  margin: 0 0 8px;
+  font-family: var(--sh-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.patternText {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+/* ---------- Industry rows ---------- */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 6vw, 88px);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+  scroll-margin-top: 100px;
+}
+
+/* Every other row: photo on the right, columns mirrored */
+.rowFlip {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+
+.rowFlip .media {
+  order: 2;
+}
+
+/* Photo, as on the home industry cards; stays in view beside the text */
+.media {
+  position: sticky;
+  top: 100px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--sh-tint);
+  box-shadow: 0 40px 80px -50px rgba(0, 33, 58, 0.55);
+}
+
+.media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.row:hover .media img {
+  transform: scale(1.04);
+}
+
+/* Navy wash so the caption stays readable */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 33, 58, 0) 50%, rgba(0, 33, 58, 0.6));
+  pointer-events: none;
+}
+
+/* The chat has its own dark background: no wash over it */
+.media:has(.chat)::after {
+  display: none;
+}
+
+.caption {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 18px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Number badge in the Style panel's icon colours */
+.num {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-family: var(--font-family-primary);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  background: var(--icon-bg);
+  border: var(--icon-border-width) solid var(--icon-border-color);
+  color: var(--icon-color);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Example chat (industry without a photo) ---------- */
+.chat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px 28px 76px;
+  background:
+    radial-gradient(70% 50% at 15% 0%, color-mix(in srgb, var(--color-blue) 36%, transparent), transparent 70%),
+    radial-gradient(60% 45% at 100% 100%, rgba(62, 111, 216, 0.45), transparent 70%),
+    linear-gradient(160deg, #03294a 0%, #001a33 70%);
+}
+
+.chat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(80% 70% at 50% 40%, #000 0%, transparent 85%);
+}
+
+.chatPhone {
+  position: relative;
+  width: min(100%, 360px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f4f7fb;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.6);
+}
+
+.chatBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e6ecf3;
+}
+
+.chatLogo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: color-mix(in srgb, #25d366 14%, #fff);
+  color: #25d366;
+}
+
+.chatLogo svg {
+  width: 20px;
+  height: 20px;
+}
+
+.chatTitle {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sh-navy);
+}
+
+.chatStatus {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1faa59;
+}
+
+.chatList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+}
+
+.msg {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  border: 1px solid #e6ecf3;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--sh-navy);
+}
+
+/* Assistant: right side, theme blue */
+.msgBot {
+  align-self: flex-end;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  color: #fff;
+}
+
+.chatFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  background: #fff;
+  border-top: 1px solid #e6ecf3;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sh-navy);
+}
+
+.chatTick {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  color: #fff;
+}
+
+.chatTick svg {
+  width: 11px;
+  height: 11px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  margin: 14px 0 0;
+  font-size: 17.5px;
+  line-height: 1.65;
+}
+
+.label {
+  margin: 28px 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a9bad;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  transition: border-color 0.3s;
+}
+
+.workItem:hover {
+  border-color: var(--hover-border-color, var(--color-blue));
+}
+
+.workTick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-blue) 14%, #fff);
+  color: var(--color-blue);
+}
+
+.workTick svg {
+  width: 12px;
+  height: 12px;
+}
+
+.workTitle {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.workText {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* Real result: problem, then the outcome in a highlighted strip */
+.result {
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow: 0 30px 60px -50px rgba(0, 33, 58, 0.5);
+}
+
+.resultHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid #edf1f6;
+  background: #fbfcfe;
+}
+
+.resultLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-saffron-dark);
+}
+
+.resultLabel::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-saffron);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-saffron) 25%, transparent);
+}
+
+.resultMeta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sh-muted);
+}
+
+.resultBody {
+  margin: 0;
+}
+
+.resultBody > div {
+  padding: 16px 20px;
+}
+
+.resultBody dt {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a9bad;
+}
+
+.resultBody dd {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.resultWin {
+  background: linear-gradient(120deg, var(--color-blue), #3e6fd8);
+  color: #fff;
+}
+
+.resultWin dt {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.resultWin dd {
+  font-weight: 600;
+}
+
+/* Example pipeline on a navy blueprint */
+.example {
+  position: relative;
+  margin-top: 20px;
+  overflow: hidden;
+  padding: clamp(16px, 2vw, 22px);
+  border-radius: 24px;
+  background:
+    radial-gradient(70% 60% at 10% 0%, color-mix(in srgb, var(--color-blue) 34%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, rgba(62, 111, 216, 0.42), transparent 70%),
+    linear-gradient(160deg, #03294a 0%, #001a33 70%);
+  color: #fff;
+}
+
+.exampleLabel {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a8e1ff;
+}
+
+/* Link to the industry's own page */
+.more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--sh-navy);
+  text-decoration: none;
+}
+
+.moreArrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sh-navy);
+  color: #fff;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.3s;
+}
+
+.moreArrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.more:hover .moreArrow {
+  transform: translateX(4px) rotate(-45deg);
+  background: var(--color-primary);
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--sh-navy);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ---------- Other industries ---------- */
+.others {
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow:
+    0 1px 2px rgba(0, 33, 58, 0.04),
+    0 30px 60px -48px rgba(0, 33, 58, 0.45);
+}
+
+.othersTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 18px;
+  padding: clamp(22px, 3vw, 34px);
+  text-align: center;
+}
+
+.othersTitle {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.othersList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.othersList li {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--sh-tint);
+  border: 1px solid var(--sh-border);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.othersNote {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(18px, 2.4vw, 26px) clamp(22px, 3vw, 34px);
+  border-top: 1px dashed #e0e8f1;
+  background: #fbfcfe;
+}
+
+.othersNote p {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.othersIco {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--sh-tint);
+  border: 1px solid var(--sh-border);
+  color: var(--color-blue);
+}
+
+.othersIco svg {
+  width: 22px;
+  height: 22px;
+}
+
+.othersBtn {
+  flex: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .pattern {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .patternItem:nth-child(3) {
+    border-left: 0;
+  }
+
+  .patternItem:nth-child(n + 3) {
+    border-top: 1px dashed #e0e8f1;
+  }
+}
+
+@media (max-width: 960px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowFlip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowFlip .media {
+    order: 0;
+  }
+
+  .media {
+    position: relative;
+    top: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .othersNote {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .pattern {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .patternItem + .patternItem {
+    border-left: 0;
+    border-top: 1px dashed #e0e8f1;
+  }
+
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The chat needs more height than the photos on phones */
+  .media:has(.chat) {
+    aspect-ratio: auto;
+    min-height: 600px;
+  }
+
+  /* Clear of the number badge at the top and the caption at the bottom */
+  .chat {
+    padding: 88px 18px 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media img,
+  .workItem {
+    transition: none;
+  }
+}

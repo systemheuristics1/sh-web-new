@@ -1,41 +1,33 @@
-// Entry point for the Service page sections.
-// Uses reserved lazy sections for lower pinned/heavy blocks.
+// Entry point for the Services page (redesign).
+// Same look as the redesigned home page: its shared layout and type
+// (home-shared.module.css), hero background, and colours from the site theme.
+// Copy lives in data/pages/services/ServicesLandingData.jsx.
+// The previous page's sections (hero, intro-section, services-section,
+// services-process-section, techs-section) are no longer shown here.
 
-import IntroSection from "./intro-section/IntroSection";
-import Hero from "./hero/Hero";
-import PageSectionsWrapper from "../../ui/page-sections-wrapper/PageSectionsWrapper";
-import ServicesSection from "./services-section/ServicesSection";
-import createLazyPageSection from "../../ui/lazy-section/createLazyPageSection";
-
-const sections = [
-  { component: Hero, scroll: false },
-  { component: IntroSection, scroll: true },
-  { component: ServicesSection, scroll: true },
-  {
-    loader: () => import("./services-process-section/ServicesProcessSection"),
-    name: "LazyServicesProcessSection",
-    scroll: true,
-    reserveHeight: "900vh",
-    rootMargin: "4200px",
-  },
-  {
-    loader: () => import("./techs-section/TechsSection"),
-    name: "LazyTechsSection",
-    scroll: true,
-    reserveHeight: "250vh",
-    rootMargin: "3200px",
-  },
-].map((section) => {
-  if (section.component) return section;
-
-  return {
-    component: createLazyPageSection(section),
-    scroll: section.scroll,
-  };
-});
+import HomeFinalCta from "../home/home-final-cta/HomeFinalCta";
+import HomeHowItWorks from "../home/home-how-it-works/HomeHowItWorks";
+import shared from "../home/home-shared.module.css";
+import ServicesBuild from "./landing/ServicesBuild";
+import ServicesHero from "./landing/ServicesHero";
+import ServicesPaths from "./landing/ServicesPaths";
+import ServicesPromise from "./landing/ServicesPromise";
+import ServicesRun from "./landing/ServicesRun";
+import ServicesTools from "./landing/ServicesTools";
 
 const ServicesMain = () => {
-  return <PageSectionsWrapper sections={sections} parent="service" />;
+  return (
+    <div className={shared.page}>
+      <ServicesHero />
+      <ServicesPaths />
+      <ServicesRun />
+      <ServicesBuild />
+      <ServicesTools />
+      <ServicesPromise />
+      <HomeHowItWorks />
+      <HomeFinalCta />
+    </div>
+  );
 };
 
 export default ServicesMain;

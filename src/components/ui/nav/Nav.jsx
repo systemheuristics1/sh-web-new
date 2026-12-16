@@ -3,7 +3,8 @@
 // - Handles scroll-based shrinking and hiding/showing of navbar.
 // - Manages mobile menu open/close state with GSAP animations.
 // - Data sources:
-//    - NavData.navItems: array of nav items with label and href
+//    - NavData.navItems: home page sections (label, id, href "/#id")
+//    - NavData.cta: saffron "Book a 15-minute intro" button (BOOKING_URL)
 //    - Constants?.company?.name: used for logo text
 // - Refs used for:
 //    - navRef: main nav element (for scroll and width animations)
@@ -26,6 +27,19 @@ import { Constants } from "../../../utils/global/Constants";
 import LazyImage from "../lazy-image/LazyImage";
 import AppLink from "../app-link/AppLink";
 import StylePanel from "./components/StylePanel";
+import PillButton from "../pill-button/PillButton";
+import { BOOKING_URL } from "../../../data/pages/home/HomeLandingData";
+
+// Room left above a section for the fixed navbar
+const SECTION_OFFSET = 90;
+
+const scrollToSection = (id, behavior = "smooth") => {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  const top = el.getBoundingClientRect().top + window.scrollY - SECTION_OFFSET;
+  window.scrollTo({ top: Math.max(top, 0), behavior });
+  return true;
+};
 
 const Nav = () => {
   const navRef = useRef(null);
@@ -35,7 +49,9 @@ const Nav = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const { navItems } = NavData;
+  const { navItems, cta } = NavData;
+  const onHome = location.pathname.replace(/\/$/, "") === "";
+  const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
     const cleanup = setupNavbarScroll(navRef, setIsScrolled);
@@ -69,44 +85,80 @@ const Nav = () => {
     };
   }, [isMobileMenuOpen]);
 
-  // Helper to determine if link is active
-  const isLinkActive = (href) => {
-    const currentPath = location.pathname.replace(/\/$/, "");
-    return href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+  // Arriving on the home page with a hash (from another page): scroll to the
+  // section once the page has rendered and the page reveal has finished.
+  useEffect(() => {
+    if (!onHome || !location.hash) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    const timer = window.setTimeout(() => scrollToSection(id), 450);
+    return () => window.clearTimeout(timer);
+  }, [onHome, location.hash, location.key]);
+
+  // Underline the section in view while on the home page
+  useEffect(() => {
+    if (!onHome) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      let current = "";
+      navItems.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const box = el.getBoundingClientRect();
+        if (box.top <= line && box.bottom > line) current = id;
+      });
+      setActiveId(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [onHome, navItems]);
+
+  const closeMobileMenu = () => {
+    if (!isMobileMenuOpen) return;
+    toggleMobileMenuGsap(mobileMenuRef, true, setIsMobileMenuOpen, styles);
   };
 
-  // Render nav links for desktop
-  const renderNavLinks = () => {
-    return navItems?.map(({ label, href }) => (
-      <li key={label}>
-        <AppLink href={href} className={isLinkActive(href) ? styles.activeLink : ""}>
-          {label}
-        </AppLink>
-      </li>
-    ));
+  // On the home page: scroll to the section. Elsewhere AppLink goes to "/#id"
+  // and the effect above scrolls once the home page is shown.
+  const handleSectionClick = (event, id) => {
+    if (!onHome || event.button !== 0 || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    window.history.replaceState(null, "", `#${id}`);
+    if (isMobileMenuOpen) {
+      // Wait for the menu to close and the body scroll lock to be released
+      closeMobileMenu();
+      window.setTimeout(() => scrollToSection(id), 800);
+    } else {
+      scrollToSection(id);
+    }
   };
 
-  // Render nav links for mobile
-  const renderMobileNavLinks = () => {
-    return navItems?.map(({ label, href }) => (
-      <li key={label} className={styles.mobileNavLink}>
+  const renderLinks = (itemClass) =>
+    navItems?.map(({ label, id, href }) => (
+      <li key={id} className={itemClass}>
         <AppLink
           href={href}
-          className={isLinkActive(href) ? styles.activeLink : ""}
-          onClick={() =>
-            toggleMobileMenuGsap(
-              mobileMenuRef,
-              isMobileMenuOpen,
-              setIsMobileMenuOpen,
-              styles,
-            )
-          }
+          className={onHome && activeId === id ? styles.activeLink : ""}
+          aria-current={onHome && activeId === id ? "location" : undefined}
+          onClick={(event) => {
+            handleSectionClick(event, id);
+            if (!onHome) closeMobileMenu();
+          }}
         >
           {label}
         </AppLink>
       </li>
     ));
-  };
 
   return (
     <Container maxWidth="xl">
@@ -122,11 +174,15 @@ const Nav = () => {
             </AppLink>
           </p>
 
-          <div className={styles.navRight}>
-            <ul className={styles.navLinks}>{renderNavLinks()}</ul>
+          <ul className={styles.navLinks}>{renderLinks()}</ul>
 
+          <div className={styles.navRight}>
             {/* Icon and theme colours, applied live */}
             <StylePanel />
+
+            <PillButton href={BOOKING_URL} size="sm" className={styles.cta}>
+              {cta.label}
+            </PillButton>
 
             <button
               className={styles.mobileMenuButton}
@@ -147,7 +203,15 @@ const Nav = () => {
       </nav>
 
       <div ref={mobileMenuRef} className={`${styles.mobileMenu} bgGlassWGlow`}>
-        <ul className={styles.mobileNavLinks}>{renderMobileNavLinks()}</ul>
+        <ul className={styles.mobileNavLinks}>{renderLinks(styles.mobileNavLink)}</ul>
+        <PillButton
+          href={BOOKING_URL}
+          size="md"
+          className={`${styles.cta} ${styles.mobileCta}`}
+          onClick={closeMobileMenu}
+        >
+          {cta.label}
+        </PillButton>
       </div>
     </Container>
   );
