@@ -52,14 +52,16 @@ Variables:
   --padding-layout: 32px 64px;
 
   /* Colors */
+  /* Default theme: Yellow (the Style panel's "Theme" presets) */
+  --color-primary: #f2b705;
+  --color-primary-hover: #d9a300;
+  --color-primary-light: #fff4cc;
+  --color-primary-light-hover: #ffe89a;
+  /* Blue theme:
   --color-primary: #00b3ff;
   --color-primary-hover: #0092d0;
   --color-primary-light: #daedff;
-  --color-primary-light-hover: #b3d9ff;
-  /* --color-primary: #f2b705;
-  --color-primary-hover: #d9a300;
-  --color-primary-light: #fff4cc;
-  --color-primary-light-hover: #ffe89a; */
+  --color-primary-light-hover: #b3d9ff; */
 
   /* Fixed brand blue: parts of the home page that stay blue whatever the
      primary theme colour is (Sample badge, tech review steps, monitoring

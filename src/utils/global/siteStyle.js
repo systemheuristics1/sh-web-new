@@ -106,16 +106,8 @@ export const THEME_VARS = [
   { cssVar: "--color-primary-light-hover", label: "Primary light hover" },
 ];
 
+// "Yellow" matches variables.css (the default theme)
 export const THEME_PRESETS = [
-  {
-    label: "Blue",
-    values: {
-      "--color-primary": "#00b3ff",
-      "--color-primary-hover": "#0092d0",
-      "--color-primary-light": "#daedff",
-      "--color-primary-light-hover": "#b3d9ff",
-    },
-  },
   {
     label: "Yellow",
     values: {
@@ -123,6 +115,15 @@ export const THEME_PRESETS = [
       "--color-primary-hover": "#d9a300",
       "--color-primary-light": "#fff4cc",
       "--color-primary-light-hover": "#ffe89a",
+    },
+  },
+  {
+    label: "Blue",
+    values: {
+      "--color-primary": "#00b3ff",
+      "--color-primary-hover": "#0092d0",
+      "--color-primary-light": "#daedff",
+      "--color-primary-light-hover": "#b3d9ff",
     },
   },
 ];
