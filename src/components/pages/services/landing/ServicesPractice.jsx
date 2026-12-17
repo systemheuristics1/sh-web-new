@@ -104,7 +104,11 @@ export default function ServicesPractice() {
                 <SwapIcon name={items[active].icon} width={2} />
               </span>
               <span className={styles.journeyTitle}>
-                <Swap text={demo.window} all={demos.map((d) => d.window)} wrap />
+                <Swap
+                  text={demo.window}
+                  all={demos.map((d) => d.window)}
+                  wrap
+                />
               </span>
               <span className={styles.journeyNote}>
                 <Swap text={demo.note} all={demos.map((d) => d.note || "")} />
@@ -113,7 +117,11 @@ export default function ServicesPractice() {
 
             <div className={styles.track}>
               {/* The line through the steps, filled on each change */}
-              <span key={active} className={styles.trackFill} aria-hidden="true" />
+              <span
+                key={active}
+                className={styles.trackFill}
+                aria-hidden="true"
+              />
               <ol className={styles.nodes}>
                 {demo.rows.map((row, i) => (
                   <li

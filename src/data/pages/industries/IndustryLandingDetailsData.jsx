@@ -207,7 +207,18 @@ export const IndustryLandingDetails = [
       "whatsapp",
       "zapier",
     ],
-    results: [],
+    // From the Drexel Construction Management case study
+    results: [
+      {
+        industry: "Construction · Project documents",
+        problem:
+          "Project documents were written by hand, with the same details typed again and formatting that changed from job to job.",
+        solution:
+          "Built a document platform with reusable templates and a step-by-step wizard that fills in each project's details.",
+        result:
+          "Project documents now come out of templates as PDF or Word files, consistent on every job.",
+      },
+    ],
     services: ["custom-software", "business-automation", "sales-automation"],
     faq: [
       {
@@ -283,7 +294,18 @@ export const IndustryLandingDetails = [
       "quickbooks",
       "zapier",
     ],
-    results: [],
+    // From the My Digital Self (career coaching) case study
+    results: [
+      {
+        industry: "Education · Coaching and learning",
+        problem:
+          "Learners worked through a coaching workbook on their own, with too few coaches to guide them one to one.",
+        solution:
+          "Built an AI mentor that walks learners through each workbook activity and answers questions from the book.",
+        result:
+          "Learners get guidance at any time of day, and their progress through every activity is saved.",
+      },
+    ],
     services: ["ai-agents", "custom-software", "business-automation"],
     faq: [
       {

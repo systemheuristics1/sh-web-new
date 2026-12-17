@@ -4,7 +4,8 @@ import Reveal from "../../../ui/reveal/Reveal";
 import shared from "../../home/home-shared.module.css";
 import styles from "./industry-landing.module.css";
 
-/* Real results in this industry (same entries as the home "Real results") */
+/* Real results in this industry (from the home "Real results" or our
+   case studies) */
 export default function IndustryLandingResults({ industry }) {
   const common = IndustryLandingCommon.results;
   const { labels } = common;

@@ -17,7 +17,7 @@
   content: "";
   position: absolute;
   inset: 0 40px 60px 0;
-  border-radius: 30px;
+  border-radius: var(--radius);
   background: var(--sh-tint);
 }
 
@@ -58,7 +58,7 @@
   z-index: 1;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: var(--radius);
   background: var(--sh-tint);
   box-shadow: 0 30px 60px -30px rgba(0, 33, 58, 0.35);
 }
@@ -105,7 +105,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: 4px 16px;
   padding: 18px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   transition:
@@ -122,7 +122,7 @@
   grid-row: span 2;
   width: 44px;
   height: 44px;
-  border-radius: 13px;
+  border-radius: var(--radius);
   display: grid;
   place-items: center;
   background: var(--icon-bg);

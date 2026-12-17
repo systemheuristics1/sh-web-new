@@ -6,7 +6,7 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 40px;
+  border-radius: var(--radius);
   background: var(--sh-navy);
   color: #eaf6ff;
 }
@@ -136,7 +136,7 @@
 
 @media (max-width: 640px) {
   .box {
-    border-radius: 28px;
+    border-radius: var(--radius);
   }
 
   .s3 {

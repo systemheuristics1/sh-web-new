@@ -30,7 +30,8 @@
   height: 7px;
   border-radius: 50%;
   background: var(--color-saffron);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-saffron) 25%, transparent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-saffron) 25%, transparent);
 }
 
 /* ---------- Hero ---------- */
@@ -74,7 +75,7 @@
   width: 100%;
   padding: clamp(24px, 3vw, 38px);
   overflow: hidden;
-  border-radius: 30px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   box-shadow:
@@ -105,8 +106,16 @@
    stands apart from the white Run card */
 .pathBuild {
   background:
-    radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--color-blue) 16%, transparent), transparent 70%),
-    radial-gradient(60% 50% at 0% 100%, rgba(62, 111, 216, 0.1), transparent 70%),
+    radial-gradient(
+      70% 60% at 100% 0%,
+      color-mix(in srgb, var(--color-blue) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 50% at 0% 100%,
+      rgba(62, 111, 216, 0.1),
+      transparent 70%
+    ),
     linear-gradient(160deg, #f3f9ff 0%, #e6f1fc 100%);
   border-color: color-mix(in srgb, var(--color-blue) 22%, var(--sh-border));
 }
@@ -140,7 +149,7 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--sh-navy);
   color: #fff;
 }
@@ -219,10 +228,17 @@
 }
 
 /* ---------- Run: one card, its content changing by itself ---------- */
+/* The service on the left, its example window on the right */
 .runCard {
-  margin-top: clamp(36px, 4vw, 56px);
-  padding: clamp(14px, 1.6vw, 20px);
-  border-radius: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: 1120px;
+  margin: clamp(36px, 4vw, 56px) auto 0;
+  padding: clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px)
+    clamp(14px, 1.6vw, 20px) clamp(24px, 3.4vw, 48px);
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   box-shadow:
@@ -230,118 +246,89 @@
     0 40px 80px -56px rgba(0, 33, 58, 0.5);
 }
 
-/* Tabs on a tinted rail, with the play/pause button at the end */
-.runHead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px;
-  border-radius: 22px;
-  background: var(--sh-tint);
-  border: 1px solid var(--sh-border);
+.runInfo {
+  min-width: 0;
 }
 
-.runTabs {
+/* "01 / 04" in place of tabs */
+.runCount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--sh-font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sh-navy);
+}
+
+.runCountOf {
+  font-size: 15px;
+  color: #a9b6c4;
+}
+
+/* Where we are: one thin bar per service, and the buttons beside them */
+.runNav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.runSegs {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.runTab {
+/* A tall, invisible button around a thin bar, so it's easy to click */
+.runSeg {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  padding: 12px 16px;
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: 16px;
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  color: var(--sh-muted);
+  display: block;
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
-  transition:
-    background 0.3s,
-    color 0.3s,
-    border-color 0.3s,
-    box-shadow 0.3s;
 }
 
-.runTab:hover {
-  color: var(--sh-navy);
-  background: color-mix(in srgb, #fff 55%, transparent);
-}
-
-.runTab:focus-visible,
-.runPlay:focus-visible {
-  outline: 2px solid var(--sh-navy);
-  outline-offset: 2px;
-}
-
-.runTabOn,
-.runTabOn:hover {
-  background: var(--sh-surface);
-  border-color: var(--sh-border);
-  color: var(--sh-navy);
-  box-shadow: 0 10px 24px -16px rgba(0, 33, 58, 0.45);
-}
-
-.runTabIco {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--color-blue) 8%, #fff);
-  border: 1px solid var(--sh-border);
-  color: color-mix(in srgb, var(--color-blue) 55%, var(--sh-muted));
-  transition:
-    background 0.3s,
-    color 0.3s,
-    border-color 0.3s;
-}
-
-.runTabOn .runTabIco {
-  background: var(--color-blue);
-  border-color: var(--color-blue);
-  color: #fff;
-}
-
-.runTabIco svg {
-  width: 17px;
-  height: 17px;
-}
-
-.runTabLabel {
-  flex: 1;
-  min-width: 0;
-  font-size: 16px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.runTabNum {
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #a9b6c4;
-}
-
-/* Time left on this tab: fills left to right, then the card moves on */
-.runTabBar {
+.runSeg::before,
+.runSegFill {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 0;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+}
+
+.runSeg::before {
+  content: "";
+  background: var(--sh-border);
+  transition: background 0.3s;
+}
+
+.runSeg:hover::before {
+  background: color-mix(in srgb, var(--color-blue) 35%, var(--sh-border));
+}
+
+.runSegDone::before,
+.runSegOn::before {
+  background: var(--color-blue);
+}
+
+/* While playing, the current bar fills instead of being full */
+.runSegOn:has(.runSegFill)::before {
+  background: var(--sh-border);
+}
+
+.runSegFill {
   background: var(--color-blue);
   transform-origin: left center;
   animation-name: tabFill;
@@ -349,13 +336,24 @@
   animation-fill-mode: forwards;
 }
 
-.runPlay {
-  flex: none;
+.runSeg:focus-visible,
+.runBtn:focus-visible {
+  outline: 2px solid var(--sh-navy);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.runBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.runBtn {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-right: 4px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid var(--sh-border);
   background: var(--sh-surface);
@@ -363,40 +361,43 @@
   cursor: pointer;
   transition:
     border-color 0.3s,
+    background 0.3s,
     transform 0.3s;
 }
 
-.runPlay:hover {
+.runBtn:hover {
   border-color: var(--hover-border-color, var(--color-blue));
+  background: var(--sh-tint);
   transform: scale(1.06);
 }
 
-.runPlay svg {
-  width: 16px;
-  height: 16px;
+.runBtn svg {
+  width: 15px;
+  height: 15px;
 }
 
-/* The service: what it is and what's included, beside its example window */
-.runBody {
+/* The back button: the arrow turned round */
+.runBack {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 64px);
-  padding: clamp(22px, 3vw, 40px) clamp(10px, 2vw, 26px) clamp(10px, 1.4vw, 18px);
-}
-
-.runInfo {
-  min-width: 0;
+  transform: scaleX(-1);
 }
 
 /* The window on a light blueprint, like the Build card above */
 .runStage {
   position: relative;
   padding: clamp(18px, 3vw, 44px);
-  border-radius: 26px;
+  border-radius: var(--radius);
   background:
-    radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--color-blue) 16%, transparent), transparent 70%),
-    radial-gradient(60% 50% at 0% 100%, rgba(62, 111, 216, 0.1), transparent 70%),
+    radial-gradient(
+      70% 60% at 100% 0%,
+      color-mix(in srgb, var(--color-blue) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 50% at 0% 100%,
+      rgba(62, 111, 216, 0.1),
+      transparent 70%
+    ),
     linear-gradient(160deg, #f3f9ff 0%, #e6f1fc 100%);
   border: 1px solid color-mix(in srgb, var(--color-blue) 22%, var(--sh-border));
   overflow: hidden;
@@ -472,7 +473,7 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--sh-tint);
   border: 1px solid var(--sh-border);
   color: var(--color-blue);
@@ -481,16 +482,6 @@
 .cardIco svg {
   width: 24px;
   height: 24px;
-}
-
-/* Big outlined number, as on the home board */
-.cardNum {
-  font-family: var(--sh-font-display);
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 0.9;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--sh-border);
 }
 
 .cardTitle {
@@ -506,59 +497,11 @@
   font-size: 16.5px;
 }
 
-.label {
-  margin: 22px 0 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #8a9bad;
-}
-
-.included {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.included li {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  font-size: 15.5px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.incTick {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-blue) 14%, #fff);
-  color: var(--color-blue);
-}
-
-.incText {
-  flex: 1;
-  min-width: 0;
-}
-
-.incTick svg {
-  width: 11px;
-  height: 11px;
-}
-
 /* Example window, at the bottom of each card */
 .window {
   margin: 0;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid rgba(0, 33, 58, 0.08);
   box-shadow:
@@ -696,10 +639,18 @@
   position: relative;
   overflow: hidden;
   padding: clamp(26px, 4.4vw, 60px);
-  border-radius: 34px;
+  border-radius: var(--radius);
   background:
-    radial-gradient(60% 50% at 10% 0%, color-mix(in srgb, var(--color-blue) 34%, transparent), transparent 70%),
-    radial-gradient(50% 45% at 100% 100%, rgba(62, 111, 216, 0.42), transparent 70%),
+    radial-gradient(
+      60% 50% at 10% 0%,
+      color-mix(in srgb, var(--color-blue) 34%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 45% at 100% 100%,
+      rgba(62, 111, 216, 0.42),
+      transparent 70%
+    ),
     linear-gradient(160deg, #03294a 0%, #001a33 70%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
@@ -825,7 +776,8 @@
 .prxTabOn:hover {
   color: #fff;
   background: linear-gradient(120deg, var(--color-blue), #3e6fd8);
-  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-blue) 80%, transparent);
+  box-shadow: 0 10px 24px -12px
+    color-mix(in srgb, var(--color-blue) 80%, transparent);
 }
 
 .prxTabOn svg {
@@ -876,8 +828,9 @@
 /* The example: a journey from where the work starts to the result */
 .journey {
   margin: 0;
-  padding: clamp(22px, 3vw, 40px) clamp(18px, 3vw, 44px) clamp(26px, 3.4vw, 44px);
-  border-radius: 28px;
+  padding: clamp(22px, 3vw, 40px) clamp(18px, 3vw, 44px)
+    clamp(26px, 3.4vw, 44px);
+  border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 30px 60px -40px rgba(0, 10, 25, 0.8);
@@ -898,7 +851,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #7fd3ff;
@@ -1066,7 +1019,7 @@
 .pipe {
   margin: 0;
   padding: clamp(18px, 2vw, 24px);
-  border-radius: 24px;
+  border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -1084,7 +1037,7 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #7fd3ff;
@@ -1183,7 +1136,7 @@
   align-items: center;
   gap: 12px;
   padding: 8px 14px 8px 8px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -1225,7 +1178,8 @@
 .stepEnd {
   background: linear-gradient(120deg, var(--color-blue), #3e6fd8);
   border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-blue) 80%, transparent);
+  box-shadow: 0 18px 40px -18px
+    color-mix(in srgb, var(--color-blue) 80%, transparent);
 }
 
 .stepEnd .stepN {
@@ -1254,7 +1208,7 @@
   align-items: center;
   gap: 12px;
   padding: 22px 10px 18px;
-  border-radius: 22px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   text-align: center;
@@ -1335,7 +1289,7 @@
 
 .promiseItem {
   padding: clamp(22px, 2.4vw, 30px);
-  border-radius: 26px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   transition:
@@ -1354,7 +1308,7 @@
   width: 46px;
   height: 46px;
   margin-bottom: 18px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--sh-tint);
   border: 1px solid var(--sh-border);
   color: var(--color-blue);
@@ -1459,14 +1413,22 @@
 
 @media (max-width: 960px) {
   .paths,
-  .runBody {
+  .runCard {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .runCard {
+    padding: clamp(14px, 1.6vw, 20px);
+  }
+
+  .runInfo {
+    padding: 14px 10px 0;
   }
 
   /* Example pills: two a row, the play button beside them */
   .prxRail {
     width: 100%;
-    border-radius: 22px;
+    border-radius: var(--radius);
   }
 
   .prxTabs {
@@ -1477,28 +1439,7 @@
 
   .prxTab {
     justify-content: center;
-    border-radius: 16px;
-  }
-
-  /* Tabs: icon above a short label */
-  .runTab {
-    flex-direction: column;
-    gap: 7px;
-    padding: 10px 4px 12px;
-    text-align: center;
-  }
-
-  .runTabLabel {
-    font-size: 13.5px;
-  }
-
-  .runTabNum {
-    display: none;
-  }
-
-  .runTabBar {
-    left: 10px;
-    right: 10px;
+    border-radius: var(--radius);
   }
 
   .promise {
@@ -1511,54 +1452,21 @@
 }
 
 @media (max-width: 600px) {
-  .runCard {
-    border-radius: 26px;
+  .runInfo {
+    padding: 10px 4px 0;
   }
 
-  .runHead {
-    gap: 4px;
-    padding: 4px;
-    border-radius: 18px;
+  .runNav {
+    gap: 12px;
   }
 
-  .runTabs {
-    gap: 2px;
-  }
-
-  .runTab {
-    border-radius: 14px;
-  }
-
-  .runTabIco {
-    width: 30px;
-    height: 30px;
-    border-radius: 10px;
-  }
-
-  .runTabLabel {
-    font-size: 12px;
-    white-space: normal;
-    line-height: 1.25;
-  }
-
-  .runPlay {
+  .runBtn {
     width: 34px;
     height: 34px;
-    margin-right: 2px;
-  }
-
-  .runPlay svg {
-    width: 13px;
-    height: 13px;
-  }
-
-  .runBody {
-    padding: 22px 6px 6px;
   }
 
   .runStage {
     padding: 12px;
-    border-radius: 20px;
   }
 
   .promise {
@@ -1615,7 +1523,7 @@
 
   .journey {
     padding: 18px 16px 20px;
-    border-radius: 22px;
+    border-radius: var(--radius);
   }
 
   .journeyHead {
@@ -1626,7 +1534,7 @@
   .journeyIco {
     width: 38px;
     height: 38px;
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
 
   /* The journey runs top to bottom */
@@ -1695,9 +1603,8 @@
     animation: none;
   }
 
-  .runTab,
-  .runTabIco,
-  .runPlay,
+  .runSeg::before,
+  .runBtn,
   .prxTab,
   .prxPlay,
   .path,

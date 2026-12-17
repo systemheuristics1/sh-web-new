@@ -36,7 +36,7 @@
   gap: 10px;
   font-size: 18px;
   color: var(--color-text);
-  border-radius: 15px;
+  border-radius: var(--radius);
   transform-origin: bottom left;
   transition:
     transform 0.3s ease,

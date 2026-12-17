@@ -60,7 +60,7 @@ export const ServicesPageData = {
       },
     ],
   },
-    techsSection: {
+  techsSection: {
     intro: {
       title: `TECHNOLOGIES`,
       description: `Explore the modern technologies, AI frameworks, cloud platforms, and development tools we use to build scalable, secure, and high-performance AI-driven systems for our clients.`,

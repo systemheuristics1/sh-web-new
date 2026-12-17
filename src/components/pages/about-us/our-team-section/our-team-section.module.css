@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: start;
   gap: 10px;
-  border-radius: 15px;
+  border-radius: var(--radius);
   text-align: center;
 }
 

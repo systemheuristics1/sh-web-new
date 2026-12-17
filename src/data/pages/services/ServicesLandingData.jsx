@@ -53,42 +53,18 @@ export const ServicesLandingData = {
     headingAccent: "what you have.",
     description:
       "Keep the software you already rely on working, fast, and secure, without hiring an in-house team.",
-    includedLabel: "What's included",
     exampleLabel: "Example",
-    // The one card's tabs change by themselves; these label the controls
-    tabsLabel: "Run services",
+    // The card moves through the services by itself; these label it and its
+    // buttons
+    label: "Run services",
+    prevLabel: "Previous service",
+    nextLabel: "Next service",
     pauseLabel: "Pause the slideshow",
     playLabel: "Play the slideshow",
     // Icons, in order: apps, bug, lock, server. Examples: the home page demos.
     items: runCard.items.map((item, i) => ({
       ...item,
       icon: ["apps", "bug", "lock", "server"][i],
-      included: [
-        [
-          "A full review of your code, hosting, and accounts",
-          "Access moved into your company's name",
-          "Plain-English notes on how it all fits together",
-          "Day-to-day support from the first week",
-        ],
-        [
-          "Bugs fixed in a clear order of priority",
-          "Broken integrations repaired and watched",
-          "Slow pages and reports made fast",
-          "Causes fixed, not just the symptoms",
-        ],
-        [
-          "Security monitoring and alerts",
-          "Backups, with restores tested",
-          "Software and plugin updates",
-          "Access removed when people leave",
-        ],
-        [
-          "Domains and hosting brought into one place",
-          "Unused subscriptions cancelled",
-          "You as the owner of every account",
-          "One record of everything you run",
-        ],
-      ][i],
     })),
   },
 

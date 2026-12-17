@@ -70,7 +70,8 @@ Variables:
   --color-blue-hover: #0092d0;
   /* Saffron accent (fixed): small highlights such as section labels */
   --color-saffron: #ff9933;
-  --color-saffron-dark: #b85f00; /* text on light saffron */
+  --color-saffron-dark: #b85f00;
+  /* text on light saffron */
   --color-saffron-light: #fff0dd;
 
   --color-text: #00213a;
@@ -106,7 +107,7 @@ Variables:
   --btn-hover-border-color: var(--color-primary);
 
   /* Borders and Shadows */
-  --radius: 8px;
+  --radius: 10px;
   --rounded: 100px;
   --box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 

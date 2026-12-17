@@ -76,7 +76,7 @@
 .social {
   width: 50px;
   height: 50px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--color-primary);
   color: var(--color-primary-light);
   padding: 12px;
@@ -128,7 +128,7 @@
    Chip / Interest Button
 ========================= */
 .chip {
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-weight: var(--font-regular);
 
   cursor: var(--hover-cursor);

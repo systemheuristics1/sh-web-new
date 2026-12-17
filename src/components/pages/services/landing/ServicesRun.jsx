@@ -23,7 +23,9 @@ function ExampleWindow({ items, active, label }) {
           <i />
         </span>
         <span className={styles.winTitle}>
-          <span className={styles.winIco}><SwapIcon name={icon} width={2} /></span>
+          <span className={styles.winIco}>
+            <SwapIcon name={icon} width={2} />
+          </span>
           <span className="sr-only">{label}: </span>
           <Swap text={demo.window} all={demos.map((d) => d.window)} />
         </span>
@@ -64,13 +66,15 @@ function ExampleWindow({ items, active, label }) {
 }
 
 /* Run: one card for the four services for software you already have.
-   Tabs along the top; the card moves through them by itself (a line fills
-   in the active tab, see useSlideshow) and only the text in it changes,
-   letter by letter, as in the home "What we do" card. */
+   It moves through them by itself; a row of thin bars under the text shows
+   where it is (the current bar fills, see useSlideshow), with back, pause,
+   and next buttons beside it. Only the text changes, letter by letter, as
+   in the home "What we do" card. */
 export default function ServicesRun() {
   const { run } = ServicesLandingData;
   const { items } = run;
-  const show = useSlideshow(items.length);
+  const count = items.length;
+  const show = useSlideshow(count);
   const { active, playing } = show;
   const item = items[active];
 
@@ -86,119 +90,109 @@ export default function ServicesRun() {
       </Reveal>
 
       <Reveal from="zoom">
-        <div className={styles.runCard} {...show.boxProps}>
-          <div className={styles.runHead}>
-            <div
-              role="tablist"
-              aria-label={run.tabsLabel}
-              className={styles.runTabs}
-            >
-              {items.map((tab, i) => {
-                const selected = i === active;
-                return (
-                  <button
-                    key={tab.title}
-                    ref={show.tabRef(i)}
-                    type="button"
-                    role="tab"
-                    id={`run-tab-${i}`}
-                    aria-selected={selected}
-                    aria-controls="run-panel"
-                    tabIndex={selected ? 0 : -1}
-                    className={`${styles.runTab} ${selected ? styles.runTabOn : ""}`}
-                    onClick={() => show.setActive(i)}
-                    onKeyDown={show.onTabKey}
-                  >
-                    <span className={styles.runTabIco}>
-                      <Icon name={tab.icon} width={2} />
-                    </span>
-                    <span className={styles.runTabLabel}>{tab.title}</span>
-                    <span className={styles.runTabNum} aria-hidden="true">
-                      {pad(i + 1)}
-                    </span>
-                    {/* Fills over SLIDE_MS, then moves the card on */}
-                    {selected && playing && (
-                      <span
-                        key={active}
-                        className={styles.runTabBar}
-                        style={{
-                          animationDuration: `${SLIDE_MS}ms`,
-                          animationPlayState: show.running ? "running" : "paused",
-                        }}
-                        onAnimationEnd={show.next}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
-                );
-              })}
+        <div
+          className={styles.runCard}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={run.label}
+          {...show.boxProps}
+        >
+          {/* The service, then where we are and the controls */}
+          <div className={styles.runInfo}>
+            <div className={styles.cardTop}>
+              <span className={styles.cardIco}>
+                <SwapIcon name={item.icon} width={1.9} />
+              </span>
+              <span className={styles.runCount} aria-hidden="true">
+                <Swap
+                  text={pad(active + 1)}
+                  all={items.map((_, i) => pad(i + 1))}
+                />
+                <span className={styles.runCountOf}>/ {pad(count)}</span>
+              </span>
             </div>
 
-            <button
-              type="button"
-              className={styles.runPlay}
-              onClick={show.toggle}
-              aria-label={playing ? run.pauseLabel : run.playLabel}
-              title={playing ? run.pauseLabel : run.playLabel}
-            >
-              <Icon name={playing ? "stop" : "play"} width={2.2} />
-            </button>
-          </div>
+            <h3 className={styles.cardTitle}>
+              <Swap text={item.title} all={items.map((it) => it.title)} />
+            </h3>
+            <p className={`${shared.muted} ${styles.cardText}`}>
+              <Swap text={item.text} all={items.map((it) => it.text)} wrap />
+            </p>
 
-          {/* The card and its window stay put; only the text changes */}
-          <div
-            id="run-panel"
-            role="tabpanel"
-            aria-labelledby={`run-tab-${active}`}
-            className={styles.runBody}
-          >
-            <div className={styles.runInfo}>
-              <div className={styles.cardTop}>
-                <span className={styles.cardIco}>
-                  <SwapIcon name={item.icon} width={1.9} />
-                </span>
-                <span className={styles.cardNum} aria-hidden="true">
-                  <Swap
-                    text={pad(active + 1)}
-                    all={items.map((_, i) => pad(i + 1))}
-                    align="end"
-                  />
-                </span>
-              </div>
-
-              <h3 className={styles.cardTitle}>
-                <Swap text={item.title} all={items.map((it) => it.title)} />
-              </h3>
-              <p className={`${shared.muted} ${styles.cardText}`}>
-                <Swap text={item.text} all={items.map((it) => it.text)} wrap />
-              </p>
-
-              <p className={styles.label}>{run.includedLabel}</p>
-              <ul className={styles.included}>
-                {item.included.map((point, i) => (
-                  <li key={i}>
-                    <span className={styles.incTick}>
-                      <Tick />
-                    </span>
-                    <span className={styles.incText}>
-                      <Swap
-                        text={point}
-                        all={items.map((it) => it.included[i] || "")}
-                        wrap
-                      />
-                    </span>
+            <div className={styles.runNav}>
+              <ol className={styles.runSegs}>
+                {items.map((it, i) => (
+                  <li key={it.title}>
+                    <button
+                      type="button"
+                      className={`${styles.runSeg} ${i < active ? styles.runSegDone : ""} ${
+                        i === active ? styles.runSegOn : ""
+                      }`}
+                      aria-label={it.title}
+                      aria-current={i === active ? "step" : undefined}
+                      onClick={() => show.setActive(i)}
+                    >
+                      {/* Fills over SLIDE_MS, then moves the card on */}
+                      {i === active && playing && (
+                        <span
+                          key={active}
+                          className={styles.runSegFill}
+                          style={{
+                            animationDuration: `${SLIDE_MS}ms`,
+                            animationPlayState: show.running
+                              ? "running"
+                              : "paused",
+                          }}
+                          onAnimationEnd={show.next}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
                   </li>
                 ))}
-              </ul>
-            </div>
+              </ol>
 
-            <div className={styles.runStage}>
-              <ExampleWindow
-                items={items}
-                active={active}
-                label={run.exampleLabel}
-              />
+              <div className={styles.runBtns}>
+                <button
+                  type="button"
+                  className={styles.runBtn}
+                  onClick={() => show.setActive((active - 1 + count) % count)}
+                  aria-label={run.prevLabel}
+                  title={run.prevLabel}
+                >
+                  <span className={styles.runBack}>
+                    <Icon name="arrow" width={2.2} />
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={styles.runBtn}
+                  onClick={show.toggle}
+                  aria-label={playing ? run.pauseLabel : run.playLabel}
+                  title={playing ? run.pauseLabel : run.playLabel}
+                >
+                  <Icon name={playing ? "stop" : "play"} width={2.2} />
+                </button>
+                <button
+                  type="button"
+                  className={styles.runBtn}
+                  onClick={show.next}
+                  aria-label={run.nextLabel}
+                  title={run.nextLabel}
+                >
+                  <Icon name="arrow" width={2.2} />
+                </button>
+              </div>
             </div>
+          </div>
+
+          {/* The window stays put; only its text changes */}
+          <div className={styles.runStage}>
+            <ExampleWindow
+              items={items}
+              active={active}
+              label={run.exampleLabel}
+            />
           </div>
         </div>
       </Reveal>

@@ -88,7 +88,7 @@
 
 .result {
   overflow: hidden;
-  border-radius: 26px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   box-shadow:
@@ -164,8 +164,9 @@
 }
 
 /* ---------- Sound familiar? ---------- */
-/* The problems as paper notes: taped on at a slight tilt (--tilt), each in a
-   light theme colour (--note), with the bottom corner folded */
+/* The problems as paper notes, cut like the other cards on the site (white,
+   bordered, upright). Each keeps its own light theme colour (--note) on the
+   tape and the folded bottom corner. */
 .notesLead {
   margin: 0;
   max-width: 560px;
@@ -185,16 +186,14 @@
 
 .note {
   --note: var(--color-primary-light);
-  --tilt: -2deg;
   position: relative;
   padding: 34px 28px 36px;
-  border-radius: 12px 12px 0 12px;
-  background: var(--note);
-  border: 1px solid rgba(0, 33, 58, 0.06);
+  border-radius: var(--radius) var(--radius) 0 var(--radius);
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
   box-shadow:
-    0 1px 2px rgba(0, 33, 58, 0.06),
-    0 26px 44px -30px rgba(0, 33, 58, 0.5);
-  transform: rotate(calc(var(--tilt) * var(--tilt-k, 1)));
+    0 1px 2px rgba(0, 33, 58, 0.04),
+    0 30px 60px -50px rgba(0, 33, 58, 0.45);
   transition:
     transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
     box-shadow 0.4s;
@@ -202,19 +201,17 @@
 
 .note:nth-child(2) {
   --note: var(--sh-tint);
-  --tilt: 1.6deg;
 }
 
 .note:nth-child(3) {
   --note: var(--color-saffron-light);
-  --tilt: -1.2deg;
 }
 
 .note:hover {
-  transform: translateY(-6px) rotate(0deg);
+  transform: translateY(-6px);
   box-shadow:
-    0 1px 2px rgba(0, 33, 58, 0.06),
-    0 34px 54px -30px rgba(0, 33, 58, 0.55);
+    0 1px 2px rgba(0, 33, 58, 0.04),
+    0 34px 60px -40px rgba(0, 33, 58, 0.5);
 }
 
 /* Folded corner */
@@ -225,11 +222,11 @@
   bottom: -1px;
   width: 30px;
   height: 30px;
-  border-radius: 10px 0 0 0;
+  border-radius: var(--radius) 0 0 0;
   background: linear-gradient(
     315deg,
     var(--sh-bg) 50%,
-    color-mix(in srgb, var(--note), #00213a 9%) 50%
+    color-mix(in srgb, var(--note), #00213a 6%) 50%
   );
   box-shadow: -2px -2px 5px rgba(0, 33, 58, 0.06);
 }
@@ -242,14 +239,10 @@
   width: 96px;
   height: 26px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 2px 6px rgba(0, 33, 58, 0.1);
-  transform: translateX(-50%) rotate(-4deg);
-}
-
-.note:nth-child(2) .noteTape {
-  transform: translateX(-50%) rotate(3deg);
+  background: color-mix(in srgb, var(--note) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--note), #00213a 8%);
+  box-shadow: 0 2px 6px rgba(0, 33, 58, 0.08);
+  transform: translateX(-50%);
 }
 
 .noteNum {
@@ -286,8 +279,8 @@
   color: rgba(0, 33, 58, 0.72);
 }
 
-/* Hidden until the notes come into view, then each drops on and settles
-   at its tilt. Only the start of the drop is held (backwards), so hover
+/* Hidden until the notes come into view, then each drops into place.
+   Only the start of the drop is held (backwards), so hover
    still moves the note afterwards. */
 .notes:not(.notesSeen) .note {
   opacity: 0;
@@ -301,8 +294,7 @@
 @keyframes noteDrop {
   from {
     opacity: 0;
-    transform: translateY(-48px)
-      rotate(calc(var(--tilt) * var(--tilt-k, 1) * -3));
+    transform: translateY(-40px);
   }
 }
 
@@ -319,7 +311,7 @@
   margin: clamp(40px, 5vw, 64px) 0 0;
   padding: 6px clamp(20px, 3.4vw, 48px);
   list-style: none;
-  border-radius: 32px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   box-shadow: 0 40px 80px -60px rgba(0, 33, 58, 0.5);
@@ -392,7 +384,7 @@
   gap: clamp(24px, 4vw, 56px);
   margin-top: clamp(48px, 6vw, 88px);
   padding: clamp(22px, 3.4vw, 44px);
-  border-radius: 32px;
+  border-radius: var(--radius);
   background: linear-gradient(
     135deg,
     var(--sh-surface) 30%,
@@ -523,7 +515,7 @@
   align-items: center;
   gap: 16px;
   padding: 14px 20px 14px 18px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
 }
@@ -586,7 +578,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* One note under another, still tilted */
+  /* One note under another */
   .notes {
     grid-template-columns: minmax(0, 1fr);
     max-width: 540px;
@@ -610,11 +602,6 @@
 }
 
 @media (max-width: 600px) {
-  /* Less tilt, so the corners stay clear of the screen edge */
-  .notes {
-    --tilt-k: 0.5;
-  }
-
   .note {
     padding: 30px 22px 32px;
   }
@@ -624,7 +611,7 @@
   }
 
   .ledger {
-    border-radius: 26px;
+    border-radius: var(--radius);
   }
 
   .ledgerRow {
@@ -646,7 +633,7 @@
   }
 
   .flow {
-    border-radius: 26px;
+    border-radius: var(--radius);
   }
 
   /* The value goes under the label */

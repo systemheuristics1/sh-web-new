@@ -41,7 +41,7 @@
 }
 .tag {
   padding: 5px 15px;
-  border-radius: 15px;
+  border-radius: var(--radius);
   font-weight: 600;
 
   display: flex;
@@ -51,7 +51,7 @@
 
   background-color: rgba(255, 255, 255, 0.327);
 
-  border-radius: 15px;
+  border-radius: var(--radius);
   border: 1px solid white;
   filter: drop-shadow(0 0 15px rgb(182, 227, 255));
   backdrop-filter: blur(3px);

@@ -24,7 +24,7 @@
   object-fit: cover;
   margin-top: 15px;
   max-width: 400px;
-  border-radius: 20px;
+  border-radius: var(--radius);
 }
 .icon {
   width: 20px;

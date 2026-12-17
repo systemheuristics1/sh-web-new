@@ -6,7 +6,7 @@ import { pad } from "../../services/landing/servicesUtils";
 import styles from "./industry-landing.module.css";
 
 /* "Sound familiar?" for an industry page: the industry's problems as
-   paper notes, each taped on at a slight tilt in a light theme colour.
+   paper notes, each with a light theme colour on its tape and folded corner.
    When they come into view they drop on one after another. (The service
    pages show their problems as cards instead.) */
 export default function IndustryLandingProblems({ industry, copy }) {

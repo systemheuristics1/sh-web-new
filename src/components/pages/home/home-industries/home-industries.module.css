@@ -23,7 +23,7 @@
   display: flex;
   flex-direction: column;
   padding: 12px;
-  border-radius: 30px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   color: var(--color-text);
@@ -49,7 +49,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: var(--radius);
   background: var(--sh-tint);
 }
 
@@ -199,7 +199,7 @@
   align-items: center;
   gap: 20px 24px;
   padding: 22px 22px 22px 26px;
-  border-radius: 26px;
+  border-radius: var(--radius);
   background: var(--sh-navy);
   color: #eaf6ff;
 }
@@ -231,7 +231,7 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--icon-bg);
   border: var(--icon-border-width) solid var(--icon-border-color);
   color: var(--icon-color);

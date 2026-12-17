@@ -27,7 +27,7 @@
   display: flex;
   flex-direction: column;
   padding: 10px;
-  border-radius: 30px;
+  border-radius: var(--radius);
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   box-shadow: 0 1px 2px rgba(0, 33, 58, 0.04);
@@ -53,7 +53,7 @@
   align-items: start;
   gap: 18px;
   padding: 20px 20px 22px;
-  border-radius: 22px;
+  border-radius: var(--radius);
   background:
     radial-gradient(
       120% 90% at 100% 0%,
@@ -86,7 +86,7 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 15px;
+  border-radius: var(--radius);
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
   background: var(--icon-bg);
   border: var(--icon-border-width) solid var(--icon-border-color);
@@ -233,7 +233,7 @@
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 14px;
   padding: 20px 20px 22px;
-  border-radius: 22px;
+  border-radius: var(--radius);
   background: var(--sh-navy);
   font-size: 15px;
 }
@@ -260,7 +260,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 13px;
+  border-radius: var(--radius);
   background: var(--icon-bg);
   border: var(--icon-border-width) solid var(--icon-border-color);
   color: var(--icon-color);
