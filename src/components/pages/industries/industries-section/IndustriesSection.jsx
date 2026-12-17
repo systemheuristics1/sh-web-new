@@ -72,9 +72,7 @@ const IndustriesSection = ({ lenisRef, parent }) => {
                 className={styles.workItem}
               >
                 <div className={styles.workItemImg}>
-                  <div
-                    className={styles.workItemImgWrapper}
-                  >
+                  <div className={styles.workItemImgWrapper}>
                     <LazyImage
                       src={item?.image || ""}
                       alt={name}

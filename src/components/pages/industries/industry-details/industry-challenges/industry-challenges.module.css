@@ -13,7 +13,8 @@
 
 .track {
   display: flex;
-  gap: 2rem;  align-items: stretch;
+  gap: 2rem;
+  align-items: stretch;
   padding: 1.5rem;
   flex-wrap: nowrap;
 }
@@ -37,7 +38,9 @@
   color: var(--color-text);
   border-radius: 15px;
   transform-origin: bottom left;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .image {

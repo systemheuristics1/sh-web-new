@@ -16,7 +16,7 @@ export default function ServicesPaths() {
           <a
             href={`#${path.id}`}
             onClick={(e) => scrollToSection(e, path.id)}
-            className={`${styles.path} ${i === 1 ? styles.pathDark : ""}`}
+            className={`${styles.path} ${i === 1 ? styles.pathBuild : ""}`}
           >
             <span className={styles.pathTop}>
               <span className={styles.pathIco}>

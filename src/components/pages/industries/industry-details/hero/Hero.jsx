@@ -4,11 +4,7 @@ import GradientText from "../../../../ui/gradient-text/GradientText";
 const Hero = ({ industry }) => {
   const hero = industry?.hero ?? {};
 
-  const {
-    title = "",
-    description = "",
-    bannerImage = "",
-  } = hero;
+  const { title = "", description = "", bannerImage = "" } = hero;
 
   // If nothing meaningful exists, don’t render
   if (!title && !description && !bannerImage) {

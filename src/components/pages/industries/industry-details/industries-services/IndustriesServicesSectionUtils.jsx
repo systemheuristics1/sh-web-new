@@ -33,8 +33,8 @@ export const initJobCardsAnimation = (containerRef, cardRefs) => {
       // Create scroll-trigger for each card
       ScrollTrigger.create({
         trigger: card,
-        start: "top 90%", 
-        end: "top 80%", 
+        start: "top 90%",
+        end: "top 80%",
         scrub: true, // smooth scrubbing
         onUpdate: (self) => {
           // Animate scale and opacity based on scroll progress

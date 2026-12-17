@@ -32,6 +32,26 @@
   white-space: nowrap;
 }
 
+/* Wrapping text (SwapText wrap): a block as wide as its parent; the old
+   text is laid over the full width so it wraps the same way */
+.swapWrap {
+  display: grid;
+}
+
+.swapWrap > .out {
+  right: 0;
+}
+
+.swapWrap > .in,
+.swapWrap > .out {
+  white-space: normal;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .ch {
   display: inline-block;
   transform-origin: 50% 100%;

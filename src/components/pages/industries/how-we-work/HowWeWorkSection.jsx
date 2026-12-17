@@ -13,7 +13,9 @@ const HowWeWorkSection = () => {
 
   const section = IndustriesData?.howWeWorkSection ?? {};
   const intro = section?.intro ?? {};
-  const processSteps = Array.isArray(section?.processSteps) ? section.processSteps : [];
+  const processSteps = Array.isArray(section?.processSteps)
+    ? section.processSteps
+    : [];
 
   useLayoutEffect(() => {
     // only init animation when there are cards
@@ -53,7 +55,10 @@ const HowWeWorkSection = () => {
                 <div className={styles.cardContent}>
                   <div className={styles.imgWrapper}>
                     {!!info?.img && (
-                      <LazyImage src={info.img} alt={info?.title ?? `step-${index}`} />
+                      <LazyImage
+                        src={info.img}
+                        alt={info?.title ?? `step-${index}`}
+                      />
                     )}
                   </div>
                   <div className={styles.infoWrapper}>

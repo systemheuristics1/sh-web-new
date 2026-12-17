@@ -13,9 +13,7 @@ const Hero = () => {
   } = hero;
 
   const scrollToServices = () => {
-    const element = document.getElementById(
-      "industries-page-industry-section"
-    );
+    const element = document.getElementById("industries-page-industry-section");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }

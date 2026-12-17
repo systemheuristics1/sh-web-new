@@ -278,7 +278,7 @@
   background: var(--color-blue);
   transform-origin: left;
   transform: scaleX(0);
-  animation: fill 6s linear forwards;
+  animation: fill 3.6s linear forwards; /* time on each tab */
   animation-play-state: paused;
 }
 

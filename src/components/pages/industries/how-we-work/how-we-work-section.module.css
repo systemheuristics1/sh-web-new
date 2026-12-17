@@ -63,10 +63,9 @@
     flex-direction: column;
     gap: 10px;
   }
-.imgWrapper img {
-  height: 100px; 
-}
-
+  .imgWrapper img {
+    height: 100px;
+  }
 }
 @media screen and (max-width: 450px) {
 }

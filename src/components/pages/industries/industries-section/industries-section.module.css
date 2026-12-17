@@ -34,13 +34,13 @@
   max-height: 60%;
   object-fit: contain;
 }
-.workItemImgWrapper{
+.workItemImgWrapper {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100%;
   width: 100%;
-  background: linear-gradient(135deg,#beebff 0%, #5bb7ed 100%);
+  background: linear-gradient(135deg, #beebff 0%, #5bb7ed 100%);
   object-fit: contain;
 }
 

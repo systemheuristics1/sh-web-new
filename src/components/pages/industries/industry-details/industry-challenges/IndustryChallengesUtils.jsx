@@ -36,7 +36,7 @@ export const initExpertiseAnimation = ({ container, track, cards }) => {
               trigger: container,
               start: "top 75%",
             },
-          }
+          },
         );
       });
     }, container);
@@ -79,7 +79,7 @@ export const initExpertiseAnimation = ({ container, track, cards }) => {
             end: "left 50%",
             scrub: true,
           },
-        }
+        },
       );
     });
 

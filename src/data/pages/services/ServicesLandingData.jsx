@@ -55,6 +55,10 @@ export const ServicesLandingData = {
       "Keep the software you already rely on working, fast, and secure, without hiring an in-house team.",
     includedLabel: "What's included",
     exampleLabel: "Example",
+    // The one card's tabs change by themselves; these label the controls
+    tabsLabel: "Run services",
+    pauseLabel: "Pause the slideshow",
+    playLabel: "Play the slideshow",
     // Icons, in order: apps, bug, lock, server. Examples: the home page demos.
     items: runCard.items.map((item, i) => ({
       ...item,
@@ -100,6 +104,10 @@ export const ServicesLandingData = {
       title: "What it looks like once it's built",
       description:
         "Work that used to pass between people, inboxes, and spreadsheets runs from start to finish on its own.",
+      // One example at a time, moving on by itself; these label the controls
+      tabsLabel: "Examples",
+      pauseLabel: "Pause the examples",
+      playLabel: "Play the examples",
       // Pipelines: the home page Build demos
       items: buildCard.items.map((item, i) => ({
         title: item.title,

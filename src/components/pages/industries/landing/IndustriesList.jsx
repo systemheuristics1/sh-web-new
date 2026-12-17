@@ -53,10 +53,7 @@ export default function IndustriesList() {
             id={item.slug}
             className={`${styles.row} ${i % 2 ? styles.rowFlip : ""}`}
           >
-            <Reveal
-              from={i % 2 ? "right" : "left"}
-              className={styles.media}
-            >
+            <Reveal from={i % 2 ? "right" : "left"} className={styles.media}>
               {item.image ? (
                 <img
                   src={item.image.src}
@@ -86,12 +83,7 @@ export default function IndustriesList() {
                     <span className={styles.workTick}>
                       <Tick />
                     </span>
-                    <span>
-                      <span className={styles.workTitle}>{work.title}</span>
-                      <span className={`${shared.muted} ${styles.workText}`}>
-                        {work.text}
-                      </span>
-                    </span>
+                    <span className={styles.workTitle}>{work.title}</span>
                   </li>
                 ))}
               </ul>
@@ -104,7 +96,10 @@ export default function IndustriesList() {
                 </div>
               )}
 
-              <AppLink href={`/industries/${item.slug}`} className={styles.more}>
+              <AppLink
+                href={`/industries/${item.slug}`}
+                className={styles.more}
+              >
                 {list.linkLabel}
                 <span className="sr-only"> in {item.title.toLowerCase()}</span>
                 <span className={styles.moreArrow}>

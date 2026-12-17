@@ -112,7 +112,11 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 33, 58, 0) 50%, rgba(0, 33, 58, 0.6));
+  background: linear-gradient(
+    180deg,
+    rgba(0, 33, 58, 0) 50%,
+    rgba(0, 33, 58, 0.6)
+  );
   pointer-events: none;
 }
 
@@ -170,8 +174,16 @@
   place-items: center;
   padding: 28px 28px 76px;
   background:
-    radial-gradient(70% 50% at 15% 0%, color-mix(in srgb, var(--color-blue) 36%, transparent), transparent 70%),
-    radial-gradient(60% 45% at 100% 100%, rgba(62, 111, 216, 0.45), transparent 70%),
+    radial-gradient(
+      70% 50% at 15% 0%,
+      color-mix(in srgb, var(--color-blue) 36%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 45% at 100% 100%,
+      rgba(62, 111, 216, 0.45),
+      transparent 70%
+    ),
     linear-gradient(160deg, #03294a 0%, #001a33 70%);
 }
 
@@ -184,6 +196,224 @@
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: radial-gradient(80% 70% at 50% 40%, #000 0%, transparent 85%);
+}
+
+/* Phone version: no panel, the chat drawn inside a phone */
+.chatInPhone {
+  position: relative;
+  inset: auto;
+  padding: 0;
+  background: none;
+}
+
+.chatInPhone::before {
+  display: none;
+}
+
+/* Phone proportions, a little shorter than a real one (9 by 17) so there's
+   no empty screen under the chat; it only grows taller if a chat needs
+   more room */
+.device {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 290px);
+  aspect-ratio: 9 / 17;
+  padding: 10px;
+  border-radius: 54px;
+  background: linear-gradient(160deg, #22344a 0%, #0c1826 60%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
+    0 50px 90px -40px rgba(0, 33, 58, 0.6),
+    0 20px 40px -30px rgba(0, 33, 58, 0.5);
+}
+
+/* Side buttons */
+.device::before,
+.device::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: #1a2a3c;
+}
+
+.device::before {
+  left: -3px;
+  top: 120px;
+  height: 56px;
+  box-shadow: 0 -44px 0 -10px #1a2a3c;
+}
+
+.device::after {
+  right: -3px;
+  top: 150px;
+  height: 80px;
+}
+
+.deviceScreen {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 45px;
+  background: #fff;
+}
+
+.deviceIsland {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 50%;
+  width: 82px;
+  height: 24px;
+  border-radius: 20px;
+  background: #0c1826;
+  transform: translateX(-50%);
+}
+
+.deviceStatus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  height: 44px;
+  padding: 2px 22px 0 28px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sh-navy);
+}
+
+.deviceIcons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.deviceIcons svg {
+  height: 11px;
+  fill: currentColor;
+}
+
+.deviceIcons svg:first-child {
+  width: 17px;
+}
+
+.deviceIcons svg:nth-child(2) {
+  width: 15px;
+}
+
+.deviceBattery {
+  position: relative;
+  width: 23px;
+  height: 11px;
+  margin-right: 2px;
+  border-radius: 3px;
+  border: 1.5px solid currentColor;
+  opacity: 0.9;
+}
+
+.deviceBattery::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  right: 5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.deviceBattery::after {
+  content: "";
+  position: absolute;
+  top: 2.5px;
+  right: -4px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
+}
+
+.deviceHome {
+  flex: none;
+  display: block;
+  height: 24px;
+  background: #fff;
+  position: relative;
+}
+
+.deviceHome::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 96px;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--sh-navy);
+  transform: translateX(-50%);
+}
+
+/* Inside the phone the chat fills the screen, a little smaller */
+.chatInPhone .chatPhone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.chatInPhone .chatBar {
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid #e6ecf3;
+}
+
+.chatInPhone .chatLogo {
+  width: 32px;
+  height: 32px;
+}
+
+.chatInPhone .chatLogo svg {
+  width: 17px;
+  height: 17px;
+}
+
+.chatInPhone .chatTitle {
+  font-size: 14px;
+}
+
+.chatInPhone .chatStatus {
+  font-size: 11.5px;
+}
+
+.chatInPhone .chatList {
+  flex: 1;
+  gap: 8px;
+  padding: 12px;
+}
+
+.chatInPhone .msg {
+  max-width: 86%;
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+  font-size: 13px;
+}
+
+.chatInPhone .msgBot {
+  border-radius: 14px 14px 4px 14px;
+}
+
+.chatInPhone .chatFoot {
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.chatPhone {
+  border: 1px solid var(--sh-border);
+  box-shadow: 0 36px 60px -34px rgba(0, 33, 58, 0.45);
 }
 
 .chatPhone {
@@ -243,7 +473,11 @@
   list-style: none;
 }
 
+/* Messages keep their place but stay hidden until their turn
+   (ChatVisual adds .msgIn), then pop in */
 .msg {
+  position: relative;
+  visibility: hidden;
   max-width: 82%;
   padding: 10px 14px;
   border-radius: 16px 16px 16px 4px;
@@ -263,10 +497,92 @@
   color: #fff;
 }
 
-.chatFoot {
-  display: flex;
+.msgIn {
+  visibility: visible;
+  transform-origin: bottom left;
+  animation: msgPop 0.38s cubic-bezier(0.2, 0.8, 0.25, 1.2) both;
+}
+
+.msgBot.msgIn {
+  transform-origin: bottom right;
+}
+
+/* Typing dots, in the next message's place and colours */
+.typing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: visible;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  border: 1px solid #e6ecf3;
+  transform-origin: bottom left;
+  animation: msgPop 0.25s ease-out both;
+}
+
+.typingBot {
+  left: auto;
+  right: 0;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  transform-origin: bottom right;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9aa8b6;
+  animation: typingDot 1s ease-in-out infinite;
+}
+
+.typingBot span {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* The finished chat fades out before it starts again */
+.chatList {
+  transition: opacity 0.5s;
+}
+
+.chatFade {
+  opacity: 0;
+}
+
+@keyframes msgPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+}
+
+@keyframes typingDot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.chatFoot {
   margin: 0;
   padding: 12px 16px;
   background: #fff;
@@ -274,6 +590,23 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--sh-navy);
+}
+
+/* Shown once the conversation is done */
+.chatFootBody {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+.chatFootIn .chatFootBody {
+  opacity: 1;
+  transform: none;
 }
 
 .chatTick {
@@ -324,11 +657,12 @@
   list-style: none;
 }
 
+/* Just the name of each workflow: the detail is on the industry's page */
 .workItem {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
-  padding: 16px;
+  padding: 14px 16px;
   border-radius: 18px;
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
@@ -345,7 +679,6 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  margin-top: 1px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--color-blue) 14%, #fff);
   color: var(--color-blue);
@@ -357,17 +690,10 @@
 }
 
 .workTitle {
-  display: block;
+  min-width: 0;
   font-size: 15.5px;
   font-weight: 700;
   line-height: 1.4;
-}
-
-.workText {
-  display: block;
-  margin-top: 3px;
-  font-size: 14.5px;
-  line-height: 1.55;
 }
 
 /* Real result: problem, then the outcome in a highlighted strip */
@@ -409,7 +735,8 @@
   height: 7px;
   border-radius: 50%;
   background: var(--color-saffron);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-saffron) 25%, transparent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-saffron) 25%, transparent);
 }
 
 .resultMeta {
@@ -462,8 +789,16 @@
   padding: clamp(16px, 2vw, 22px);
   border-radius: 24px;
   background:
-    radial-gradient(70% 60% at 10% 0%, color-mix(in srgb, var(--color-blue) 34%, transparent), transparent 70%),
-    radial-gradient(60% 50% at 100% 100%, rgba(62, 111, 216, 0.42), transparent 70%),
+    radial-gradient(
+      70% 60% at 10% 0%,
+      color-mix(in srgb, var(--color-blue) 34%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 50% at 100% 100%,
+      rgba(62, 111, 216, 0.42),
+      transparent 70%
+    ),
     linear-gradient(160deg, #03294a 0%, #001a33 70%);
   color: #fff;
 }
@@ -667,11 +1002,21 @@
   .chat {
     padding: 88px 18px 72px;
   }
+
+  .chatInPhone {
+    padding: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .media img,
-  .workItem {
+  .workItem,
+  .chatList,
+  .chatFootBody {
     transition: none;
+  }
+
+  .msgIn {
+    animation: none;
   }
 }

@@ -8,7 +8,7 @@ import { BOOKING_URL, HomeLandingData } from "../home/HomeLandingData";
 const homeIndustries = Object.fromEntries(
   HomeLandingData.industries.items.map((item) => [item.slug, item]),
 );
-const [healthResult, , hospitalityResult] = HomeLandingData.results.items;
+const [healthResult] = HomeLandingData.results.items;
 // "Quote to invoice", the internal-tools example from the home page
 const quoteToInvoice = HomeLandingData.whatWeDo.cards[1].items[0];
 
@@ -19,7 +19,7 @@ export const IndustriesLandingData = {
     headingAccent: "The same tech headaches.",
     srHeading: "Industries: different industries, the same tech headaches.",
     description:
-      "Clinics, contractors, and hotels run on very different workflows, but the problems underneath are usually the same: manual work, tools that don't talk to each other, and nobody who owns the tech. We fix those, in the way your industry works.",
+      "Clinics, contractors, and schools run on very different workflows, but the problems underneath are usually the same: manual work, tools that don't talk to each other, and nobody who owns the tech. We fix those, in the way your industry works.",
     cta: { label: "Book a 15-minute intro", href: BOOKING_URL },
     link: { label: "See our services", href: "/services" },
   },
@@ -49,6 +49,28 @@ export const IndustriesLandingData = {
         title: "Healthcare",
         caption: homeIndustries.healthcare.caption,
         image: homeIndustries.healthcare.image,
+        // The example chat on the industry's own page
+        chat: {
+          title: "Clinic assistant",
+          status: "Replies instantly",
+          typing: "Typing…",
+          messages: [
+            {
+              from: "patient",
+              text: "Hi, can I move my Friday appointment to next week?",
+            },
+            {
+              from: "bot",
+              text: "Of course. Tuesday at 10:30 or Wednesday at 2 pm?",
+            },
+            { from: "patient", text: "Tuesday, please." },
+            {
+              from: "bot",
+              text: "Done, Tuesday at 10:30. Your intake form is on its way.",
+            },
+          ],
+          footer: "Saved to the patient record",
+        },
         description:
           "Clinics and care teams run on scheduling, intake, records, and messages that rarely talk to each other. We connect them, keep patient data secure, and add AI where it saves clinicians time.",
         workflows: [
@@ -76,6 +98,28 @@ export const IndustriesLandingData = {
         title: "Construction",
         caption: homeIndustries.construction.caption,
         image: homeIndustries.construction.image,
+        // The example chat on the industry's own page
+        chat: {
+          title: "Site assistant",
+          status: "Replies instantly",
+          typing: "Typing…",
+          messages: [
+            {
+              from: "crew",
+              text: "Slab on plot 4 is poured. Photos attached.",
+            },
+            {
+              from: "bot",
+              text: "Logged with 6 photos. Plot 4 is now 60% done. Tell the client?",
+            },
+            { from: "crew", text: "Yes, send it." },
+            {
+              from: "bot",
+              text: "Sent. The stage invoice is drafted for the office to approve.",
+            },
+          ],
+          footer: "Job updated and invoice drafted",
+        },
         description:
           "Construction businesses juggle quotes, crews, materials, and invoices across job sites. We give the office and the field one system, so jobs are scheduled, tracked, and billed without the paperwork.",
         workflows: [
@@ -103,52 +147,65 @@ export const IndustriesLandingData = {
         },
       },
       {
-        slug: "hospitality",
-        title: "Hospitality",
-        caption: "Hotels, resorts, and venues",
-        // No photo yet: shown as an example booking chat instead. Add an
-        // `image: { src, alt }` here to use a photo like the others.
+        slug: "education",
+        title: "Education",
+        caption: "Schools, academies, and training providers",
+        // No photo yet, so the Industries page shows this chat instead.
+        // Add an `image: { src, alt }` here to use a photo like the others.
         chat: {
-          title: "Booking assistant",
+          title: "School assistant",
           status: "Replies instantly",
+          // In place of the status while the assistant is typing
+          typing: "Typing…",
           messages: [
-            {
-              from: "guest",
-              text: "Hi! Do you have a villa free for 2 adults, 12 to 15 March?",
-            },
+            { from: "parent", text: "Hi! When is the next parents' evening?" },
             {
               from: "bot",
-              text: "Yes, the Garden Villa is free for those 3 nights. Shall I book it for you?",
+              text: "Thursday 14 March, from 4 pm. Shall I book you a slot?",
             },
-            { from: "guest", text: "Yes please!" },
+            { from: "parent", text: "Yes please!" },
             {
               from: "bot",
-              text: "Done. Your confirmation and payment link are on their way.",
+              text: "Done, 4:20 pm with Ms Khan. You'll get a reminder the day before.",
             },
           ],
-          footer: "Booking saved to your accounts",
+          footer: "Saved to the school's records",
         },
         description:
-          "Guests expect instant answers and easy booking, while prices and availability change every day. We automate bookings and guest messages, and keep everything in sync with your accounts.",
+          "Schools and training providers run on admissions, fees, timetables, and messages to parents, usually spread across spreadsheets and inboxes. We connect them, so staff spend less time on admin and more on teaching.",
         workflows: [
           {
-            title: "Booking on WhatsApp and the web",
-            text: "Guests check availability and book at any hour, in the app they already use.",
+            title: "Admissions and enrolment",
+            text: "Applications, documents, and offers handled online in one place, without paper forms.",
           },
           {
-            title: "Guest messages with AI",
-            text: "Common questions answered straight away, with staff stepping in when needed.",
+            title: "Fees and invoicing",
+            text: "Fee invoices, reminders, and receipts sent on time and matched to payments.",
           },
           {
-            title: "Prices and availability",
-            text: "Seasonal rates and rooms kept the same everywhere you sell.",
+            title: "Parent messages with AI",
+            text: "Common questions about fees, timetables, and events answered straight away, with staff stepping in when needed.",
           },
           {
-            title: "Bookings into accounts",
-            text: "Every booking and payment recorded in your accounting software.",
+            title: "Learning portals",
+            text: "One place for courses, materials, and progress, for students, teachers, and parents.",
           },
         ],
-        result: hospitalityResult,
+        // No case study yet, so an example of the work instead
+        example: {
+          title: "Application to first day",
+          icon: "cap",
+          demo: {
+            window: "New application",
+            note: "No paper forms",
+            rows: [
+              { label: "Application sent", value: "Online form" },
+              { label: "Documents checked", value: "Automatically" },
+              { label: "Offer sent", value: "With the fee invoice" },
+              { label: "Student enrolled", value: "Added to the portal" },
+            ],
+          },
+        },
       },
     ],
   },
@@ -156,7 +213,7 @@ export const IndustriesLandingData = {
   others: {
     eyebrow: "Other industries",
     title: "We also work with teams in",
-    items: ["Fintech", "Education", "Logistics", "Real estate"],
+    items: ["Hospitality", "Fintech", "Logistics", "Real estate"],
     note: HomeLandingData.industries.note,
   },
 };

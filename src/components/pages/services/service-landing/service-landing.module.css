@@ -96,47 +96,76 @@
 }
 
 /* ---------- What we build ---------- */
-.board {
+/* Heading on the left, the stairs on the right */
+.buildTop {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: start;
-  gap: 20px;
-  margin-top: clamp(36px, 4vw, 56px);
+  gap: clamp(32px, 5vw, 80px);
 }
 
-.builds {
+.buildHead > :first-child {
+  align-self: flex-start;
+}
+
+/* 1. Stairs: each card steps further right (--i of --n), and a dashed
+   rail joins the numbers from one step down to the next */
+.stairs {
+  --step: clamp(16px, 2.4vw, 36px);
+  --gap: 12px;
+  display: grid;
+  gap: var(--gap);
   margin: 0;
-  padding: clamp(8px, 1.4vw, 14px) clamp(20px, 2.6vw, 34px);
+  padding: 0;
   list-style: none;
-  border-radius: 30px;
+}
+
+.stair {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: calc(100% - (var(--n) - 1) * var(--step));
+  margin-left: calc(var(--i) * var(--step));
+  padding: 14px 22px 15px 16px;
+  border-radius: 20px;
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   box-shadow:
     0 1px 2px rgba(0, 33, 58, 0.04),
-    0 30px 60px -48px rgba(0, 33, 58, 0.45);
+    0 26px 50px -40px rgba(0, 33, 58, 0.45);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
 
-.buildItem {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  padding: clamp(18px, 2vw, 24px) 0;
+/* The rail: up from this card's number to the card above */
+.stair + .stair::before {
+  content: "";
+  position: absolute;
+  left: calc(16px + 19px - 1px);
+  bottom: 100%;
+  height: var(--gap);
+  border-left: 2px dashed color-mix(in srgb, var(--color-blue) 40%, var(--sh-border));
 }
 
-.buildItem + .buildItem {
-  border-top: 1px dashed #e0e8f1;
+.stair:hover {
+  border-color: var(--hover-border-color, var(--color-blue));
+  box-shadow:
+    0 1px 2px rgba(0, 33, 58, 0.04),
+    0 30px 60px -38px rgba(0, 33, 58, 0.5);
 }
 
-.buildNum {
+.stairNum {
   flex: none;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--sh-tint);
   border: 1px solid var(--sh-border);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--color-blue);
   transition:
@@ -145,40 +174,40 @@
     border-color 0.3s;
 }
 
-.buildItem:hover .buildNum {
+.stair:hover .stairNum {
   background: var(--color-blue);
   border-color: var(--color-blue);
   color: #fff;
 }
 
-.buildTitle {
-  margin: 8px 0 4px;
+.stairBody {
+  min-width: 0;
+}
+
+.stairTitle {
+  margin: 6px 0 2px;
   font-family: var(--sh-font-display);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.3;
 }
 
-.buildText {
+.stairText {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
-/* Stays in view while the list scrolls past */
-.panelSlot {
-  position: sticky;
-  top: 100px;
-}
-
-.panel {
+/* 2. The example: a navy band with the steps as arrows */
+.example {
   position: relative;
   overflow: hidden;
-  padding: clamp(20px, 2.4vw, 30px);
-  border-radius: 30px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding: clamp(22px, 3.4vw, 44px);
+  border-radius: 32px;
   background:
-    radial-gradient(70% 50% at 10% 0%, color-mix(in srgb, var(--color-blue) 34%, transparent), transparent 70%),
-    radial-gradient(60% 45% at 100% 100%, rgba(62, 111, 216, 0.42), transparent 70%),
+    radial-gradient(60% 60% at 0% 0%, color-mix(in srgb, var(--color-blue) 30%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 100% 100%, rgba(62, 111, 216, 0.4), transparent 70%),
     linear-gradient(160deg, #03294a 0%, #001a33 70%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
@@ -186,7 +215,7 @@
   color: #fff;
 }
 
-.panel::before {
+.example::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -195,18 +224,44 @@
     linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
-  mask-image: radial-gradient(80% 70% at 50% 30%, #000 0%, transparent 85%);
+  mask-image: radial-gradient(80% 80% at 50% 40%, #000 0%, transparent 85%);
 }
 
-.panel > * {
+.example > * {
   position: relative;
 }
 
-.panelLabel {
+.exampleHead {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 14px;
+  gap: 16px;
+  margin-bottom: clamp(22px, 2.8vw, 34px);
+}
+
+.exampleIco {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--color-blue), #3e6fd8);
+  color: #fff;
+}
+
+.exampleIco svg {
+  width: 22px;
+  height: 22px;
+}
+
+.exampleName {
+  flex: 1;
+  min-width: 0;
+}
+
+.exampleKind {
+  display: block;
+  margin-bottom: 4px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -214,25 +269,142 @@
   color: #a8e1ff;
 }
 
-.panelIco {
+.exampleTitle {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.exampleNote {
+  flex: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(127, 211, 255, 0.14);
+  border: 1px solid rgba(127, 211, 255, 0.3);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #a8e1ff;
+}
+
+/* Arrows in a row: each notched on the left and pointed on the right, so
+   they fit into each other; the first is flat on the left, the result
+   flat on the right */
+.ribbon {
+  --tip: 24px;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arrow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 132px;
+  padding: 18px calc(var(--tip) + 14px) 18px calc(var(--tip) + 18px);
+  background: rgba(255, 255, 255, 0.08);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--tip)) 0,
+    100% 50%,
+    calc(100% - var(--tip)) 100%,
+    0 100%,
+    var(--tip) 50%
+  );
+  transition: background 0.3s;
+}
+
+.arrow:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.arrowFirst {
+  padding-left: 22px;
+  border-radius: 18px 0 0 18px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--tip)) 0,
+    100% 50%,
+    calc(100% - var(--tip)) 100%,
+    0 100%
+  );
+}
+
+.arrowEnd,
+.arrowEnd:hover {
+  padding-right: 22px;
+  border-radius: 0 18px 18px 0;
+  background: linear-gradient(120deg, var(--color-blue), #3e6fd8);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--tip) 50%);
+}
+
+.arrowNum {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--color-blue), #3e6fd8);
-  color: #fff;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: rgba(127, 211, 255, 0.16);
+  border: 1px solid rgba(127, 211, 255, 0.4);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #a8e1ff;
 }
 
-.panelIco svg {
-  width: 15px;
-  height: 15px;
+.arrowEnd .arrowNum {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-blue);
 }
 
+.arrowNum svg {
+  width: 14px;
+  height: 14px;
+}
+
+.arrowLabel {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.arrowValue {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgba(219, 228, 238, 0.72);
+}
+
+.arrowEnd .arrowValue {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Tools it works with, along the bottom */
 .works {
-  margin-top: 22px;
-  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: clamp(20px, 2.4vw, 28px);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.worksLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a8e1ff;
 }
 
 .logos {
@@ -247,8 +419,8 @@
 .logo {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: #fff;
   color: var(--tool);
@@ -261,8 +433,8 @@
 }
 
 .logo svg {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
 }
 
 .logoText {
@@ -271,8 +443,8 @@
 }
 
 .worksNote {
-  margin: 12px 0 0;
-  font-size: 13.5px;
+  margin: 0 0 0 auto;
+  font-size: 14px;
   color: rgba(219, 228, 238, 0.7);
 }
 
@@ -393,13 +565,31 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .problems,
-  .board {
+  .problems {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .panelSlot {
-    position: static;
+  /* Heading above the stairs */
+  .buildTop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 40px);
+  }
+
+  /* Arrows: two a row */
+  .ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+
+  .arrow,
+  .arrowFirst,
+  .arrowEnd {
+    border-radius: 0;
+  }
+
+  .worksNote {
+    flex-basis: 100%;
+    margin: 0;
   }
 }
 
@@ -408,17 +598,96 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .buildItem {
-    gap: 14px;
+  .stairs {
+    --step: 12px;
+    --gap: 10px;
   }
 
-  .buildNum {
-    width: 36px;
-    height: 36px;
+  .stair {
+    gap: 12px;
+    padding: 13px 16px 14px 13px;
+    border-radius: 18px;
   }
 
-  .buildTitle {
+  .stair + .stair::before {
+    left: calc(13px + 17px - 1px);
+  }
+
+  .stairNum {
+    width: 34px;
+    height: 34px;
+    font-size: 12.5px;
+  }
+
+  .stairTitle {
     margin-top: 5px;
+    font-size: 17px;
+  }
+
+  .stairText {
+    font-size: 14.5px;
+  }
+
+  .exampleHead {
+    flex-wrap: wrap;
+  }
+
+  .exampleIco {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  /* The note drops under the title */
+  .exampleName {
+    flex: 1 1 calc(100% - 64px);
+  }
+
+  .exampleNote {
+    margin-left: 60px;
+  }
+
+  /* Arrows: one under another, pointing down */
+  .ribbon {
+    --tip: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .arrow,
+  .arrowFirst,
+  .arrowEnd {
+    min-height: 0;
+    padding: calc(var(--tip) + 12px) 20px calc(var(--tip) + 10px);
+    clip-path: polygon(
+      0 0,
+      50% var(--tip),
+      100% 0,
+      100% calc(100% - var(--tip)),
+      50% 100%,
+      0 calc(100% - var(--tip))
+    );
+    text-align: center;
+    align-items: center;
+  }
+
+  .arrowFirst {
+    padding-top: 18px;
+    border-radius: 18px 18px 0 0;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--tip)),
+      50% 100%,
+      0 calc(100% - var(--tip))
+    );
+  }
+
+  .arrowEnd,
+  .arrowEnd:hover {
+    padding-bottom: 18px;
+    border-radius: 0 0 18px 18px;
+    clip-path: polygon(0 0, 50% var(--tip), 100% 0, 100% 100%, 0 100%);
   }
 }
 
@@ -426,7 +695,9 @@
   .relCard,
   .relArrow,
   .logo,
-  .buildNum {
+  .stair,
+  .stairNum,
+  .arrow {
     transition: none;
   }
 }

@@ -10,7 +10,12 @@ import PageSectionsWrapper from "../../../ui/page-sections-wrapper/PageSectionsW
 import ProjectsHeadline from "../../portfolio/projects-headline/ProjectsHeadline";
 import LazyOnVisible from "../../../ui/lazy-on-visible/LazyOnVisible";
 
-const createLazySection = ({ loader, minHeight = 500, rootMargin = "900px", name = "LazySection" }) => {
+const createLazySection = ({
+  loader,
+  minHeight = 500,
+  rootMargin = "900px",
+  name = "LazySection",
+}) => {
   const ImportedComponent = lazy(loader);
 
   const LazySection = () => {
@@ -44,11 +49,31 @@ const IndustryDetailsMain = () => {
     { component: InfoSection, scroll: true },
     { component: IndustriesServicesSection, scroll: true },
 
-    ...(hasProjects ? [{ loader: () => import("./projects-section/ProjectsSection"), name: "LazyProjectsSection", scroll: true, minHeight: 700 }] : []),
+    ...(hasProjects
+      ? [
+          {
+            loader: () => import("./projects-section/ProjectsSection"),
+            name: "LazyProjectsSection",
+            scroll: true,
+            minHeight: 700,
+          },
+        ]
+      : []),
 
     { component: IndustryChallenges, scroll: true },
-    { loader: () => import("../../home/testimonials-section/TestimonialsSection"), name: "LazyTestimonialsSection", scroll: true, minHeight: 620 },
-    { loader: () => import("./faq-section/FaqSection"), name: "LazyFaqSection", scroll: true, minHeight: 520 },
+    {
+      loader: () =>
+        import("../../home/testimonials-section/TestimonialsSection"),
+      name: "LazyTestimonialsSection",
+      scroll: true,
+      minHeight: 620,
+    },
+    {
+      loader: () => import("./faq-section/FaqSection"),
+      name: "LazyFaqSection",
+      scroll: true,
+      minHeight: 520,
+    },
   ].map((section) => {
     if (section.component) return section;
 

@@ -47,11 +47,11 @@ const page = (slug, details) => ({
   icon: cards[slug].icon,
   summary: cards[slug].description,
   ...details,
-  // The points on the service card, each with a line of detail
-  builds: cards[slug].points.map((title, i) => ({
-    title,
-    description: details.builds[i],
-  })),
+  // Four of the service card's points, in the card's order, each with a
+  // line of detail; a point left out of details.builds is not shown
+  builds: cards[slug].points
+    .filter((title) => details.builds[title])
+    .map((title) => ({ title, description: details.builds[title] })),
 });
 
 export const ServiceLandingDetails = [
@@ -79,13 +79,16 @@ export const ServiceLandingDetails = [
           "The CRM is updated when someone remembers, so the sales report is always out of date.",
       },
     ],
-    builds: [
-      "New contacts, deals, and notes created for you, with no double entry.",
-      "Leads scored and sent to the right person, using the rules you set.",
-      "Reminders and emails sent on time, and stopped as soon as the lead replies.",
-      "Quotes and proposals built from the deal, sent, and tracked to signature.",
-      "Deals move stage when something happens, so your reports stay true.",
-    ],
+    builds: {
+      "CRM automation":
+        "New contacts, deals, and notes created for you, with no double entry.",
+      "Lead qualification":
+        "Leads scored and sent to the right person, using the rules you set.",
+      "Follow-ups":
+        "Reminders and emails sent on time, and stopped as soon as the lead replies.",
+      "Pipeline automation":
+        "Deals move stage when something happens, so your reports stay true.",
+    },
     example: {
       kind: "Sales automation",
       icon: "flow",
@@ -149,13 +152,16 @@ export const ServiceLandingDetails = [
           "The numbers live in five dashboards, so decisions come down to guesswork.",
       },
     ],
-    builds: [
-      "Email and message sequences that move new contacts from interested to ready to buy.",
-      "Campaigns started by sign-ups, purchases, or dates, instead of manual sends.",
-      "Welcome, repeat-purchase, and win-back flows that match how your customers behave.",
-      "Contacts grouped by what they do and buy, and kept up to date on their own.",
-      "One report with the numbers from all your tools, sent to you every week.",
-    ],
+    builds: {
+      "Lead nurturing":
+        "Email and message sequences that move new contacts from interested to ready to buy.",
+      "Campaign automation":
+        "Campaigns started by sign-ups, purchases, or dates, instead of manual sends.",
+      "Customer journeys":
+        "Welcome, repeat-purchase, and win-back flows that match how your customers behave.",
+      Segmentation:
+        "Contacts grouped by what they do and buy, and kept up to date on their own.",
+    },
     example: {
       kind: "Customer journey",
       icon: "flow",
@@ -219,13 +225,16 @@ export const ServiceLandingDetails = [
           "When the one person who knows is away, the work waits for them.",
       },
     ],
-    builds: [
-      "Answer enquiries, qualify leads, and book calls, day or night.",
-      "Resolve common questions from your own help content, and hand over to a person when needed.",
-      "Route requests, update records, and chase missing information.",
-      "An internal assistant that answers from your documents and policies.",
-      "Read invoices, forms, and PDFs, and put the details where they belong.",
-    ],
+    builds: {
+      "Sales agents":
+        "Answer enquiries, qualify leads, and book calls, day or night.",
+      "Support agents":
+        "Resolve common questions from your own help content, and hand over to a person when needed.",
+      "Knowledge agents":
+        "An internal assistant that answers from your documents and policies.",
+      "Document agents":
+        "Read invoices, forms, and PDFs, and put the details where they belong.",
+    },
     example: {
       kind: "Support agent",
       icon: "ai",
@@ -289,13 +298,15 @@ export const ServiceLandingDetails = [
           "Someone spends hours pulling numbers into a spreadsheet before anyone can decide anything.",
       },
     ],
-    builds: [
-      "Processes that run from start to finish, without hand-offs between people.",
-      "Requests sent to the right person, with reminders and a clear record.",
-      "The right people told about what matters, by Slack, email, or WhatsApp.",
-      "Your CRM, accounting, and spreadsheets kept in step automatically.",
-      "Numbers collected from every tool and delivered on schedule.",
-    ],
+    builds: {
+      "Workflow automation":
+        "Processes that run from start to finish, without hand-offs between people.",
+      Approvals:
+        "Requests sent to the right person, with reminders and a clear record.",
+      "Data synchronization":
+        "Your CRM, accounting, and spreadsheets kept in step automatically.",
+      Reporting: "Numbers collected from every tool and delivered on schedule.",
+    },
     example: {
       kind: "Order to accounts",
       icon: "flow",
@@ -359,13 +370,16 @@ export const ServiceLandingDetails = [
           "Key numbers are scattered, so decisions wait for someone to pull a report.",
       },
     ],
-    builds: [
-      "Your key numbers in one place, up to date, instead of pulled together by hand.",
-      "Secure places for customers, partners, or patients to log in and get what they need.",
-      "Tools for quoting, scheduling, stock, or approvals, built around your process.",
-      "From a first version to a product you can sell, built to grow.",
-      "Your new software connected to the tools you already use.",
-    ],
+    builds: {
+      Dashboards:
+        "Your key numbers in one place, up to date, instead of pulled together by hand.",
+      Portals:
+        "Secure places for customers, partners, or patients to log in and get what they need.",
+      "Internal applications":
+        "Tools for quoting, scheduling, stock, or approvals, built around your process.",
+      "SaaS products":
+        "From a first version to a product you can sell, built to grow.",
+    },
     example: {
       kind: "Client portal",
       icon: "tool",
@@ -380,7 +394,14 @@ export const ServiceLandingDetails = [
         ],
       },
     },
-    tools: ["stripe", "quickbooks", "xero", "googlesheets", "airtable", "hubspot"],
+    tools: [
+      "stripe",
+      "quickbooks",
+      "xero",
+      "googlesheets",
+      "airtable",
+      "hubspot",
+    ],
     faq: [
       {
         question: "Who owns the code?",

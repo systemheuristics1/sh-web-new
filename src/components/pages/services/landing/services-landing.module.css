@@ -101,24 +101,24 @@
   outline-offset: 4px;
 }
 
-/* Build: the navy blueprint of the home Build board */
-.pathDark {
+/* Build: a light blueprint in a soft tint of the fixed brand blue, so it
+   stands apart from the white Run card */
+.pathBuild {
   background:
-    radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--color-blue) 34%, transparent), transparent 70%),
-    radial-gradient(60% 50% at 0% 100%, rgba(62, 111, 216, 0.4), transparent 70%),
-    linear-gradient(160deg, #03294a 0%, #001a33 70%);
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #fff;
+    radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--color-blue) 16%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgba(62, 111, 216, 0.1), transparent 70%),
+    linear-gradient(160deg, #f3f9ff 0%, #e6f1fc 100%);
+  border-color: color-mix(in srgb, var(--color-blue) 22%, var(--sh-border));
 }
 
-.pathDark::before {
+.pathBuild::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(0, 33, 58, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 33, 58, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: radial-gradient(90% 90% at 80% 20%, #000 0%, transparent 85%);
 }
@@ -150,7 +150,7 @@
   height: 24px;
 }
 
-.pathDark .pathIco {
+.pathBuild .pathIco {
   background: linear-gradient(135deg, var(--color-blue), #3e6fd8);
 }
 
@@ -165,10 +165,6 @@
   font-size: 16.5px;
   line-height: 1.6;
   color: var(--sh-muted);
-}
-
-.pathDark .pathText {
-  color: rgba(219, 228, 238, 0.78);
 }
 
 .chips {
@@ -188,10 +184,9 @@
   line-height: 1.3;
 }
 
-.pathDark .chip {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #dbe4ee;
+.pathBuild .chip {
+  background: #fff;
+  border-color: color-mix(in srgb, var(--color-blue) 22%, var(--sh-border));
 }
 
 .pathMore {
@@ -223,26 +218,246 @@
   transform: translateY(3px);
 }
 
-/* ---------- Run ---------- */
-.runGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin: clamp(36px, 4vw, 56px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
+/* ---------- Run: one card, its content changing by itself ---------- */
 .runCard {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(22px, 2.6vw, 34px);
-  border-radius: 30px;
+  margin-top: clamp(36px, 4vw, 56px);
+  padding: clamp(14px, 1.6vw, 20px);
+  border-radius: 32px;
   background: var(--sh-surface);
   border: 1px solid var(--sh-border);
   box-shadow:
     0 1px 2px rgba(0, 33, 58, 0.04),
-    0 30px 60px -48px rgba(0, 33, 58, 0.45);
+    0 40px 80px -56px rgba(0, 33, 58, 0.5);
+}
+
+/* Tabs on a tinted rail, with the play/pause button at the end */
+.runHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 22px;
+  background: var(--sh-tint);
+  border: 1px solid var(--sh-border);
+}
+
+.runTabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.runTab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 16px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--sh-muted);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.runTab:hover {
+  color: var(--sh-navy);
+  background: color-mix(in srgb, #fff 55%, transparent);
+}
+
+.runTab:focus-visible,
+.runPlay:focus-visible {
+  outline: 2px solid var(--sh-navy);
+  outline-offset: 2px;
+}
+
+.runTabOn,
+.runTabOn:hover {
+  background: var(--sh-surface);
+  border-color: var(--sh-border);
+  color: var(--sh-navy);
+  box-shadow: 0 10px 24px -16px rgba(0, 33, 58, 0.45);
+}
+
+.runTabIco {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--color-blue) 8%, #fff);
+  border: 1px solid var(--sh-border);
+  color: color-mix(in srgb, var(--color-blue) 55%, var(--sh-muted));
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.runTabOn .runTabIco {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  color: #fff;
+}
+
+.runTabIco svg {
+  width: 17px;
+  height: 17px;
+}
+
+.runTabLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.runTabNum {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a9b6c4;
+}
+
+/* Time left on this tab: fills left to right, then the card moves on */
+.runTabBar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-blue);
+  transform-origin: left center;
+  animation-name: tabFill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.runPlay {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-right: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--sh-border);
+  background: var(--sh-surface);
+  color: var(--sh-navy);
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+}
+
+.runPlay:hover {
+  border-color: var(--hover-border-color, var(--color-blue));
+  transform: scale(1.06);
+}
+
+.runPlay svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The service: what it is and what's included, beside its example window */
+.runBody {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  padding: clamp(22px, 3vw, 40px) clamp(10px, 2vw, 26px) clamp(10px, 1.4vw, 18px);
+}
+
+.runInfo {
+  min-width: 0;
+}
+
+/* The window on a light blueprint, like the Build card above */
+.runStage {
+  position: relative;
+  padding: clamp(18px, 3vw, 44px);
+  border-radius: 26px;
+  background:
+    radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--color-blue) 16%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgba(62, 111, 216, 0.1), transparent 70%),
+    linear-gradient(160deg, #f3f9ff 0%, #e6f1fc 100%);
+  border: 1px solid color-mix(in srgb, var(--color-blue) 22%, var(--sh-border));
+  overflow: hidden;
+}
+
+.runStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 33, 58, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 33, 58, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(90% 90% at 80% 20%, #000 0%, transparent 85%);
+}
+
+.runStage > * {
+  position: relative;
+}
+
+/* A text slot sized by the longest of its four versions (invisible
+   copies in the same grid cell), so the card never moves as text changes */
+.stable {
+  display: inline-grid;
+  vertical-align: bottom;
+}
+
+.stable > * {
+  grid-area: 1 / 1;
+}
+
+.stableWrap {
+  display: grid;
+}
+
+.stableEnd {
+  justify-items: end;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+/* The window's note pill keeps the width of its longest note; centre the
+   shorter ones in it */
+.winNote .stable {
+  justify-items: center;
+}
+
+.stable:not(.stableWrap) > .ghost {
+  white-space: nowrap;
+}
+
+/* An icon fading in when the service changes */
+.icoSwap {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  animation: icoIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .cardTop {
@@ -303,7 +518,7 @@
 .included {
   display: grid;
   gap: 10px;
-  margin: 0 0 26px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -329,6 +544,11 @@
   color: var(--color-blue);
 }
 
+.incText {
+  flex: 1;
+  min-width: 0;
+}
+
 .incTick svg {
   width: 11px;
   height: 11px;
@@ -336,7 +556,7 @@
 
 /* Example window, at the bottom of each card */
 .window {
-  margin: auto 0 0;
+  margin: 0;
   overflow: hidden;
   border-radius: 20px;
   background: var(--sh-surface);
@@ -509,7 +729,7 @@
   align-items: center;
   gap: 12px;
   max-width: 640px;
-  margin: 0 auto clamp(28px, 3.4vw, 44px);
+  margin: 0 auto clamp(24px, 2.8vw, 34px);
   text-align: center;
 }
 
@@ -537,13 +757,310 @@
 .practiceText {
   margin: 0;
   font-size: 17px;
+  line-height: 1.6;
   color: rgba(219, 228, 238, 0.78);
 }
 
-.pipes {
+/* Example picker: pills on a glass rail, centred under the heading */
+.prxRail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto clamp(26px, 3.2vw, 40px);
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.prxTabs {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.prxTab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px 10px 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: rgba(219, 228, 238, 0.7);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.prxTab svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: #7fd3ff;
+  transition: color 0.3s;
+}
+
+.prxTab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.prxTab:focus-visible,
+.prxPlay:focus-visible {
+  outline: 2px solid #7fd3ff;
+  outline-offset: 2px;
+}
+
+.prxTabOn,
+.prxTabOn:hover {
+  color: #fff;
+  background: linear-gradient(120deg, var(--color-blue), #3e6fd8);
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-blue) 80%, transparent);
+}
+
+.prxTabOn svg {
+  color: #fff;
+}
+
+/* Time left on this example: a light line inside the active pill */
+.prxBar {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  transform-origin: left center;
+  animation-name: tabFill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.prxPlay {
+  flex: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+}
+
+.prxPlay:hover {
+  border-color: #7fd3ff;
+  transform: scale(1.06);
+}
+
+.prxPlay svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* The example: a journey from where the work starts to the result */
+.journey {
+  margin: 0;
+  padding: clamp(22px, 3vw, 40px) clamp(18px, 3vw, 44px) clamp(26px, 3.4vw, 44px);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 60px -40px rgba(0, 10, 25, 0.8);
+}
+
+.journeyHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: clamp(18px, 2.2vw, 24px);
+  margin-bottom: clamp(26px, 3.4vw, 44px);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.journeyIco {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #7fd3ff;
+}
+
+.journeyIco svg {
+  width: 20px;
+  height: 20px;
+}
+
+.journeyTitle {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.journeyNote {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(127, 211, 255, 0.14);
+  border: 1px solid rgba(127, 211, 255, 0.3);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #a8e1ff;
+}
+
+.journeyNote .stable {
+  justify-items: center;
+}
+
+.journeyTitle .stable {
+  align-items: center;
+}
+
+/* Steps in a row, joined by a line through their circles */
+.track {
+  position: relative;
+}
+
+.track::before,
+.trackFill {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.track::before {
+  background: rgba(127, 211, 255, 0.16);
+}
+
+.trackFill {
+  z-index: 1;
+  background: linear-gradient(90deg, #7fd3ff, var(--color-blue));
+  box-shadow: 0 0 10px rgba(127, 211, 255, 0.6);
+  transform-origin: left center;
+  animation: lineAcross 1.4s cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+
+.nodes {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  text-align: center;
+}
+
+.nodeDot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #04213d;
+  border: 1px solid rgba(127, 211, 255, 0.3);
+}
+
+/* Lit as the line reaches it: brighter ring, then the result in blue */
+.nodeLit {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: #06315a;
+  border: 1.5px solid #7fd3ff;
+  box-shadow: 0 0 0 6px rgba(127, 211, 255, 0.1);
+  animation: stepLit 0.4s ease-out both;
+  animation-delay: calc(var(--i) * 0.42s);
+}
+
+.nodeEnd .nodeLit {
+  background: linear-gradient(135deg, var(--color-blue), #3e6fd8);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 0 0 7px color-mix(in srgb, var(--color-blue) 22%, transparent),
+    0 14px 34px -8px color-mix(in srgb, var(--color-blue) 90%, transparent);
+}
+
+.nodeMark {
+  position: relative;
+  font-size: 14px;
+  font-weight: 700;
+  color: #a8e1ff;
+}
+
+.nodeEnd .nodeMark {
+  display: grid;
+  color: #fff;
+}
+
+.nodeMark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nodeText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 220px;
+}
+
+.nodeLabel {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.nodeValue {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgba(219, 228, 238, 0.7);
+}
+
+.nodeEnd .nodeValue {
+  color: #7fd3ff;
+}
+
+.node .stable {
+  justify-items: center;
 }
 
 .pipe {
@@ -880,6 +1397,53 @@
   }
 }
 
+@keyframes tabFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lineAcross {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lineDown {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes stepLit {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes icoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes blink {
   50% {
     opacity: 0.25;
@@ -895,9 +1459,46 @@
 
 @media (max-width: 960px) {
   .paths,
-  .runGrid,
-  .pipes {
+  .runBody {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Example pills: two a row, the play button beside them */
+  .prxRail {
+    width: 100%;
+    border-radius: 22px;
+  }
+
+  .prxTabs {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prxTab {
+    justify-content: center;
+    border-radius: 16px;
+  }
+
+  /* Tabs: icon above a short label */
+  .runTab {
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 4px 12px;
+    text-align: center;
+  }
+
+  .runTabLabel {
+    font-size: 13.5px;
+  }
+
+  .runTabNum {
+    display: none;
+  }
+
+  .runTabBar {
+    left: 10px;
+    right: 10px;
   }
 
   .promise {
@@ -910,6 +1511,56 @@
 }
 
 @media (max-width: 600px) {
+  .runCard {
+    border-radius: 26px;
+  }
+
+  .runHead {
+    gap: 4px;
+    padding: 4px;
+    border-radius: 18px;
+  }
+
+  .runTabs {
+    gap: 2px;
+  }
+
+  .runTab {
+    border-radius: 14px;
+  }
+
+  .runTabIco {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+
+  .runTabLabel {
+    font-size: 12px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .runPlay {
+    width: 34px;
+    height: 34px;
+    margin-right: 2px;
+  }
+
+  .runPlay svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .runBody {
+    padding: 22px 6px 6px;
+  }
+
+  .runStage {
+    padding: 12px;
+    border-radius: 20px;
+  }
+
   .promise {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -932,8 +1583,102 @@
   }
 
   .winNote,
-  .pipeNote {
+  .pipeNote,
+  .journeyNote {
     display: none;
+  }
+
+  .prxTab {
+    gap: 7px;
+    min-width: 0;
+    padding: 9px 8px 11px;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .prxTab svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .prxBar {
+    left: 14px;
+    right: 14px;
+  }
+
+  .prxPlay {
+    width: 34px;
+    height: 34px;
+  }
+
+  .journey {
+    padding: 18px 16px 20px;
+    border-radius: 22px;
+  }
+
+  .journeyHead {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .journeyIco {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  /* The journey runs top to bottom */
+  .track::before,
+  .trackFill {
+    top: 24px;
+    bottom: 24px;
+    left: 23px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .trackFill {
+    background: linear-gradient(#7fd3ff, var(--color-blue));
+    transform-origin: top center;
+    animation-name: lineDown;
+  }
+
+  .nodes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .node {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .nodeDot {
+    flex: none;
+    width: 48px;
+    height: 48px;
+  }
+
+  .nodeText {
+    max-width: none;
+    gap: 2px;
+  }
+
+  .nodeLabel {
+    font-size: 15px;
+  }
+
+  .nodeValue {
+    font-size: 13px;
+  }
+
+  .node .stable {
+    justify-items: start;
   }
 
   .heroCta {
@@ -943,10 +1688,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   .steps::after,
-  .markDot {
+  .markDot,
+  .icoSwap,
+  .trackFill,
+  .nodeLit {
     animation: none;
   }
 
+  .runTab,
+  .runTabIco,
+  .runPlay,
+  .prxTab,
+  .prxPlay,
   .path,
   .tool,
   .promiseItem,

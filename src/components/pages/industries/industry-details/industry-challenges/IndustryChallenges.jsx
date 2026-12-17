@@ -39,7 +39,6 @@ export default function IndustryChallenges({ industry }) {
 
   return (
     <Container maxWidth="xl">
-      
       <section ref={containerRef} className={styles.wrapper}>
         <div className={styles.section}>
           <SectionIntro

@@ -12,7 +12,11 @@ export const initJobCardsAnimation = (containerRef, cardRefs) => {
       : gsap.utils.toArray(containerRef.current.querySelectorAll("div"));
 
     cards.forEach((card) => {
-      gsap.set(card, { scale: 0.8, opacity: 0, transformOrigin: "bottom left" });
+      gsap.set(card, {
+        scale: 0.8,
+        opacity: 0,
+        transformOrigin: "bottom left",
+      });
 
       ScrollTrigger.create({
         trigger: card,

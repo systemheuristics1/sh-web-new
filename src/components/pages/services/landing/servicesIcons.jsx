@@ -95,9 +95,7 @@ const ICONS = {
   exit: (
     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
   ),
-  plug: (
-    <path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4" />
-  ),
+  plug: <path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4" />,
   // Build services (same shapes as the home service cards)
   sales: <path d="M3 17l6-6 4 4 8-8M14 7h7v7" />,
   marketing: (
@@ -138,6 +136,9 @@ const ICONS = {
       <path d="M11 11h-1M14 11h-1" />
     </>
   ),
+  // Slideshow controls (Run card)
+  stop: <path d="M9 6.5v11M15 6.5v11" />,
+  play: <path d="M8.5 6v12l9.5-6z" />,
   pause: (
     <>
       <circle cx="12" cy="12" r="9" />
@@ -154,10 +155,10 @@ const ICONS = {
   heart: (
     <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" />
   ),
-  bed: (
+  cap: (
     <>
-      <path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6" />
-      <circle cx="7" cy="11.5" r="1.8" />
+      <path d="M2.5 9.5 12 5l9.5 4.5L12 14z" />
+      <path d="M6.5 11.8V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.2M21.5 9.5V15" />
     </>
   ),
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,

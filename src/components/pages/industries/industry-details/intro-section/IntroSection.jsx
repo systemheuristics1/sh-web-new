@@ -5,11 +5,7 @@ import styles from "./intro-section.module.css";
 const IntroSection = ({ industry }) => {
   const introSection = industry?.introSection ?? {};
 
-  const {
-    title = "",
-    highlight = "",
-    description = "",
-  } = introSection;
+  const { title = "", highlight = "", description = "" } = introSection;
 
   // If nothing meaningful exists, don’t render
   if (!title && !highlight && !description) {

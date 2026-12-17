@@ -8,11 +8,11 @@ import HomeFaq from "../../home/home-faq/HomeFaq";
 import HomeFinalCta from "../../home/home-final-cta/HomeFinalCta";
 import HomeHowItWorks from "../../home/home-how-it-works/HomeHowItWorks";
 import shared from "../../home/home-shared.module.css";
-import ServiceLandingBuild from "../../services/service-landing/ServiceLandingBuild";
 import ServiceLandingHero from "../../services/service-landing/ServiceLandingHero";
-import ServiceLandingProblems from "../../services/service-landing/ServiceLandingProblems";
 import ServiceLandingRelated from "../../services/service-landing/ServiceLandingRelated";
 import IndustryLandingBanner from "./IndustryLandingBanner";
+import IndustryLandingHandle from "./IndustryLandingHandle";
+import IndustryLandingProblems from "./IndustryLandingProblems";
 import IndustryLandingResults from "./IndustryLandingResults";
 
 export default function IndustryLandingMain({ industry }) {
@@ -32,8 +32,8 @@ export default function IndustryLandingMain({ industry }) {
     <div className={shared.page} key={industry.slug}>
       <ServiceLandingHero service={industry} common={common} />
       <IndustryLandingBanner industry={industry} />
-      <ServiceLandingProblems service={industry} />
-      <ServiceLandingBuild service={industry} copy={common.build} />
+      <IndustryLandingProblems industry={industry} copy={common.problems} />
+      <IndustryLandingHandle industry={industry} copy={common.build} />
       <IndustryLandingResults industry={industry} />
       <ServiceLandingRelated
         slugs={industry.services}

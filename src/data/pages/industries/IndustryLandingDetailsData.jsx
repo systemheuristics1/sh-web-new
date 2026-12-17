@@ -17,6 +17,17 @@ export const IndustryLandingCommon = {
   breadcrumb: { label: "Industries", href: "/industries" },
   cta: { label: "Book a 15-minute intro", href: BOOKING_URL },
   backLink: { label: "See all industries", href: "/industries" },
+  // Beside the example chat, under the hero
+  showcase: {
+    eyebrow: "See it in action",
+    captionLead: "Built for",
+  },
+  problems: {
+    eyebrow: "Sound familiar?",
+    headingLead: "If this sounds like your week,",
+    headingAccent: "we can help.",
+    note: "We start with the one that costs your team the most time.",
+  },
   build: {
     eyebrow: "What we usually handle",
     headingAccent: "without the busywork.",
@@ -62,6 +73,17 @@ export const IndustryLandingDetails = [
       description:
         "We connect intake, scheduling, records, and messages, and add AI where it saves clinicians time. Patient data stays secure and in your accounts, and you keep the final say.",
     },
+    showcase: {
+      headingLead: "Patients get answers,",
+      headingAccent: "without the phone queue.",
+      description:
+        "Bookings, changes, and reminders are handled in WhatsApp, and every change is saved to the patient record. Your front desk steps in only when it's needed.",
+      points: [
+        "Bookings and changes, day or night",
+        "Intake forms sent before the visit",
+        "Every change saved to the record",
+      ],
+    },
     problems: [
       {
         title: "Paper and PDF intake",
@@ -93,7 +115,14 @@ export const IndustryLandingDetails = [
         ],
       },
     },
-    tools: ["gmail", "whatsapp", "googlesheets", "airtable", "stripe", "zapier"],
+    tools: [
+      "gmail",
+      "whatsapp",
+      "googlesheets",
+      "airtable",
+      "stripe",
+      "zapier",
+    ],
     results: [results[0], results[1]],
     services: ["ai-agents", "custom-software", "business-automation"],
     faq: [
@@ -128,6 +157,17 @@ export const IndustryLandingDetails = [
       description:
         "We give the office and the field one system for quotes, crews, job progress, and billing, connected to your accounting. Everyone sees the same job, and nothing is typed twice.",
     },
+    showcase: {
+      headingLead: "Site updates,",
+      headingAccent: "straight from the field.",
+      description:
+        "Crews report progress from their phones, and the office, the client, and the invoice all stay up to date without a single phone call.",
+      points: [
+        "Photos and hours logged on site",
+        "Clients kept up to date automatically",
+        "Invoices drafted when a stage is done",
+      ],
+    },
     problems: [
       {
         title: "Quotes take days",
@@ -159,7 +199,14 @@ export const IndustryLandingDetails = [
         ],
       },
     },
-    tools: ["quickbooks", "xero", "googlesheets", "gmail", "whatsapp", "zapier"],
+    tools: [
+      "quickbooks",
+      "xero",
+      "googlesheets",
+      "gmail",
+      "whatsapp",
+      "zapier",
+    ],
     results: [],
     services: ["custom-software", "business-automation", "sales-automation"],
     faq: [
@@ -186,68 +233,78 @@ export const IndustryLandingDetails = [
     ],
   }),
 
-  page("hospitality", {
-    icon: "bed",
+  page("education", {
+    icon: "cap",
     hero: {
-      headingLead: "Bookings around the clock.",
-      headingAccent: "Without the extra staff.",
+      headingLead: "Less admin for your school.",
+      headingAccent: "More time for teaching.",
       description:
-        "We automate bookings and guest messages on WhatsApp and the web, keep prices and availability the same everywhere, and send every booking straight to your accounts.",
+        "We connect admissions, fees, timetables, and messages to parents, and add AI where it saves staff time. Student data stays secure and in your accounts, and your team keeps the final say.",
+    },
+    showcase: {
+      headingLead: "Parents get answers,",
+      headingAccent: "without calling the office.",
+      description:
+        "Questions about fees, timetables, and events are answered in WhatsApp, and bookings go straight into the school's records.",
+      points: [
+        "Answers at any time of day",
+        "Parents' evening slots booked in the chat",
+        "Saved to the school's records",
+      ],
     },
     problems: [
       {
-        title: "Messages at all hours",
+        title: "Admissions on paper",
         description:
-          "Guests ask the same questions day and night, and slow replies lose bookings.",
+          "Applications and documents arrive by email and on paper, and someone types them in.",
       },
       {
-        title: "Prices that don't match",
+        title: "Fees chased by hand",
         description:
-          "Rates and availability differ between channels, and staff fix the mistakes by hand.",
+          "Staff send reminders one by one and match payments in spreadsheets.",
       },
       {
-        title: "Bookings typed in twice",
+        title: "The same questions, all day",
         description:
-          "Every booking and payment is entered again in the accounting software.",
+          "Parents call and message about fees, timetables, and events, and the office stops to answer.",
       },
     ],
     example: {
-      kind: "WhatsApp booking",
+      kind: "Admissions",
       icon: "flow",
-      demo: {
-        window: "Guest enquiry",
-        note: "Any time of day",
-        rows: [
-          { label: "Guest asks", value: "On WhatsApp" },
-          { label: "Availability checked", value: "Live rooms and rates" },
-          { label: "Booking confirmed", value: "With payment link" },
-          { label: "In your accounts", value: "Automatically" },
-        ],
-      },
+      // The same example as on the Industries page
+      demo: rows.education.example.demo,
     },
-    tools: ["whatsapp", "quickbooks", "stripe", "gmail", "googlesheets", "zapier"],
-    results: [results[2]],
-    services: ["ai-agents", "business-automation", "marketing-automation"],
+    tools: [
+      "gmail",
+      "whatsapp",
+      "googlesheets",
+      "stripe",
+      "quickbooks",
+      "zapier",
+    ],
+    results: [],
+    services: ["ai-agents", "custom-software", "business-automation"],
     faq: [
       {
-        question: "Can guests book directly on WhatsApp?",
+        question: "How do you handle student data?",
         answer:
-          "Yes. Guests can check availability, ask questions, and book in WhatsApp, and every booking is recorded automatically.",
+          "Carefully. Access is limited to the staff who need it, data stays in your accounts, and we document who can reach what. If you must meet a specific standard, tell us in the intro and we'll plan around it.",
       },
       {
-        question: "What happens with questions the assistant can't answer?",
+        question: "Can you work with the school system we already use?",
         answer:
-          "It hands the conversation to your staff with the details attached, so guests aren't left waiting.",
+          "Usually, yes. If it can share data, we connect it. If it can't, we'll tell you what's possible before any work starts.",
       },
       {
-        question: "Can it handle seasonal prices and packages?",
+        question: "Will parents need to learn a new app?",
         answer:
-          "Yes. We set up your rates, seasons, and packages, so every channel quotes the same price.",
+          "Not usually. Messages go by WhatsApp and email, and any portal we build works in the browser on any phone.",
       },
       {
-        question: "Does it work with our accounting software?",
+        question: "We're a small school or academy. Is this for us?",
         answer:
-          "Yes. Bookings and payments flow into tools like QuickBooks, so your books stay up to date.",
+          "Yes. We work with teams of 5 to 20, and we start with the one workflow that costs you the most time.",
       },
     ],
   }),

@@ -1,7 +1,9 @@
 .card {
   width: 100%;
   transform-origin: bottom left;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .info {
@@ -55,7 +57,9 @@
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(10px);
   transform-origin: bottom left;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 @media screen and (max-width: 768px) {
   .info h6 {

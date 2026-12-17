@@ -6,12 +6,12 @@ import { Icon } from "../landing/servicesIcons";
 import { pad } from "../landing/servicesUtils";
 import styles from "./service-landing.module.css";
 
-/* "Sound familiar?": the problems this service (or industry) solves */
+/* "Sound familiar?": the problems this service solves (industry pages
+   use IndustryLandingProblems) */
 export default function ServiceLandingProblems({
   service,
   common = ServiceLandingCommon.problems,
 }) {
-
   return (
     <section id="problems" className={`${shared.wrap} ${shared.sec}`}>
       <Reveal stagger className={`${shared.head} ${shared.headCenter}`}>
