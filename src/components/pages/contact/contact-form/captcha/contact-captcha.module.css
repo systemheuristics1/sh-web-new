@@ -7,7 +7,7 @@
 .turnstile {
   background-color: var(--color-primary-light);
   height: 70px;
-  border-radius: 4px;
+  border-radius: var(--radius);
   border: 1px solid var(--color-primary-light-hover);
   position: absolute;
   width: 100%;

@@ -66,13 +66,13 @@ export default function WhyChooseUsSection() {
                 index 3 => z-index 4
               */
               return (
-              <div
-  key={reason?.id ?? `${index}`}
-  ref={(el) => {
-    cardRefs.current[index] = el;
-  }}
-  className={`${styles.card} bgGlassWGlow`}
->
+                <div
+                  key={reason?.id ?? `${index}`}
+                  ref={(el) => {
+                    cardRefs.current[index] = el;
+                  }}
+                  className={`${styles.card} bgGlassWGlow`}
+                >
                   <div className={styles.cardTitle}>
                     <span className={styles.cardIcon}>
                       {IconComponent ? <IconComponent size={48} /> : null}

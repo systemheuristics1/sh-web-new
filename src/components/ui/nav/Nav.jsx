@@ -3,7 +3,8 @@
 // - Handles scroll-based shrinking and hiding/showing of navbar.
 // - Manages mobile menu open/close state with GSAP animations.
 // - Data sources:
-//    - NavData.navItems: home page sections (label, id, href "/#id")
+//    - NavData.navItems: home page sections (label, id, href "/#id") or
+//      pages (label, id, href "/page"), shown as active on their page
 //    - NavData.cta: saffron "Book a 15-minute intro" button (BOOKING_URL)
 //    - Constants?.company?.name: used for logo text
 // - Refs used for:
@@ -144,21 +145,29 @@ const Nav = () => {
   };
 
   const renderLinks = (itemClass) =>
-    navItems?.map(({ label, id, href }) => (
-      <li key={id} className={itemClass}>
-        <AppLink
-          href={href}
-          className={onHome && activeId === id ? styles.activeLink : ""}
-          aria-current={onHome && activeId === id ? "location" : undefined}
-          onClick={(event) => {
-            handleSectionClick(event, id);
-            if (!onHome) closeMobileMenu();
-          }}
-        >
-          {label}
-        </AppLink>
-      </li>
-    ));
+    navItems?.map(({ label, id, href }) => {
+      const isSection = href.startsWith("/#");
+      const active = isSection
+        ? onHome && activeId === id
+        : location.pathname === href;
+      return (
+        <li key={id} className={itemClass}>
+          <AppLink
+            href={href}
+            className={active ? styles.activeLink : ""}
+            aria-current={
+              active ? (isSection ? "location" : "page") : undefined
+            }
+            onClick={(event) => {
+              if (isSection) handleSectionClick(event, id);
+              if (!onHome || !isSection) closeMobileMenu();
+            }}
+          >
+            {label}
+          </AppLink>
+        </li>
+      );
+    });
 
   return (
     <Container maxWidth="xl">
@@ -169,7 +178,12 @@ const Nav = () => {
         <div className={`${styles.navContainer} bgGlassWGlow`}>
           <p className={styles.logo}>
             <AppLink href="/">
-              <LazyImage src="/logo.svg" alt="System Heuristics logo" width={36} height={36} />
+              <LazyImage
+                src="/logo.svg"
+                alt="System Heuristics logo"
+                width={36}
+                height={36}
+              />
               {Constants?.company?.name}
             </AppLink>
           </p>
@@ -203,7 +217,9 @@ const Nav = () => {
       </nav>
 
       <div ref={mobileMenuRef} className={`${styles.mobileMenu} bgGlassWGlow`}>
-        <ul className={styles.mobileNavLinks}>{renderLinks(styles.mobileNavLink)}</ul>
+        <ul className={styles.mobileNavLinks}>
+          {renderLinks(styles.mobileNavLink)}
+        </ul>
         <PillButton
           href={BOOKING_URL}
           size="md"

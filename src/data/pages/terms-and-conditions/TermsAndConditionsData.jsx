@@ -1,6 +1,15 @@
 import { Constants } from "../../../utils/global/Constants";
 
 export const TermsAndConditionsData = {
+  // Page hero (redesign)
+  hero: {
+    eyebrow: "Terms & conditions",
+    headingLead: "The terms of",
+    headingAccent: "working together.",
+    description:
+      "The rules for using our website and services, what you can expect from us, and what we ask of you.",
+  },
+
   meta: {
     title: "Terms & Conditions",
     lastUpdated: "January 1, 2025",

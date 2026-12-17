@@ -32,8 +32,7 @@ const CollaborateSection = () => {
         </GradientScrollAnimation>
         <p className={styles.btn}>
           <Button
-            
-            onClick={()=>window.open(Constants?.socials?.whatsapp, "_blank")}
+            onClick={() => window.open(Constants?.socials?.whatsapp, "_blank")}
             ariaLabel="Talk to a Specialist"
           >
             {btnText}

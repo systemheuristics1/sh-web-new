@@ -6,7 +6,8 @@ import shared from "../home-shared.module.css";
 import styles from "./home-final-cta.module.css";
 
 /* Closing call to action at the bottom of the page. */
-export default function HomeFinalCta() {
+// showLink: false hides the tech review link (on the tech review page itself)
+export default function HomeFinalCta({ showLink = true }) {
   const cta = HomeLandingData.finalCta;
 
   return (
@@ -22,17 +23,15 @@ export default function HomeFinalCta() {
             <span className={styles.it}>{cta.headingAccent}</span>
           </h2>
           <p className={styles.desc}>{cta.description}</p>
-          <PillButton
-            href={cta.button.href}
-            size="lg"
-            className={styles.btn}
-          >
+          <PillButton href={cta.button.href} size="lg" className={styles.btn}>
             {cta.button.label}
           </PillButton>
           <p className={styles.note}>{cta.note}</p>
-          <AppLink href={cta.link.href} className={styles.link}>
-            {cta.link.label}
-          </AppLink>
+          {showLink && (
+            <AppLink href={cta.link.href} className={styles.link}>
+              {cta.link.label}
+            </AppLink>
+          )}
         </div>
       </Reveal>
     </section>

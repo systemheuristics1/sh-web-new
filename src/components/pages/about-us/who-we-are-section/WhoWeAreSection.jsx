@@ -47,10 +47,10 @@ const WhoWeAreSection = () => {
           <section className={styles.section}>
             {whoWeAre.teamInfo.map((info, index) => (
               <WhoWeAreCard
-                info={info}           // team member data
+                info={info} // team member data
                 key={index}
                 index={index}
-                cardRefs={cardRefs}   // pass ref array for animation
+                cardRefs={cardRefs} // pass ref array for animation
               />
             ))}
           </section>

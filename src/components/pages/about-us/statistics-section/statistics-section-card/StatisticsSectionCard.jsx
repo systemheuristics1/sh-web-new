@@ -40,7 +40,6 @@ const StatisticsSectionCard = ({ statistics, isLeft, refProp }) => {
         </h1>
 
         <div className={styles.titleWrapper}>
-          
           <AnimatedText>
             <p className={styles.title}>{boldFirstWord(statistics?.title)}</p>
           </AnimatedText>

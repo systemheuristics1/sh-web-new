@@ -1,30 +1,22 @@
-// Provides an array of sections for the Contact page
-import Hero from "./hero/Hero";
-import ConsultationSection from "./consultation-section/ConsultationSection";
-import PageSectionsWrapper from "../../ui/page-sections-wrapper/PageSectionsWrapper";
-import createLazyPageSection from "../../ui/lazy-section/createLazyPageSection";
-
-const sections = [
-  { component: Hero, scroll: false },
-  {
-    loader: () => import("./contact-form/ContactForm"),
-    name: "LazyContactForm",
-    scroll: false,
-    reserveHeight: 760,
-    rootMargin: "1800px",
-  },
-  { component: ConsultationSection, scroll: true },
-].map((section) => {
-  if (section.component) return section;
-
-  return {
-    component: createLazyPageSection(section),
-    scroll: section.scroll,
-  };
-});
+// Contact page (redesign). Same look as the home and topic pages.
+// Copy: data/pages/contact/ContactPageData.jsx (page). The hero/ and
+// consultation-section/ folders are the previous design's, no longer shown
+// here; contact-form/ is still used by the Portfolio page, and its sending
+// and captcha code by this page's form.
+import { ContactPageData } from "../../../data/pages/contact/ContactPageData";
+import shared from "../home/home-shared.module.css";
+import { TopicHero } from "../topics/TopicSections";
+import { ContactBody } from "./landing/ContactSections";
 
 const ContactMain = () => {
-  return <PageSectionsWrapper sections={sections} parent="contact" />;
+  const data = ContactPageData.page;
+
+  return (
+    <div className={shared.page}>
+      <TopicHero data={data.hero} compact />
+      <ContactBody data={data} />
+    </div>
+  );
 };
 
 export default ContactMain;

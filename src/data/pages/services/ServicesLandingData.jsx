@@ -7,8 +7,8 @@ import { BOOKING_URL, HomeLandingData } from "../home/HomeLandingData";
 
 const [runCard, buildCard] = HomeLandingData.whatWeDo.cards;
 
-// The tech review has no page of its own yet, so it points to Contact.
-const TECH_REVIEW_URL = "/contact";
+// The tech review page
+const TECH_REVIEW_URL = "/tech-review";
 
 export const ServicesLandingData = {
   hero: {

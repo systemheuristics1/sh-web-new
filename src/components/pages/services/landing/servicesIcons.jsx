@@ -163,6 +163,19 @@ const ICONS = {
   ),
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   down: <path d="M12 5v14M6 13l6 6 6-6" />,
+  cloud: <path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7z" />,
+  refresh: (
+    <>
+      <path d="M20 11a8 8 0 0 0-14.8-4M4 4v4h4" />
+      <path d="M4 13a8 8 0 0 0 14.8 4M20 20v-4h-4" />
+    </>
+  ),
+  card: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 10h18M7 15h3" />
+    </>
+  ),
 };
 
 export function Icon({ name, width = 1.9, className }) {

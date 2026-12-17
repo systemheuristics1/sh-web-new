@@ -93,8 +93,6 @@
    Responsive Media Queries
 ========================= */
 
-
-
 /* Tablet screens */
 @media screen and (max-width: 768px) {
   .card {

@@ -1,0 +1,507 @@
+/* Contact page (redesign). Built on the home page's shared layout and type
+   (home-shared.module.css) and its colour roles (--sh-*); every colour comes
+   from the site theme in variables.css, every card corner from --radius. */
+
+.body {
+  display: grid;
+  gap: clamp(20px, 2.4vw, 32px);
+  padding-top: clamp(24px, 4vw, 48px);
+  padding-bottom: clamp(72px, 9vw, 130px);
+}
+
+/* ---------- Quick-contact tiles ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 28px);
+  border-radius: var(--radius);
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow:
+    0 1px 2px rgba(0, 33, 58, 0.04),
+    0 30px 60px -50px rgba(0, 33, 58, 0.45);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s;
+}
+
+.tile:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--sh-accent) 60%, var(--sh-border));
+}
+
+.ico {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  background: var(--sh-tint);
+  color: var(--color-blue);
+}
+
+.ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tileLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sh-muted);
+}
+
+/* Email, phone, and address are images (with copy / map links) */
+.tileValue {
+  min-height: 20px;
+  max-width: 100%;
+  color: var(--sh-navy);
+}
+
+.tileValue img {
+  max-width: 100%;
+}
+
+.tileNote {
+  margin: auto 0 0;
+  padding-top: 6px;
+  font-size: 14.5px;
+  color: var(--sh-muted);
+}
+
+/* Book a call: the theme colour's light tint */
+.tileCall {
+  justify-content: center;
+  background: var(--color-primary-light);
+  border-color: color-mix(in srgb, var(--sh-accent) 35%, transparent);
+}
+
+.tileTitle {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(20px, 1.8vw, 23px);
+  font-weight: 700;
+  color: var(--sh-navy);
+}
+
+.tileText {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sh-navy);
+}
+
+.tileBtn {
+  font-size: 14.5px;
+}
+
+/* ---------- Board: what happens next + form ---------- */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow:
+    0 1px 2px rgba(0, 33, 58, 0.04),
+    0 40px 80px -60px rgba(0, 33, 58, 0.5);
+}
+
+.side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 3.4vw, 48px);
+  background: var(--sh-tint);
+  border-right: 1px solid var(--sh-border);
+}
+
+.sideTitle {
+  margin: 0 0 28px;
+  font-family: var(--sh-font-display);
+  font-size: clamp(24px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--sh-navy);
+}
+
+/* Steps joined by a dashed line */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Dashed line from each number down to the next one */
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: -30px;
+  left: 19px;
+  border-left: 2px dashed
+    color-mix(in srgb, var(--color-blue) 35%, var(--sh-border));
+}
+
+.stepNum {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sh-accent);
+  box-shadow: 0 0 0 6px var(--sh-tint);
+  font-family: var(--sh-font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sh-navy);
+}
+
+.stepTitle {
+  margin: 8px 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--sh-navy);
+}
+
+.stepText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.follow {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.followLabel {
+  margin: 0 0 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--sh-border);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sh-muted);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--sh-border);
+  background: var(--sh-surface);
+  color: var(--sh-navy);
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.social svg {
+  width: 19px;
+  height: 19px;
+}
+
+.social:hover {
+  background: var(--sh-accent);
+  border-color: var(--sh-accent);
+  transform: translateY(-2px);
+}
+
+.social:focus-visible {
+  outline: 2px solid var(--sh-navy);
+  outline-offset: 2px;
+}
+
+/* ---------- Form ---------- */
+.formSide {
+  padding: clamp(26px, 3.4vw, 48px);
+}
+
+.form {
+  display: grid;
+  gap: 22px;
+}
+
+.formHead {
+  display: grid;
+  gap: 6px;
+}
+
+.formTitle {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--sh-navy);
+}
+
+.formText {
+  margin: 0;
+  font-size: 16.5px;
+}
+
+.interests {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sh-navy);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--sh-border);
+  background: var(--sh-bg);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sh-navy);
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.chip:hover {
+  border-color: var(--sh-accent);
+  transform: translateY(-1px);
+}
+
+.chipOn,
+.chipOn:hover {
+  background: var(--sh-accent);
+  border-color: var(--sh-accent);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--sh-navy);
+  outline-offset: 2px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--sh-border);
+  background: var(--sh-bg);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--sh-navy);
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.input::placeholder {
+  color: var(--sh-muted);
+  opacity: 0.85;
+}
+
+.input:hover {
+  border-color: color-mix(in srgb, var(--color-blue) 45%, var(--sh-border));
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-blue);
+  background: var(--sh-surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-blue) 16%, transparent);
+}
+
+.textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.fieldError .input {
+  border-color: var(--color-danger);
+}
+
+.error {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+/* Email: the empty-state hint is an image laid over the field */
+.emailWrap {
+  position: relative;
+}
+
+.emailHint {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 120px;
+  height: 18px;
+  transform: translateY(-50%);
+  opacity: 0.7;
+  pointer-events: none;
+  user-select: none;
+}
+
+.captcha {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.submit {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: 0.65;
+  cursor: progress;
+  transform: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The form first, then what happens next */
+  .side {
+    order: 2;
+    border-right: 0;
+    border-top: 1px solid var(--sh-border);
+  }
+}
+
+@media (max-width: 600px) {
+  /* Phones: the form first, then compact contact tiles */
+  .board {
+    order: -1;
+  }
+
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .tile {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 2px;
+    padding: 16px 18px;
+  }
+
+  .tile .ico {
+    grid-row: span 3;
+    margin: 0;
+  }
+
+  .tileNote {
+    margin: 0;
+    padding-top: 2px;
+  }
+
+  .tileCall {
+    display: flex;
+    padding: 20px 18px;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .submit {
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .chip,
+  .input,
+  .social {
+    transition: none;
+  }
+}

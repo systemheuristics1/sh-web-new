@@ -46,7 +46,7 @@
   .index {
     font-size: var(--font-standard);
   }
-  .infoText p{
+  .infoText p {
     text-align: justify;
   }
 }

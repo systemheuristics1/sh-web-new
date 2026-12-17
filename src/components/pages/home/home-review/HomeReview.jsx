@@ -94,7 +94,8 @@ function PlanGroup({ group }) {
   );
 }
 
-export default function HomeReview() {
+// showLink: false hides the tech review link (on the tech review page itself)
+export default function HomeReview({ showLink = true }) {
   const { review } = HomeLandingData;
   const { sample } = review;
 
@@ -137,12 +138,14 @@ export default function HomeReview() {
             ))}
           </ul>
 
-          <AppLink
-            href={review.link.href}
-            className={`${shared.tlink} ${styles.link}`}
-          >
-            {review.link.label}
-          </AppLink>
+          {showLink && (
+            <AppLink
+              href={review.link.href}
+              className={`${shared.tlink} ${styles.link}`}
+            >
+              {review.link.label}
+            </AppLink>
+          )}
         </Reveal>
 
         {/* Right: the sample plan as a report card */}

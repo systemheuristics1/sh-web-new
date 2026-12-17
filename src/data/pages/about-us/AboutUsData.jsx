@@ -7,6 +7,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Constants } from "../../../utils/global/Constants";
+import { BOOKING_URL } from "../home/HomeLandingData";
 
 export const AboutUsData = {
   hero: {
@@ -238,5 +239,86 @@ export const AboutUsData = {
     description:
       "Ready to elevate your organization’s potential? Partner with our AI and machine learning experts to discover innovative solutions, make data-driven decisions, and transform the way you do business. Let’s work together to build a smarter, more efficient, and more impactful future.",
     btnText: "Talk to a Specialist",
+  },
+};
+
+// About page (redesign). Built from the copy above so the wording stays the
+// same; the sections above it are the previous design's.
+const book = {
+  label: "Book a 15-minute intro",
+  href: BOOKING_URL,
+};
+const { hero, whoWeAre, ourTeamSection, statisticsSection } = AboutUsData;
+const { principlesSection, whyChooseUsSection } = AboutUsData;
+
+export const AboutPageData = {
+  hero: {
+    eyebrow: "About us",
+    headingLead: "The team behind",
+    headingAccent: "your tech.",
+    description: hero.description,
+    cta: book,
+    link: { label: "See what we do", href: "/what-we-do" },
+  },
+
+  // Shown in this order
+  stats: [1, 4, 3, 2].map((id) => {
+    const s = statisticsSection.stats.find((x) => x.id === id);
+    return { value: s.number, suffix: s.suffix, label: s.title };
+  }),
+
+  who: {
+    eyebrow: "Who we are",
+    headingLead: "Software and AI people who",
+    headingAccent: "know business.",
+    description: whoWeAre.description,
+    items: whoWeAre.teamInfo.map((t) => ({
+      title: t.title,
+      text: t.description,
+    })),
+  },
+
+  people: {
+    eyebrow: "Meet the team",
+    headingLead: "The people",
+    headingAccent: "making it happen.",
+    description: ourTeamSection.header.description,
+    members: ourTeamSection.members.map((m) => ({
+      ...m,
+      role: m.role
+        .replace("Bussiness", "Business")
+        .replace("A.I Consultant", "AI Consultant"),
+    })),
+  },
+
+  principles: {
+    eyebrow: "Our principles",
+    headingLead: "What guides",
+    headingAccent: "how we work.",
+    description: principlesSection.description,
+    items: [
+      { icon: "globe", title: "Vision", text: principlesSection.vision },
+      { icon: "flow", title: "Mission", text: principlesSection.mission },
+      { icon: "heart", title: "Values", text: principlesSection.values },
+    ],
+  },
+
+  why: {
+    eyebrow: "Why choose us",
+    headingLead: "Why teams",
+    headingAccent: "pick us.",
+    description:
+      "Industry know-how, solutions built around you, solid engineering, and compliance you can rely on.",
+    // Short versions of the reasons above, for the four-column panel
+    items: whyChooseUsSection.reasons.map((r, i) => ({
+      icon: ["business", "tool", "server", "shield"][i],
+      title: r.title,
+      text: [
+        "Experience across healthcare, fintech, legal, real estate, logistics, and education, so what we build fits how your sector works.",
+        "We work closely with you to build around your goals, and keep adapting as your market and business change.",
+        "Rigorous development standards and responsive support, for technology that's robust, easy to use, and built to last.",
+        "Every solution follows the latest regulations and best practices, protecting your data and your reputation.",
+      ][i],
+    })),
   },
 };

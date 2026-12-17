@@ -1,9 +1,18 @@
 import { Constants } from "../../../utils/global/Constants";
 
 export const PrivacyPolicyData = {
+  // Page hero (redesign)
+  hero: {
+    eyebrow: "Privacy policy",
+    headingLead: "Your data,",
+    headingAccent: "handled with care.",
+    description:
+      "What we collect when you use our website and services, how we use it, and the choices you have.",
+  },
+
   meta: {
     title: "Privacy Policy",
-    lastUpdated: "2025-01-01",
+    lastUpdated: "January 1, 2025",
     effectiveDate: "2025-01-01",
     companyName: Constants?.company?.name,
     website: Constants?.company?.website,

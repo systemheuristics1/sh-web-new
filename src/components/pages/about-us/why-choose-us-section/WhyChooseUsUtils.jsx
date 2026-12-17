@@ -57,8 +57,9 @@ export const initWhyChooseUsAnimation = (
           const progress = self.progress;
 
           const currentFinalPositions = getFinalPositions();
-          const currentZIndexes =
-            getZIndexesByBottomPosition(currentFinalPositions);
+          const currentZIndexes = getZIndexesByBottomPosition(
+            currentFinalPositions,
+          );
 
           const initialRotations = [5, -3, 3.5, -1];
 

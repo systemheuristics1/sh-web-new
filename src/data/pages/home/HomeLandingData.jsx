@@ -3,8 +3,8 @@
 
 // "Book a 15-minute intro" opens the same Cal.com link as the floating button.
 export const BOOKING_URL = "https://cal.com/byshoaib/15min";
-// The tech review has no page of its own yet, so it points to Contact.
-const TECH_REVIEW_URL = "/contact";
+// The tech review page
+const TECH_REVIEW_URL = "/tech-review";
 
 export const HomeLandingData = {
   hero: {
