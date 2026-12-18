@@ -43,6 +43,24 @@
   color: var(--sh-navy);
 }
 
+/* Count-up number: the ghost (final value) and the live digits share one
+   grid cell, so the ghost sets the width and the live digits sit on top */
+.count {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.countGhost,
+.countLive {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+/* opacity, not visibility, so screen readers still read the final value */
+.countGhost {
+  opacity: 0;
+}
+
 .statSuffix {
   color: var(--sh-accent);
 }

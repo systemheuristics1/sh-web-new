@@ -3,8 +3,10 @@
   align-items: center;
   gap: 10px;
   align-self: flex-start;
+  max-width: 100%;
   padding: 7px 14px 7px 10px;
-  border-radius: 999px;
+  /* A pill on one line; a soft rounded box if the label has to wrap */
+  border-radius: 18px;
   background: var(--sh-surface, #fff);
   border: 1px solid var(--sh-border, #d3e6f7);
   box-shadow: 0 1px 2px rgba(0, 33, 58, 0.04);
@@ -13,6 +15,8 @@
   line-height: 1.6;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  /* Even lines when a long label wraps (no single word left alone) */
+  text-wrap: balance;
   color: var(--color-text);
 }
 
@@ -24,4 +28,38 @@
   border-radius: 50%;
   background: var(--sh-accent, var(--color-primary));
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+/* Phones: a little smaller and tighter so most labels fit on one line */
+@media (max-width: 560px) {
+  .eyebrow {
+    gap: 8px;
+    padding: 6px 12px 6px 9px;
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+  }
+
+  .eyebrow::before {
+    width: 7px;
+    height: 7px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 340px) {
+  .eyebrow {
+    gap: 7px;
+    padding: 6px 10px 6px 8px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
 }

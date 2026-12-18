@@ -1,7 +1,7 @@
-import ProjectDetailsMain from "../../../components/pages/portfolio/project-details/ProjectDetailsMain";
+import CaseDetailMain from "../../../components/pages/portfolio/case-detail/CaseDetailMain";
 
 const ProjectDetails = () => {
-  return <ProjectDetailsMain />;
+  return <CaseDetailMain />;
 };
 
 export default ProjectDetails;

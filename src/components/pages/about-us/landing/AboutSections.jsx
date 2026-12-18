@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import Reveal from "../../../ui/reveal/Reveal";
 import shared from "../../home/home-shared.module.css";
 import { Icon } from "../../services/landing/servicesIcons";
@@ -9,6 +10,63 @@ import styles from "./about.module.css";
    principles, and closing call to action are shared sections; see
    AboutUsMain.jsx. Copy: data/pages/about-us/AboutUsData.jsx (AboutPageData) */
 
+/* Counts from 0 to `value` the first time the number scrolls into view.
+   An invisible copy of the final value holds the width so nothing shifts
+   while the digits change; screen readers read that copy, not the
+   moving digits. Shows the final value straight away for
+   reduced motion or when IntersectionObserver is missing. Also used by
+   the Case studies hero. */
+export function CountTo({ value, duration = 1600 }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const reduce = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      el.textContent = value;
+      return undefined;
+    }
+
+    let frame = 0;
+    const run = () => {
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+        el.textContent = Math.round(value * eased);
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        run();
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value, duration]);
+
+  return (
+    <span className={styles.count}>
+      <span className={styles.countGhost}>{value}</span>
+      <span ref={ref} className={styles.countLive} aria-hidden="true">
+        0
+      </span>
+    </span>
+  );
+}
+
 /* Four numbers in one white band */
 export function AboutStats({ data }) {
   return (
@@ -17,7 +75,7 @@ export function AboutStats({ data }) {
         {data.map((s) => (
           <li key={s.label} className={styles.stat}>
             <span className={styles.statValue}>
-              {s.value}
+              <CountTo value={s.value} />
               <span className={styles.statSuffix}>{s.suffix}</span>
             </span>
             <span className={styles.statLabel}>{s.label}</span>

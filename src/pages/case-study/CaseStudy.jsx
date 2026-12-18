@@ -1,7 +1,7 @@
-import PortfolioMain from "../../components/pages/portfolio/PortfolioMain";
+import CaseStudiesMain from "../../components/pages/portfolio/CaseStudiesMain";
 
-const CaseStudy = ({ private: isPrivate = false }) => {
-  return <PortfolioMain private={isPrivate} />;
+const CaseStudy = () => {
+  return <CaseStudiesMain />;
 };
 
 export default CaseStudy;
