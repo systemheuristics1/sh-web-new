@@ -25,6 +25,8 @@ export const TopicPagesData = {
       eyebrow: "Where to start",
       headingLead: "Two ways to",
       headingAccent: "get going.",
+      description:
+        "A common way to start is a tech review, with your written plan in 5 working days. If you already know what you need, go straight to a service.",
       paths: [
         {
           icon: "doc",
@@ -100,7 +102,8 @@ export const TopicPagesData = {
       eyebrow: "What we review",
       headingLead: "Everything your business",
       headingAccent: "runs on.",
-      description: "One review across the systems you rely on every day.",
+      description:
+        "One review, six areas: your software, security and access, backups, who owns what, bottlenecks, and systems that don't talk to each other.",
       items: [
         {
           icon: "software",
@@ -226,7 +229,7 @@ export const TopicPagesData = {
       headingLead: "Protected while",
       headingAccent: "we run it.",
       description:
-        "Security is part of the everyday work, not an extra you have to ask for.",
+        "While we run your systems, we keep access tidy, test backups, apply updates, and watch for problems. It's part of the everyday work, not an extra you have to ask for.",
       items: [
         {
           icon: "lock",

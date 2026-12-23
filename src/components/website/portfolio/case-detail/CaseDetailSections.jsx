@@ -146,7 +146,7 @@ function Glance({ data, liveLabel, demoLabel }) {
         {data.facts.map((f) => (
           <div key={f.label}>
             <dt>{f.label}</dt>
-            <dd>{f.value}</dd>
+            <dd className={f.long ? styles.glanceProse : undefined}>{f.value}</dd>
           </div>
         ))}
         {data.stack.length > 0 && (

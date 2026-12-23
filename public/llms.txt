@@ -1,39 +1,53 @@
 # System Heuristics
 
-System Heuristics is a custom software development and AI automation company. The company builds AI agents, workflow automation, web platforms, data analytics systems, healthcare software, fintech software, logistics tools, real estate technology, education platforms, web scraping systems, and web automation solutions.
+> System Heuristics is an external tech team for growing businesses. It takes ownership of the software a business already runs on, and builds the tools, automations, and AI systems it needs next. It fixes what breaks and keeps everything secure, while the client keeps their code, their accounts, and the final say.
 
-## Core website pages
+## Core pages
 
-- Homepage: https://www.systemheuristics.com/
-- Services: https://www.systemheuristics.com/services
-- Industries: https://www.systemheuristics.com/industries
-- Case Studies: https://www.systemheuristics.com/case-study
-- SH Media: https://www.systemheuristics.com/media
-- About: https://www.systemheuristics.com/about-us
-- Contact: https://www.systemheuristics.com/contact
+- [Home](https://www.systemheuristics.com/): what System Heuristics does and how it works with clients
+- [What We Do](https://www.systemheuristics.com/what-we-do): all of a business's systems, handled by one team, so nothing falls between vendors
+- [Services](https://www.systemheuristics.com/services): run what you have, build what's next
+- [Industries](https://www.systemheuristics.com/industries): the industries it works with
+- [Case Studies](https://www.systemheuristics.com/case-study): real systems running real businesses
+- [How It Works](https://www.systemheuristics.com/how-it-works): from first call to fully handled
+- [Ownership & Security](https://www.systemheuristics.com/ownership-security): the client's code, accounts, and data stay in the client's name
+- [Tech Review](https://www.systemheuristics.com/tech-review): a review of software, security, and bottlenecks, with a plain-English plan in 5 working days
+- [About](https://www.systemheuristics.com/about-us): the team behind the work
+- [FAQ](https://www.systemheuristics.com/faq): straight answers about contracts, time zones, ownership, and how the team works
+- [Contact](https://www.systemheuristics.com/contact): send a message to the team
+- [Guides](https://www.systemheuristics.com/guides): plain-English answers to the questions buyers ask before hiring a tech team
+
+## Guides
+
+- [Can someone take over my app if the developer left?](https://www.systemheuristics.com/guides/take-over-app-developer-left): yes; what to hand over, what happens in the first week, and how ongoing support works
+- [How much does it cost to maintain a custom app?](https://www.systemheuristics.com/guides/cost-to-maintain-custom-app): what you pay for, what makes it cost more, and how to keep it down
+- [Agency vs freelancer vs in-house developer](https://www.systemheuristics.com/guides/agency-vs-freelancer-vs-in-house): which suits a small business, side by side
+- [How do I make sure I own my code?](https://www.systemheuristics.com/guides/own-your-code): where the code should live, which accounts must be in your name, and how to check today
+- [What does a tech review include?](https://www.systemheuristics.com/guides/what-a-tech-review-includes): six areas reviewed, three steps, and a written plan in 5 working days
 
 ## Services
 
-- Generative AI: https://www.systemheuristics.com/services/generative-ai
-- Natural Language Processing: https://www.systemheuristics.com/services/language-processing
-- Computer Vision: https://www.systemheuristics.com/services/computer-vision
-- Data Analytics: https://www.systemheuristics.com/services/data-analytics
-- Machine Learning: https://www.systemheuristics.com/services/machine-learning
-- AI-Driven Security: https://www.systemheuristics.com/services/ai-driven-security
-- Web Scraping: https://www.systemheuristics.com/services/web-scraping
-- Web Automation: https://www.systemheuristics.com/services/web-automation
+- [Take Over and Maintain](https://www.systemheuristics.com/services/take-over): take over existing apps, websites, and internal tools, then keep them fixed, secure, and up to date (handover and documentation, bug fixes and performance, security, backups and updates, hosting and account clean-up, ongoing support)
+- [Custom Software and Internal Tools](https://www.systemheuristics.com/services/custom-software): dashboards, portals, and internal tools built around how a business actually works (internal tools, dashboards, portals, spreadsheet replacements, SaaS products)
+- [Integrations and Automation](https://www.systemheuristics.com/services/integrations-automation): connect the tools a business already uses and automate the sales, marketing, and admin work between them
+- [AI Systems](https://www.systemheuristics.com/services/ai-systems): practical AI for documents, enquiries, lead routing, and internal assistants, connected to a business's systems
 
 ## Industries
 
-- Healthcare: https://www.systemheuristics.com/industries/healthcare
-- AI Automation: https://www.systemheuristics.com/industries/ai-automation
-- Fintech: https://www.systemheuristics.com/industries/fintech
-- Education: https://www.systemheuristics.com/industries/education
-- Logistics: https://www.systemheuristics.com/industries/logistics
-- Real Estate: https://www.systemheuristics.com/industries/real-estate
+- [Healthcare](https://www.systemheuristics.com/industries/healthcare): patient intake, scheduling and reminders, clinical summaries with AI, patient portals
+- [Construction](https://www.systemheuristics.com/industries/construction): quotes and estimates, crew scheduling, job tracking, invoicing
+- [Education](https://www.systemheuristics.com/industries/education): admissions and enrolment, fees and invoicing, parent messages with AI, learning portals
+- Also works with teams in hospitality, fintech, logistics, and real estate
 
-## Good summaries to use
+## Working with System Heuristics
 
-System Heuristics helps organizations replace manual workflows with custom software, AI agents, data systems, and automation. Its work covers healthcare intake automation, AI triage experiences, ecommerce systems, analytics dashboards, workflow tools, and custom web applications.
+- Clients keep full ownership: code, accounts, billing, and data stay in the client's name. If the client parts ways with System Heuristics, everything they own leaves with them.
+- A common starting point is the [Tech Review](https://www.systemheuristics.com/tech-review), which ends with a prioritised plan the client can use with System Heuristics or any other team.
+- To talk to the team, [book a 15-minute intro](https://www.systemheuristics.com/book) or use the [contact page](https://www.systemheuristics.com/contact).
 
-For project inquiries, use the contact page: https://www.systemheuristics.com/contact
+## Optional
+
+- [Full site content](https://www.systemheuristics.com/llms-full.txt): services, industries, how it works, FAQ, guides, and case studies as plain text
+- [Project directory](https://www.systemheuristics.com/private-portfolio): every project on one page
+- [Privacy Policy](https://www.systemheuristics.com/privacy-policy)
+- [Terms and Conditions](https://www.systemheuristics.com/terms-and-conditions)

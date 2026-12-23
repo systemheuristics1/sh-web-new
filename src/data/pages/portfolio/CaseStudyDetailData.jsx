@@ -22,6 +22,8 @@ export const CaseStudyCommon = {
     client: "Client",
     industry: "Industry",
     type: "Project type",
+    problem: "The problem",
+    built: "What we built",
     stack: "Built with",
   },
   tocLabel: "On this page",
@@ -67,6 +69,19 @@ const nextOf = (p) => {
   );
 };
 
+const firstSentence = (value = "") => {
+  const text = String(value).trim();
+  const end = text.search(/[.!?](\s|$)/);
+  return end === -1 ? text : text.slice(0, end + 1);
+};
+
+/* The case in two lines, for the top of the page and for answer engines:
+   the client's main problem and what was built */
+const summaryOf = (p) => ({
+  problem: p.introSection?.clientDetail?.problemStatement?.[0] || "",
+  built: firstSentence(p.mainFeatures?.description || p.proposedSolution?.description),
+});
+
 export function getCaseStudy(id) {
   const p = projects.find((x) => String(x.id) === String(id));
   if (!p) return null;
@@ -78,6 +93,7 @@ export function getCaseStudy(id) {
   const stack = (solution.techStackUsed || []).filter((t) => t?.name);
   const liveUrl = isWebUrl(p.banner?.url) ? p.banner.url : "";
   const demoUrl = isWebUrl(p.banner?.videoUrl) ? p.banner.videoUrl : "";
+  const inShort = summaryOf(p);
 
   // The story, in reading order. A chapter with nothing to show is left out
   // (and so is its entry in "On this page").
@@ -163,6 +179,8 @@ export function getCaseStudy(id) {
             .slice(0, 2)
             .join(" · "),
         },
+        { label: c.glance.problem, value: inShort.problem, long: true },
+        { label: c.glance.built, value: inShort.built, long: true },
       ].filter((f) => f.value),
       stackLabel: c.glance.stack,
       stack: stack.slice(0, 6).map((t) => t.name),
@@ -170,6 +188,7 @@ export function getCaseStudy(id) {
       demoUrl,
     },
 
+    inShort,
     chapters,
     toc: [
       ...chapters.map((ch) => ({ id: ch.id, label: ch.label })),

@@ -8,9 +8,9 @@ import { SAVED_STYLE_SCRIPT } from "../utils/global/siteStyle";
 import "../globals.css";
 
 const SITE_URL = "https://www.systemheuristics.com";
-const TITLE = "System Heuristics | Custom Software, AI Agents & Automation";
+const TITLE = "System Heuristics | Your External Tech Team for Software & AI";
 const DESCRIPTION =
-  "System Heuristics builds custom software, AI agents, workflow automation, web platforms, and data-driven systems for growing businesses.";
+  "We take over the software your business runs on and build the tools, automations, and AI systems you need next. You keep your code, accounts, and final say.";
 const OG_IMAGE = `${SITE_URL}/images/og/system-heuristics-og.png`;
 
 // Defaults for every page; each route sets its own title, canonical and
@@ -20,7 +20,7 @@ export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords:
-    "System Heuristics, custom software development, AI agents, AI automation, generative AI, workflow automation, web development, healthcare software, fintech software, data analytics, web scraping, web automation",
+    "System Heuristics, external tech team, software maintenance, take over existing software, custom software development, internal tools, business automation, AI systems",
   authors: [{ name: "System Heuristics" }],
   robots: "index,follow",
   verification: { google: "br2IDEsEOGnMfp-l0IQVJXuunr5q-mGucJ4vQtHhhGs" },

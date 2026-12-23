@@ -1,26 +1,14 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import IndustryDetails from "@/page-files/industries/industry-details/IndustryDetails";
 import { StructuredData, getPageMetadata } from "@/components/seo/Seo";
 import {
+  INDUSTRY_MOVED,
   IndustryLandingDetails,
   findIndustryLanding,
 } from "@/data/pages/industries/IndustryLandingDetailsData";
-import { IndustryDetailsData } from "@/data/pages/industries/industry-details/IndustryDetailsData";
-
-// Redesigned industries first, then the older industry pages still served
-const legacySlugs = () =>
-  (IndustryDetailsData?.industries || [])
-    .map((item) => item.path?.replace(/^\//, ""))
-    .filter(Boolean);
-
-const exists = (id) => Boolean(findIndustryLanding(id)) || legacySlugs().includes(id);
 
 export function generateStaticParams() {
-  const slugs = new Set([
-    ...IndustryLandingDetails.map((industry) => industry.slug),
-    ...legacySlugs(),
-  ]);
-  return [...slugs].map((id) => ({ id }));
+  return IndustryLandingDetails.map((industry) => ({ id: industry.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -30,7 +18,9 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { id } = await params;
-  if (!exists(id)) notFound();
+  // Earlier industry pages go to where that content lives now
+  if (INDUSTRY_MOVED[id]) permanentRedirect(INDUSTRY_MOVED[id]);
+  if (!findIndustryLanding(id)) notFound();
 
   return (
     <>

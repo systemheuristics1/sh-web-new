@@ -3,45 +3,56 @@
 User-agent: *
 Allow: /
 
-# Keep crawlers away from non-public app/demo routes if they are deployed.
-Disallow: /api-demo
-Disallow: /redux-demo
-Disallow: /test
-Disallow: /under-maintenance
+# Form endpoints, not pages
+Disallow: /api/
 
 # Major search engines
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
 
 # AI and answer-engine crawlers
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
 
 User-agent: CCBot
 Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
 
 User-agent: FacebookBot
 Allow: /
+Disallow: /api/
+
+# AI-readable site summary
+# https://www.systemheuristics.com/llms.txt
 
 Sitemap: https://www.systemheuristics.com/sitemap.xml

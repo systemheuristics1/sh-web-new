@@ -369,12 +369,21 @@ export const ServiceLandingDetails = [
   }),
 ];
 
-// Earlier service pages and the page that replaced each one
+// Earlier service pages and the page that replaced each one (permanent
+// redirects, so search engines move to the new pages)
 export const SERVICE_MOVED = {
   "sales-automation": "integrations-automation",
   "marketing-automation": "integrations-automation",
   "business-automation": "integrations-automation",
   "ai-agents": "ai-systems",
+  "generative-ai": "ai-systems",
+  "language-processing": "ai-systems",
+  "computer-vision": "ai-systems",
+  "machine-learning": "ai-systems",
+  "ai-driven-security": "ai-systems",
+  "data-analytics": "custom-software",
+  "web-scraping": "integrations-automation",
+  "web-automation": "integrations-automation",
 };
 
 export const findServiceLanding = (slug) =>

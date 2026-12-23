@@ -196,6 +196,13 @@
   color: var(--sh-navy);
 }
 
+/* Sentences (the problem, what we built) read lighter than short facts */
+.glanceFacts dd.glanceProse {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
 .glanceStack {
   display: flex;
   flex-wrap: wrap;

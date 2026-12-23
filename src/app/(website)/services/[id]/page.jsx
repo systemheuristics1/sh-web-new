@@ -6,23 +6,9 @@ import {
   ServiceLandingDetails,
   findServiceLanding,
 } from "@/data/pages/services/ServiceLandingDetailsData";
-import { ServiceDetailsData } from "@/data/pages/services/service-details/ServiceDetailsData";
-
-// Redesigned services first, then the older service pages still served
-const legacySlugs = () =>
-  (ServiceDetailsData?.eachServiceDetails || [])
-    .map((item) => item.path?.replace(/^\//, ""))
-    .filter(Boolean);
-
-const exists = (id) => Boolean(findServiceLanding(id)) || legacySlugs().includes(id);
 
 export function generateStaticParams() {
-  const slugs = new Set([
-    ...ServiceLandingDetails.map((service) => service.slug),
-    ...legacySlugs(),
-  ]);
-  // Merged services only redirect, so they get no page of their own
-  return [...slugs].filter((id) => !SERVICE_MOVED[id]).map((id) => ({ id }));
+  return ServiceLandingDetails.map((service) => ({ id: service.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -32,9 +18,9 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { id } = await params;
-  // Services that were merged go to their replacement
+  // Earlier and merged services go to the page that replaced them
   if (SERVICE_MOVED[id]) permanentRedirect(`/services/${SERVICE_MOVED[id]}`);
-  if (!exists(id)) notFound();
+  if (!findServiceLanding(id)) notFound();
 
   return (
     <>

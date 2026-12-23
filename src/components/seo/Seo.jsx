@@ -9,10 +9,21 @@ import { findIndustryLanding } from "../../data/pages/industries/IndustryLanding
 import { IndustryDetailsData } from "../../data/pages/industries/industry-details/IndustryDetailsData";
 import { PortfolioData } from "../../data/pages/portfolio/PortfolioData";
 import { MediaData } from "../../data/pages/media/MediaData";
+import { HomeLandingData } from "../../data/pages/home/HomeLandingData";
+import { AboutPageData } from "../../data/pages/about-us/AboutUsData";
+import { getCaseStudy } from "../../data/pages/portfolio/CaseStudyDetailData";
+import { Guides, findGuide } from "../../data/pages/guides/GuidesData";
 
 const SITE_URL = "https://www.systemheuristics.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/system-heuristics-og.png`;
 const COMPANY_NAME = "System Heuristics";
+
+// Answers still holding a design placeholder such as "[your response time]"
+// stay out of the structured data until the real wording is filled in
+const hasPlaceholder = (value = "") => /\[[^\]]+\]/.test(String(value));
+
+// Pages that show the home page FAQ (HomeLandingData.faq)
+const HOME_FAQ_PAGES = ["", "faq", "how-it-works"];
 
 const normalizePathname = (pathname = "/") => {
   let normalized = pathname.split("?")[0].split("#")[0];
@@ -61,7 +72,8 @@ const toTitleCase = (value = "") =>
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
-const buildBreadcrumbSchema = (normalizedPathname) => {
+// `lastName` names the current page (a guide's question) instead of its slug
+const buildBreadcrumbSchema = (normalizedPathname, lastName) => {
   const segments = normalizedPathname.split("/").filter(Boolean);
 
   const itemListElement = [
@@ -76,7 +88,10 @@ const buildBreadcrumbSchema = (normalizedPathname) => {
       return {
         "@type": "ListItem",
         position: index + 2,
-        name: toTitleCase(segment),
+        name:
+          lastName && index === segments.length - 1
+            ? lastName
+            : toTitleCase(segment),
         item: buildCanonicalUrl(path),
       };
     }),
@@ -94,6 +109,7 @@ const buildFaqSchema = (faqs, canonicalUrl, label) => {
 
   const mainEntity = faqs
     .filter((faq) => faq?.question && faq?.answer)
+    .filter((faq) => !hasPlaceholder(faq.question) && !hasPlaceholder(faq.answer))
     .map((faq) => ({
       "@type": "Question",
       name: stripMarkdown(faq.question),
@@ -154,6 +170,11 @@ const getRouteEntity = (normalizedPathname) => {
     return industry ? { type: "industry", item: industry } : null;
   }
 
+  if (normalizedPathname.includes("/guides/")) {
+    const guide = findGuide(normalizedPathname.split("/").pop());
+    return guide ? { type: "guide", item: guide } : null;
+  }
+
   if (normalizedPathname.includes("/case-study/")) {
     const slug = normalizedPathname.split("/").pop();
     const project = PortfolioData.projectsSection?.find(
@@ -171,6 +192,16 @@ const getRouteEntity = (normalizedPathname) => {
   return null;
 };
 
+// One-line summary of a case study (the same lines as its "At a glance" box)
+const caseSummary = (project) => {
+  const { problem, built } = getCaseStudy(project?.id)?.inShort || {};
+  return (
+    [problem && `Problem: ${problem}.`, built && `What we built: ${built}`]
+      .filter(Boolean)
+      .join(" ") || undefined
+  );
+};
+
 const buildRouteSchema = ({ routeEntity, normalizedPathname, canonicalUrl, seoData }) => {
   if (!routeEntity) {
     const slug = normalizedPathname === "/" ? "" : normalizedPathname.split("/")[1];
@@ -185,19 +216,65 @@ const buildRouteSchema = ({ routeEntity, normalizedPathname, canonicalUrl, seoDa
       careers: "CollectionPage",
       "privacy-policy": "WebPage",
       "terms-and-conditions": "WebPage",
+      faq: "FAQPage",
+      guides: "CollectionPage",
     };
 
-    return [
-      {
-        "@type": pageTypes[slug] || "WebPage",
-        "@id": `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: seoData.title,
-        description: seoData.description,
-        isPartOf: { "@id": `${SITE_URL}#website` },
-        breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
-      },
-    ];
+    const webPage = {
+      "@type": pageTypes[slug] || "WebPage",
+      "@id": `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: seoData.title,
+      description: seoData.description,
+      isPartOf: { "@id": `${SITE_URL}#website` },
+      about: { "@id": `${SITE_URL}#organization` },
+      breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
+    };
+
+    // The FAQ page is itself the FAQPage; the home and How it works pages
+    // carry the same questions as a separate FAQPage node
+    if (HOME_FAQ_PAGES.includes(slug)) {
+      const faq = buildFaqSchema(HomeLandingData.faq?.items, canonicalUrl, COMPANY_NAME);
+      if (faq && slug === "faq") {
+        return [{ ...webPage, mainEntity: faq.mainEntity }];
+      }
+      return [webPage, faq].filter(Boolean);
+    }
+
+    // The guides, in page order
+    if (slug === "guides") {
+      return [
+        {
+          ...webPage,
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: Guides.map((guide, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: guide.question,
+              url: `${SITE_URL}/guides/${guide.slug}`,
+            })),
+          },
+        },
+      ];
+    }
+
+    // The team on the About page
+    if (slug === "about-us") {
+      return [
+        webPage,
+        ...(AboutPageData.people?.members || []).map((member, index) => ({
+          "@type": "Person",
+          "@id": `${SITE_URL}/about-us#person-${index + 1}`,
+          name: member.name,
+          jobTitle: member.role,
+          image: absoluteUrl(member.profile),
+          worksFor: { "@id": `${SITE_URL}#organization` },
+        })),
+      ];
+    }
+
+    return [webPage];
   }
 
   const { type, item } = routeEntity;
@@ -260,8 +337,54 @@ const buildRouteSchema = ({ routeEntity, normalizedPathname, canonicalUrl, seoDa
         creator: { "@id": `${SITE_URL}#organization` },
         publisher: { "@id": `${SITE_URL}#organization` },
         about: Array.isArray(item.category) ? item.category.join(", ") : item.category,
+        abstract: caseSummary(item),
       },
       buildFaqSchema(item.faqs, canonicalUrl, item.projectName),
+    ].filter(Boolean);
+  }
+
+  // A guide: the article, plus its questions as a FAQPage (the main question
+  // with the short answer, each section's question and answer, then the
+  // quick answers)
+  if (type === "guide") {
+    return [
+      {
+        "@type": "Article",
+        "@id": `${canonicalUrl}#article`,
+        headline: item.question,
+        description: item.answer,
+        url: canonicalUrl,
+        mainEntityOfPage: { "@id": `${canonicalUrl}#webpage` },
+        datePublished: item.updated,
+        dateModified: item.updated,
+        image: DEFAULT_OG_IMAGE,
+        author: { "@id": `${SITE_URL}#organization` },
+        publisher: { "@id": `${SITE_URL}#organization` },
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_URL}#website` },
+        keywords: item.keywords,
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: seoData.title,
+        description: seoData.description,
+        isPartOf: { "@id": `${SITE_URL}#website` },
+        breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
+      },
+      buildFaqSchema(
+        [
+          { question: item.question, answer: item.answer },
+          ...item.sections.map((part) => ({
+            question: part.heading,
+            answer: [part.answer, part.text].filter(Boolean).join(" "),
+          })),
+          ...(item.faq || []),
+        ],
+        canonicalUrl,
+        item.question,
+      ),
     ].filter(Boolean);
   }
 
@@ -286,37 +409,81 @@ const buildRouteSchema = ({ routeEntity, normalizedPathname, canonicalUrl, seoDa
   return [];
 };
 
+// The company, as answer engines should describe it
+const buildOrganization = () => {
+  const services = HomeLandingData.services?.items || [];
+  const members = AboutPageData.people?.members || [];
+  return {
+    "@type": "Organization",
+    "@id": `${SITE_URL}#organization`,
+    name: COMPANY_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo.svg`,
+    image: DEFAULT_OG_IMAGE,
+    slogan: "Your external tech team",
+    description:
+      "System Heuristics is an external tech team for growing businesses. It takes over the software a business already runs on, keeps it fixed and secure, and builds the custom software, integrations, automations, and AI systems it needs next. Clients keep their code, accounts, and data in their own name.",
+    email: "info@systemheuristics.com",
+    telephone: "+92 334 9989995",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Lahore",
+      addressCountry: "PK",
+    },
+    areaServed: ["United States", "Worldwide"],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: "info@systemheuristics.com",
+        telephone: "+92 334 9989995",
+        url: `${SITE_URL}/contact`,
+        availableLanguage: ["English"],
+      },
+    ],
+    founder: members
+      .filter((m) => /co-founder|founder/i.test(m.role))
+      .map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role })),
+    sameAs: [
+      "https://www.linkedin.com/company/system-heuristics/",
+      "https://www.facebook.com/share/1G4fA8pz4h/?mibextid=wwXIfr",
+      "https://www.instagram.com/system.heuristics/",
+    ],
+    knowsAbout: [
+      "Software maintenance and support",
+      "Taking over existing software",
+      "Custom software development",
+      "Internal tools and dashboards",
+      "System integrations",
+      "Business process automation",
+      "Sales and CRM automation",
+      "AI agents and assistants",
+      "Software security and backups",
+      "Healthcare software",
+      "Construction software",
+      "Education software",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Services",
+      url: `${SITE_URL}/services`,
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+          url: `${SITE_URL}/services/${service.slug}`,
+          provider: { "@id": `${SITE_URL}#organization` },
+        },
+      })),
+    },
+  };
+};
+
 const buildStructuredData = ({ normalizedPathname, canonicalUrl, seoData, routeEntity }) => {
   const graph = [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}#organization`,
-      name: COMPANY_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/logo.svg`,
-      description:
-        "System Heuristics builds custom software, AI agents, workflow automation, web platforms, and data-driven digital products for growing businesses.",
-      email: "info@systemheuristics.com",
-      telephone: "+92 334 9989995",
-      sameAs: [
-        "https://www.linkedin.com/company/system-heuristics/",
-        "https://www.facebook.com/share/1G4fA8pz4h/?mibextid=wwXIfr",
-        "https://www.instagram.com/system.heuristics/",
-      ],
-      knowsAbout: [
-        "Custom software development",
-        "Generative AI",
-        "AI automation",
-        "Natural language processing",
-        "Computer vision",
-        "Data analytics",
-        "Machine learning",
-        "Web scraping",
-        "Web automation",
-        "Healthcare software",
-        "Fintech software",
-      ],
-    },
+    buildOrganization(),
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}#website`,
@@ -325,7 +492,10 @@ const buildStructuredData = ({ normalizedPathname, canonicalUrl, seoData, routeE
       publisher: { "@id": `${SITE_URL}#organization` },
       inLanguage: "en",
     },
-    buildBreadcrumbSchema(normalizedPathname),
+    buildBreadcrumbSchema(
+      normalizedPathname,
+      routeEntity?.type === "guide" ? routeEntity.item.question : undefined,
+    ),
     ...buildRouteSchema({ routeEntity, normalizedPathname, canonicalUrl, seoData }),
   ];
 
@@ -381,6 +551,19 @@ const getSeoData = ({ normalizedPathname, routeEntity }) => {
     };
   }
 
+  if (routeEntity?.type === "guide") {
+    const guide = routeEntity.item;
+    return {
+      title: `${guide.metaTitle} | ${COMPANY_NAME}`,
+      description: truncate(guide.metaDescription),
+      keywords: guide.keywords,
+      canonicalUrl: buildCanonicalUrl(normalizedPathname),
+      ogType: "article",
+      image: DEFAULT_OG_IMAGE,
+      publishedTime: guide.updated,
+    };
+  }
+
   if (routeEntity?.type === "media") {
     const media = routeEntity.item;
     return {
@@ -403,12 +586,12 @@ export const getPageSeo = (pathname = "/") => {
   const routeEntity = getRouteEntity(normalizedPathname);
 
   const defaultData = {
-    title: `${COMPANY_NAME} | Custom Software, AI Agents & Automation`,
+    title: `${COMPANY_NAME} | Your External Tech Team for Software & AI`,
     description:
-      "System Heuristics builds custom software, AI agents, workflow automation, web platforms, and data-driven systems for growing businesses.",
+      "We take over the software your business runs on and build the tools, automations, and AI systems you need next. You keep your code, accounts, and final say.",
     canonicalUrl: buildCanonicalUrl(normalizedPathname),
     keywords:
-      "System Heuristics, custom software development, AI automation, generative AI, web automation, data analytics, software company",
+      "System Heuristics, external tech team, software maintenance, custom software development, business automation, AI systems",
     ogType: "website",
     image: DEFAULT_OG_IMAGE,
   };

@@ -332,5 +332,14 @@ export const IndustryLandingDetails = [
   }),
 ];
 
+// Earlier industry pages and where each one goes now (permanent redirects).
+// The industries without a page of their own are listed on /industries.
+export const INDUSTRY_MOVED = {
+  "ai-automation": "/services/ai-systems",
+  fintech: "/industries",
+  logistics: "/industries",
+  "real-estate": "/industries",
+};
+
 export const findIndustryLanding = (slug) =>
   IndustryLandingDetails.find((industry) => industry.slug === slug);
