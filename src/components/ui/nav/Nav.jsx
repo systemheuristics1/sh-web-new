@@ -19,7 +19,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 import styles from "./nav.module.css";
 import { toggleMobileMenuGsap, setupNavbarScroll } from "./NavUtils";
 import { Container } from "@mui/material";
@@ -45,13 +45,13 @@ const scrollToSection = (id, behavior = "smooth") => {
 const Nav = () => {
   const navRef = useRef(null);
   const mobileMenuRef = useRef(null);
-  const location = useLocation();
+  const pathname = usePathname();
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const { navItems, cta } = NavData;
-  const onHome = location.pathname.replace(/\/$/, "") === "";
+  const onHome = pathname.replace(/\/$/, "") === "";
   const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
@@ -89,11 +89,12 @@ const Nav = () => {
   // Arriving on the home page with a hash (from another page): scroll to the
   // section once the page has rendered and the page reveal has finished.
   useEffect(() => {
-    if (!onHome || !location.hash) return;
-    const id = decodeURIComponent(location.hash.slice(1));
+    const { hash } = window.location;
+    if (!onHome || !hash) return;
+    const id = decodeURIComponent(hash.slice(1));
     const timer = window.setTimeout(() => scrollToSection(id), 450);
     return () => window.clearTimeout(timer);
-  }, [onHome, location.hash, location.key]);
+  }, [onHome]);
 
   // Underline the section in view while on the home page
   useEffect(() => {
@@ -149,7 +150,7 @@ const Nav = () => {
       const isSection = href.startsWith("/#");
       const active = isSection
         ? onHome && activeId === id
-        : location.pathname === href;
+        : pathname === href;
       return (
         <li key={id} className={itemClass}>
           <AppLink

@@ -1,12 +1,12 @@
 # 🚀 System Heuristics – Modern AI & Software Solutions Platform
 
-> A production‑grade, animation‑rich, SEO‑optimized React + Vite web platform powering **System Heuristics** — designed for scalability, reusability, and high‑end UX.
+> A production‑grade, animation‑rich, SEO‑optimized React + Next.js (App Router) web platform powering **System Heuristics** — designed for scalability, reusability, and high‑end UX.
 
 ---
 
 ## ✨ Overview
 
-**System Heuristics** is a modern front‑end platform built with **React + Vite**, focused on:
+**System Heuristics** is a modern front‑end platform built with **React + Next.js (App Router)**, focused on:
 
 * AI & Automation services
 * Healthcare & enterprise solutions
@@ -27,7 +27,7 @@ The project follows **strict separation of concerns**:
 * **Component‑driven UI** (atomic + page‑level)
 * **Data‑driven pages** (no hardcoded content)
 * **Scroll‑based storytelling** using GSAP + Lenis
-* **SEO‑aware SPA** (static OG + dynamic meta)
+* **Server‑rendered pages** with per‑route metadata and JSON‑LD
 * **PDF generation fully client‑side**
 
 ---
@@ -38,16 +38,19 @@ The project follows **strict separation of concerns**:
 public/        # Static assets, SEO, fonts, images
 src/           # Application source
 │
-├── components # UI & page‑level components
+├── app        # Next.js routes (App Router)
+│   ├── layout.jsx          # <html>, global CSS, fonts, MUI, toasts
+│   └── (website)/          # Route group: same URLs as before
+│       ├── layout.jsx      # Nav, footer, smooth scroll, booking button
+│       ├── page.jsx        # Home (/)
+│       └── about-us/, services/[id]/, ...
+├── components # UI & page‑level components (components/website = pages)
 ├── data       # Page + component data (JSON/JS)
-├── pages      # Route entry points
-├── routes     # React Router configuration
+├── page-files # Page entry components the routes render
 ├── utils      # Shared utilities (GSAP, PDF, layout)
 ├── hooks      # Custom React hooks
-├── seo        # SEO utilities & meta configs
 │
-index.html     # Static SEO, OG, preload config
-vite.config.js # Vite + build config
+next.config.mjs # Redirects (/book, /home) and dev settings
 ```
 
 ---
@@ -85,12 +88,12 @@ public/
 
 ## 🧩 `src/components/` – Component System
 
-### 1️⃣ `components/pages`
+### 1️⃣ `components/website`
 
 Page‑specific building blocks (Hero, Sections, Forms, etc.)
 
 ```txt
-components/pages/home/
+components/website/home/
 ├── hero/
 │   ├── Hero.jsx
 │   ├── hero.module.css
@@ -158,16 +161,18 @@ data/
 ## 🧭 Routing System
 
 ```txt
-src/routes/ProjectRoutes.jsx
+src/app/(website)/
 ```
 
-* Uses **React Router**
-* Each route maps to a page in `src/pages/`
-* Pages delegate rendering to `components/pages/*Main.jsx`
+* Uses the **Next.js App Router**; each folder with a `page.jsx` is a URL
+* Each route renders a page from `src/page-files/` and sets its metadata
+* Pages delegate rendering to `components/website/*Main.jsx`
+* Links inside the site use `components/ui/app-link/AppLink` (Next `<Link>`)
 
 ```txt
-/pages/home/Home.jsx
- → /components/pages/home/HomeMain.jsx
+/app/(website)/about-us/page.jsx
+ → /page-files/about-us/AboutUs.jsx
+ → /components/website/about-us/AboutUsMain.jsx
 ```
 
 ---
@@ -260,17 +265,11 @@ src/utils/global/
 
 ## 🔍 SEO Strategy
 
-### Static (index.html)
-
-* OG tags
-* Twitter cards
-* Canonical URL
-* Preloaded images
-
-### Dynamic (React)
-
-* `react-helmet`
-* Per‑page metadata
+* Pages are rendered to HTML on the server (static at build time)
+* Site‑wide defaults: `src/app/layout.jsx` (`metadata`)
+* Per page: `getPageMetadata(path)` and `<StructuredData path>` from
+  `src/components/seo/Seo.jsx` (title, description, canonical, OG, Twitter,
+  JSON‑LD)
 
 📌 OG images live in:
 
@@ -284,7 +283,7 @@ public/images/og/system-heuristics-og.png
 
 ```txt
 src/utils/
-├── layout/            # Protected layouts, wrappers
+├── layout/            # Website layout and root providers
 ├── pdf/               # PDF generation
 ├── temp/              # Experimental utilities
 └── gsap/              # Scroll & animation logic
@@ -296,26 +295,34 @@ src/utils/
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
 ```
 
-Build:
+Build and serve:
 
 ```bash
 npm run build
+npm run start    # http://localhost:5000
 ```
+
+Environment variables go in `.env.local` (not committed). Copy
+`.env.example` and fill it in: booking link (`BOOKING_CALENDAR_LINK`, the only
+place it is set), Google SMTP (`SMTP_*`, a Gmail app password), the addresses
+that receive form emails, and the Cloudflare Turnstile keys.
+
+Forms send email through Google SMTP from the server (`src/app/api/contact`,
+`src/app/api/newsletter`), with an automatic reply to the visitor. The email
+templates are in `src/utils/email/templates/`.
 
 ---
 
 ## 📦 Tech Stack
 
-* **React + Vite**
+* **React + Next.js (App Router)**
 * **GSAP + Lenis**
 * **Material UI**
 * **jsPDF**
 * **Lucide Icons**
-* **React Router**
-* **react‑helmet‑async**
 
 ---
 

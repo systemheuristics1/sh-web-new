@@ -1,8 +1,10 @@
 // Copy for the redesigned home page.
 // HomePageData.jsx (the previous home page) is still used by other pages.
 
-// "Book a 15-minute intro" opens the same Cal.com link as the floating button.
-export const BOOKING_URL = "https://cal.com/byshoaib/15min";
+// "Book a 15-minute intro" and the floating button open the booking page.
+// The link is set only in the environment (BOOKING_CALENDAR_LINK, see
+// .env.example); next.config.mjs builds it into the site.
+export const BOOKING_URL = process.env.BOOKING_CALENDAR_LINK;
 // The tech review page
 const TECH_REVIEW_URL = "/tech-review";
 

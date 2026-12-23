@@ -6,6 +6,12 @@
 import { parseColor } from "../../components/ui/color-picker/colorUtils";
 
 const STORAGE_KEY = "sh-site-style";
+
+// Inline script for <head> (app/layout.jsx): puts the saved overrides on
+// <html> before the first paint, so there is no flash of the default colours
+export const SAVED_STYLE_SCRIPT = `try{var o=JSON.parse(localStorage.getItem(${JSON.stringify(
+  STORAGE_KEY,
+)})||"{}")||{};for(var k in o)document.documentElement.style.setProperty(k,o[k])}catch(e){}`;
 const LEGACY_KEY = "sh-icon-style"; // first version of the panel
 
 export const ICON_VARS = [

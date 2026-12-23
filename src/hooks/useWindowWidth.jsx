@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
 
 export function useWindowWidth() {
-  const [width, setWidth] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 0
-  );
+  // 0 until mounted, so the server and the first browser render match
+  const [width, setWidth] = useState(0);
 
   useEffect(() => {
     const handleResize = () => setWidth(window.innerWidth);

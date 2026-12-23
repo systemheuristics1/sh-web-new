@@ -3,7 +3,7 @@
 // - Animates line when the card scrolls into view using GSAP.
 // - Generates a stable unique ID for accessibility (aria-controls).
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useId } from "react";
 import { animateLineOnScroll } from "./FaqSectionCardUtils";
 import styles from "./faq-section-card.module.css";
 
@@ -18,16 +18,8 @@ export default function FaqSectionCard({ faq }) {
     return cleanup;
   }, []);
 
-  // Generate stable ID once
-  const answerIdRef = useRef(null);
-
-  if (answerIdRef.current === null) {
-    answerIdRef.current = `faq-answer-${Math.random()
-      .toString(36)
-      .substr(2, 9)}`;
-  }
-
-  const answerId = answerIdRef.current;
+  // Stable ID, the same on the server and in the browser
+  const answerId = `faq-answer-${useId()}`;
 
   return (
     <div

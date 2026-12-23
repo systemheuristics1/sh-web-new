@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 import { Constants } from "../../../utils/global/Constants";
 import styles from "./page-reveal.module.css";
 
@@ -73,7 +73,7 @@ export const PageRevealFallback = () => {
 };
 
 const PageReveal = () => {
-  const location = useLocation();
+  const pathname = usePathname();
 
   const [shouldRender, setShouldRender] = useState(false);
   const [isActive, setIsActive] = useState(false);
@@ -154,7 +154,7 @@ const PageReveal = () => {
     }
 
     hideOverlay(ROUTE_CHANGE_HOLD);
-  }, [location.pathname, location.search]);
+  }, [pathname]);
 
   if (!shouldRender) return null;
 

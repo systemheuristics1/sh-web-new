@@ -1,3 +1,5 @@
+"use client";
+
 // CopyOrLink.js
 // - Renders a text that can either be copied to clipboard or open a URL in a new tab.
 // - Displays a tooltip on hover/click to indicate action or copied status.

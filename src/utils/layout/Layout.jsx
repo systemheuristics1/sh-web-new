@@ -1,5 +1,8 @@
+"use client";
+
 // src/utils/layout/Layout.jsx
-// Main site layout wrapper.
+// Website layout (nav, footer, smooth scroll), used by app/(website)/layout.jsx.
+// Page SEO is set per route through Next metadata (components/seo/Seo.jsx).
 // Lenis is kept globally here so route changes and lazy section mounting do not
 // recreate the scroll instance or leave ScrollTrigger pointing at stale scrollers.
 
@@ -8,7 +11,6 @@ import ReactLenis from "lenis/react";
 import styles from "./layout.module.css";
 import { Footer } from "../../components/ui/footer/Footer";
 import Nav from "../../components/ui/nav/Nav";
-import SEOHelmet from "../../components/seo/SEOHelmet";
 import CalFloatButton from "../../components/ui/cal-float-button/CalFloatButton";
 import LenisScrollSync from "../gsap/LenisScrollSync";
 
@@ -34,7 +36,6 @@ const Layout = ({ children }) => {
       <LenisScrollSync />
 
       <div className={styles.main}>
-        <SEOHelmet />
         <Nav />
         {children}
         <Footer />

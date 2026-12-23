@@ -7,7 +7,7 @@ import { FooterData } from "../../../data/components/footer/FooterData";
 import { Constants } from "../../../utils/global/Constants";
 import LazyImage from "../lazy-image/LazyImage";
 import AppLink from "../app-link/AppLink";
-import { sendNewsletterSubscription } from "../../../utils/email/emailjs";
+import { subscribeToNewsletter } from "../../../utils/email/formApi";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -50,11 +50,16 @@ export function Footer() {
 
     try {
       setNewsletterLoading(true);
-      await sendNewsletterSubscription(email);
+      // app/api/newsletter tells the team and sends a welcome email
+      await subscribeToNewsletter(email);
       toast.success("Subscribed successfully!");
       setNewsletterEmail("");
     } catch (error) {
-      toast.error("Subscription failed. Please try again.");
+      toast.error(
+        error?.status && error.status < 500
+          ? error.message
+          : "Subscription failed. Please try again.",
+      );
     } finally {
       setNewsletterLoading(false);
     }

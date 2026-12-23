@@ -1,13 +1,12 @@
 // CalFloatButton.jsx
 // Floating "Book a Call" button — fixed bottom-right on all pages.
 // A text ribbon slides in from the left on hover to label the button.
-// Clicking opens the Cal.com booking link in a new tab.
+// Clicking opens the booking page (BOOKING_CALENDAR_LINK) in a new tab.
 
 import { useEffect, useState } from "react";
 import { CalendarDays } from "lucide-react";
 import styles from "./cal-float-button.module.css";
-
-const CAL_URL = "https://cal.com/byshoaib/15min"; // ← replace with your actual link
+import { BOOKING_URL } from "../../../data/pages/home/HomeLandingData";
 
 export default function CalFloatButton() {
   const [hovered, setHovered] = useState(false);
@@ -19,7 +18,7 @@ export default function CalFloatButton() {
 
   return (
     <a
-      href={CAL_URL}
+      href={BOOKING_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={styles.wrapper}
