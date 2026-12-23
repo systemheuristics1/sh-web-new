@@ -330,3 +330,137 @@ export const CareersData = {
     buttonLabel: `Submit Your Resume`,
   },
 };
+
+// Careers page (redesign). The keys above are the previous design's; the
+// open roles below are built from careers.jobData, so add or remove a role
+// there.
+const { careers, resumeSection } = CareersData;
+
+const slugOf = (title) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const roles = careers.jobData.map((job) => ({
+  slug: slugOf(job.title),
+  title: job.title,
+  category: job.category,
+  text: job.description,
+  // "6K - Valencia Town, 54000, Lahore." -> "Lahore"
+  city: job.location.replace(/\.$/, "").split(",").pop().trim(),
+  location: job.location.replace(/\.$/, ""),
+  type: job.jobType,
+  employment: job.employmentType,
+  summary: job.positionSummary,
+  responsibilities: job.keyResponsibilities || [],
+  required: job.qualificationsRequired || [],
+  preferred: job.qualificationsPreferred || [],
+  attributes: job.personalAttributes,
+  offer: job.whatWeOffer || [],
+  about: job.aboutUs,
+  coverLetter: /cover letter/i.test(job.applicationInstructions || ""),
+}));
+
+const countOf = (category) =>
+  category === "All"
+    ? roles.length
+    : roles.filter((r) => r.category === category).length;
+
+export const CareersPageData = {
+  hero: {
+    eyebrow: "Careers",
+    headingLead: "Build the systems",
+    headingAccent: "businesses run on.",
+    description:
+      "Join the developers, AI specialists and designers who build software, AI and automation for real businesses. Real work, real users, and room to grow.",
+    cta: { label: "See open roles", href: "#roles" },
+    link: { label: "Send your resume", href: "#resume" },
+    cardLabel: "Now hiring",
+    cardCount: (n) => (n === 1 ? "open role" : "open roles"),
+    cardFacts: ["Lahore office", "Onsite", "Full-time"],
+  },
+
+  perks: {
+    eyebrow: "Why join us",
+    headingLead: "Grow with a team",
+    headingAccent: "that ships.",
+    description:
+      "We value collaboration, creativity and continuous improvement, and we back the people who bring them.",
+    items: [
+      {
+        icon: "sales",
+        title: "Competitive pay",
+        text: "A market-competitive salary, with performance-based bonuses on top.",
+      },
+      {
+        icon: "heart",
+        title: "Health insurance",
+        text: "Comprehensive health cover, so you can focus on the work.",
+      },
+      {
+        icon: "cap",
+        title: "Learning & certifications",
+        text: "Support for certifications, workshops and professional development.",
+      },
+      {
+        icon: "globe",
+        title: "Real client work",
+        text: "Your work goes live for real businesses, from healthcare to retail.",
+      },
+      {
+        icon: "user",
+        title: "A collaborative culture",
+        text: "A dynamic, inclusive team where you learn from the people around you.",
+      },
+      {
+        icon: "monitor",
+        title: "Onsite perks",
+        text: "An office in Lahore with catered lunch and onsite amenities.",
+      },
+    ],
+  },
+
+  roles: {
+    eyebrow: "Open roles",
+    headingLead: "Find your",
+    headingAccent: "next role.",
+    description: careers.intro.description,
+    filterLabel: "Filter roles by team",
+    filters: careers.categories
+      .map((c) => ({ id: c, label: c === "All" ? "All roles" : c, count: countOf(c) }))
+      .filter((f) => f.count > 0),
+    viewLabel: "View role",
+    emptyText: "No open roles in this team right now.",
+    eeo: `${Constants?.company?.name} is an Equal Opportunity Employer. We value diversity and are committed to an inclusive environment for everyone.`,
+    items: roles,
+  },
+
+  // Labels inside the role window
+  dialog: {
+    closeLabel: "Close",
+    summary: "The role",
+    responsibilities: "What you'll do",
+    required: "What you'll need",
+    preferred: "Nice to have",
+    attributes: "About you",
+    offer: "What we offer",
+    about: `About ${Constants?.company?.name}`,
+    applyTitle: "How to apply",
+    applyText: (role) =>
+      role.coverLetter
+        ? "Email your resume and a brief cover letter to:"
+        : "Email your resume to:",
+    applyHint: "Click the address to copy it.",
+    email: Constants?.company?.hrEmail,
+  },
+
+  resume: {
+    headingLead: "Didn't find your role?",
+    headingAccent: "Send your resume anyway.",
+    description: resumeSection.description,
+    emailLabel: "Email us at",
+    email: Constants?.company?.hrEmail,
+    note: "Click the address to copy it. We'll be in touch when a role that fits opens up.",
+  },
+};
