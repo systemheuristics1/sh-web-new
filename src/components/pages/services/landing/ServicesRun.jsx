@@ -1,4 +1,5 @@
 import { ServicesLandingData } from "../../../../data/pages/services/ServicesLandingData";
+import AppLink from "../../../ui/app-link/AppLink";
 import Eyebrow from "../../../ui/eyebrow/Eyebrow";
 import Reveal from "../../../ui/reveal/Reveal";
 import shared from "../../home/home-shared.module.css";
@@ -196,6 +197,17 @@ export default function ServicesRun() {
           </div>
         </div>
       </Reveal>
+
+      {run.more && (
+        <Reveal className={styles.runMore}>
+          <AppLink href={run.more.href} className={styles.runMoreLink}>
+            {run.more.label}
+            <span className={styles.pathArrow}>
+              <Icon name="arrow" width={2.4} />
+            </span>
+          </AppLink>
+        </Reveal>
+      )}
     </section>
   );
 }

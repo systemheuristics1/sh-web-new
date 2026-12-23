@@ -15,7 +15,7 @@
   border: 0;
 }
 
-/* Bento grid: two wide cards on top, three below */
+/* Bento grid: wide cards span half the row, the rest a third */
 .grid {
   margin: 56px 0 0;
   padding: 0;
@@ -202,7 +202,7 @@
   }
 
   /* Odd one out spans the full row */
-  .slot:last-child {
+  .slot:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 }

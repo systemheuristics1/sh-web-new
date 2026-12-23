@@ -124,7 +124,7 @@ export const IndustryLandingDetails = [
       "zapier",
     ],
     results: [results[0], results[1]],
-    services: ["ai-agents", "custom-software", "business-automation"],
+    services: ["ai-systems", "custom-software", "integrations-automation"],
     faq: [
       {
         question: "How do you handle patient data?",
@@ -219,7 +219,7 @@ export const IndustryLandingDetails = [
           "Project documents now come out of templates as PDF or Word files, consistent on every job.",
       },
     ],
-    services: ["custom-software", "business-automation", "sales-automation"],
+    services: ["custom-software", "integrations-automation", "take-over"],
     faq: [
       {
         question: "Will our crews actually use it on site?",
@@ -306,7 +306,7 @@ export const IndustryLandingDetails = [
           "Learners get guidance at any time of day, and their progress through every activity is saved.",
       },
     ],
-    services: ["ai-agents", "custom-software", "business-automation"],
+    services: ["ai-systems", "custom-software", "integrations-automation"],
     faq: [
       {
         question: "How do you handle student data?",

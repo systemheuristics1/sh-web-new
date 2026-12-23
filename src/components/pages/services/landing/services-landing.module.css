@@ -227,6 +227,44 @@
   transform: translateY(3px);
 }
 
+/* Link to the Run service's page, under the Run card */
+.runMore {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.runMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 22px;
+  border-radius: 999px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  color: var(--sh-navy);
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.runMoreLink:hover {
+  border-color: color-mix(in srgb, var(--sh-accent) 55%, var(--sh-border));
+  box-shadow: 0 18px 40px -28px rgba(0, 33, 58, 0.45);
+}
+
+.runMoreLink:hover .pathArrow {
+  transform: translateX(3px);
+}
+
+.runMoreLink:focus-visible {
+  outline: 2px solid var(--sh-accent);
+  outline-offset: 3px;
+}
+
 /* ---------- Run: one card, its content changing by itself ---------- */
 /* The service on the left, its example window on the right */
 .runCard {

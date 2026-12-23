@@ -609,75 +609,67 @@ export const HomeLandingData = {
     linkLabel: "Learn more",
     // Each card opens its page (ServiceLandingDetailsData.jsx)
     linkCards: true,
+    // group: "run" looks after what a business already has (the Run half of
+    // the Services page); "build" makes something new (the Build half)
     items: [
       {
-        slug: "sales-automation",
-        title: "Sales Automation",
-        icon: "sales",
+        slug: "take-over",
+        group: "run",
+        title: "Take Over and Maintain",
+        icon: "shield",
         description:
-          "Lead capture, qualification, CRM workflows, follow-ups and pipeline automation.",
+          "Take over existing apps, websites and internal tools, then keep them fixed, secure and up to date.",
         points: [
-          "CRM automation",
-          "Lead qualification",
-          "Follow-ups",
-          "Proposal workflows",
-          "Pipeline automation",
-        ],
-      },
-      {
-        slug: "marketing-automation",
-        title: "Marketing Automation",
-        icon: "marketing",
-        description:
-          "Campaign workflows, lead nurturing, segmentation, customer journeys and reporting.",
-        points: [
-          "Lead nurturing",
-          "Campaign automation",
-          "Customer journeys",
-          "Segmentation",
-          "Reporting",
-        ],
-      },
-      {
-        slug: "ai-agents",
-        title: "AI Agents",
-        icon: "ai",
-        description:
-          "Intelligent agents for sales, support, operations, knowledge and document processing.",
-        points: [
-          "Sales agents",
-          "Support agents",
-          "Operations agents",
-          "Knowledge agents",
-          "Document agents",
-        ],
-      },
-      {
-        slug: "business-automation",
-        title: "Business Automation",
-        icon: "business",
-        description:
-          "Automate repetitive operational, administrative and financial workflows.",
-        points: [
-          "Workflow automation",
-          "Approvals",
-          "Notifications",
-          "Data synchronization",
-          "Reporting",
+          "Handover and documentation",
+          "Bug fixes and performance",
+          "Security, backups and updates",
+          "Hosting and account clean-up",
+          "Ongoing support",
         ],
       },
       {
         slug: "custom-software",
-        title: "Custom Software",
+        group: "build",
+        title: "Custom Software and Internal Tools",
         icon: "software",
         description:
-          "Build dashboards, portals, internal systems and applications around unique business processes.",
+          "Dashboards, portals and internal tools built around how your business actually works.",
         points: [
+          "Internal tools",
           "Dashboards",
           "Portals",
-          "Internal applications",
+          "Spreadsheet replacements",
           "SaaS products",
-          "API integrations",
+        ],
+      },
+      {
+        slug: "integrations-automation",
+        group: "build",
+        title: "Integrations and Automation",
+        icon: "business",
+        description:
+          "Connect the tools you already use and automate the sales, marketing and admin work between them.",
+        points: [
+          "System integrations",
+          "Workflow automation",
+          "Sales and CRM automation",
+          "Marketing automation",
+          "Reporting",
+        ],
+      },
+      {
+        slug: "ai-systems",
+        group: "build",
+        title: "AI Systems",
+        icon: "ai",
+        description:
+          "Practical AI for documents, enquiries, lead routing and internal assistants, connected to your systems.",
+        points: [
+          "Document processing",
+          "AI agents",
+          "Internal assistants",
+          "Lead routing",
+          "Support automation",
         ],
       },
     ],

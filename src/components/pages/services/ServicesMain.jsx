@@ -7,6 +7,7 @@
 
 import HomeFinalCta from "../home/home-final-cta/HomeFinalCta";
 import HomeHowItWorks from "../home/home-how-it-works/HomeHowItWorks";
+import HomeServices from "../home/home-services/HomeServices";
 import shared from "../home/home-shared.module.css";
 import ServicesBuild from "./landing/ServicesBuild";
 import ServicesHero from "./landing/ServicesHero";
@@ -20,6 +21,8 @@ const ServicesMain = () => {
     <div className={shared.page}>
       <ServicesHero />
       <ServicesPaths />
+      {/* All four services as cards, each opening its page */}
+      <HomeServices />
       <ServicesRun />
       <ServicesBuild />
       <ServicesTools />

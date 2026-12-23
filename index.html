@@ -2,6 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
+    <!-- /book: leave for the booking page at once, before anything loads.
+         Keep in step with BOOKING_URL (src/data/pages/home/HomeLandingData.jsx) -->
+    <script>
+      if (/^\/book\/?$/.test(location.pathname))
+        location.replace("https://cal.com/byshoaib/15min");
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Site Verification -->

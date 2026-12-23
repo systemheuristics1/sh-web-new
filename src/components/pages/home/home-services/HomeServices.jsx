@@ -6,6 +6,12 @@ import shared from "../home-shared.module.css";
 import styles from "./home-services.module.css";
 
 const ICONS = {
+  shield: (
+    <>
+      <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z" />
+      <path d="M9 12l2 2 4-4" />
+    </>
+  ),
   sales: <path d="M3 17l6-6 4 4 8-8M14 7h7v7" />,
   marketing: (
     <>
@@ -36,10 +42,14 @@ const ICONS = {
 
 const pad = (n) => String(n).padStart(2, "0");
 
-/* Service cards. With head={false} a page hero already shows the heading. */
-export default function HomeServices({ head = true }) {
+/* Service cards. With head={false} a page hero already shows the heading.
+   `items` shows some of the services instead of all of them. The grid fits
+   the count: five as two wide cards over three, four as two by two, three
+   in one row. */
+export default function HomeServices({ head = true, items: only }) {
   const section = HomeLandingData.services;
-  const { items } = section;
+  const items = only || section.items;
+  const wide = (i) => items.length === 4 || (items.length === 5 && i < 2);
   const linked = section.linkCards;
   const Card = linked ? AppLink : "div";
 
@@ -69,7 +79,7 @@ export default function HomeServices({ head = true }) {
             as="li"
             key={item.slug}
             delay={(i % 3) + 1}
-            className={`${styles.slot} ${i < 2 ? styles.wide : ""}`}
+            className={`${styles.slot} ${wide(i) ? styles.wide : ""}`}
           >
             <Card
               {...(linked ? { href: `/services/${item.slug}` } : {})}

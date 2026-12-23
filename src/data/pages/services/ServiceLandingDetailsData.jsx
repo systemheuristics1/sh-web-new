@@ -1,7 +1,8 @@
 // Copy for the redesigned service pages (/services/<slug>).
-// One entry per Build service on the Services page (HomeLandingData.services):
-// the slug, title, icon, and points come from there, so the cards and these
-// pages stay in step. Slugs that aren't here (the older pages, such as
+// One entry per service on the Services page (HomeLandingData.services): the
+// slug, title, icon, and points come from there, so the cards and these pages
+// stay in step. Slugs in SERVICE_MOVED forward to the service that replaced
+// them; other slugs that aren't here (the older pages, such as
 // /services/generative-ai) still open the previous design.
 
 import { BOOKING_URL, HomeLandingData } from "../home/HomeLandingData";
@@ -55,293 +56,85 @@ const page = (slug, details) => ({
 });
 
 export const ServiceLandingDetails = [
-  page("sales-automation", {
+  page("take-over", {
     hero: {
-      headingLead: "Every lead followed up.",
-      headingAccent: "Without the copy-paste.",
+      headingLead: "Your software, looked after.",
+      headingAccent: "Without the stress.",
       description:
-        "We connect your forms, CRM, email, and calendar, so every lead is captured, qualified, and followed up on time. Your team spends its day selling, not updating spreadsheets.",
+        "We take over the apps, websites, and internal tools your business already runs on, even when the original developer is long gone. We document everything, fix what's broken, and keep it secure and up to date. Your code and accounts stay in your name.",
     },
     problems: [
       {
-        title: "Leads slip through",
+        title: "The developer moved on",
         description:
-          "Enquiries arrive by form, email, phone, and WhatsApp, and some never make it into the CRM.",
+          "The person who built it has gone, and nobody else knows how it works.",
       },
       {
-        title: "Follow-ups depend on memory",
+        title: "Small bugs, real costs",
         description:
-          "Deals go quiet because nobody was reminded to call back at the right time.",
+          "Features break, integrations stop syncing, and pages slow down, with no one to call.",
       },
       {
-        title: "Nobody trusts the pipeline",
+        title: "Nobody knows who has access",
         description:
-          "The CRM is updated when someone remembers, so the sales report is always out of date.",
+          "Hosting, domains, and logins are spread across old accounts and former staff.",
       },
     ],
+    // The parts of this service are things we look after, not build
+    buildCopy: { eyebrow: "What we take on" },
+    faqTopic: "taking over your software",
     builds: {
-      "CRM automation":
-        "New contacts, deals, and notes created for you, with no double entry.",
-      "Lead qualification":
-        "Leads scored and sent to the right person, using the rules you set.",
-      "Follow-ups":
-        "Reminders and emails sent on time, and stopped as soon as the lead replies.",
-      "Pipeline automation":
-        "Deals move stage when something happens, so your reports stay true.",
+      "Handover and documentation":
+        "Code, hosting, and logins moved into your name, with plain-English notes on how it all fits together.",
+      "Bug fixes and performance":
+        "Broken features, failed syncs, and slow pages found and fixed, most urgent first.",
+      "Security, backups and updates":
+        "Monitoring, tested backups, and updates on schedule, with former staff access removed.",
+      "Hosting and account clean-up":
+        "Domains, hosting, and subscriptions brought together, with you as the owner of every account.",
     },
     example: {
-      kind: "Sales automation",
-      icon: "flow",
+      kind: "Handover",
+      icon: "shield",
       demo: {
-        window: "New website lead",
-        note: "Under a minute",
+        window: "Handover checklist",
+        note: "Week 1",
         rows: [
-          { label: "Form submitted", value: "Website" },
-          { label: "Added to CRM", value: "With the source" },
-          { label: "Scored and assigned", value: "Right sales rep" },
-          { label: "Follow-up sent", value: "Automatically" },
+          { label: "Code and repositories", value: "Moved to you" },
+          { label: "Hosting and logins", value: "Documented" },
+          { label: "How it all fits together", value: "Written up" },
+          { label: "Day-to-day support", value: "Live" },
         ],
       },
     },
-    tools: ["hubspot", "gohighlevel", "zoho", "gmail", "whatsapp", "zapier"],
+    tools: [
+      "shopify",
+      "stripe",
+      "hubspot",
+      "quickbooks",
+      "googlesheets",
+      "gmail",
+    ],
     faq: [
       {
-        question: "Do we have to switch CRMs?",
+        question: "Can you take over software someone else built?",
         answer:
-          "No. We work with the CRM you already use, such as HubSpot, GoHighLevel, or Zoho. If it isn't serving you, we'll say so, but the choice is yours.",
+          "Yes, whoever built it. We start by reviewing what you have, write up how it works, and tell you plainly what needs attention first.",
       },
       {
-        question: "Will automated follow-ups feel robotic to our leads?",
+        question: "What if the code is a mess?",
         answer:
-          "They're written in your voice and stop as soon as someone replies, so leads talk to a person when it matters.",
+          "Most inherited code is. We fix what's urgent first, then improve the rest step by step, and only suggest a rewrite when it's truly the better option.",
       },
       {
-        question: "Can it handle leads from WhatsApp and phone calls?",
+        question: "Do we keep ownership of everything?",
         answer:
-          "Yes, as long as the channel can pass the details on. We connect each source so every lead lands in one place.",
+          "Yes. Code, hosting, domains, and logins stay in your company's name, and everything is documented, so you can switch teams whenever you like.",
       },
       {
-        question: "Who owns the automations once they're built?",
+        question: "What does ongoing maintenance include?",
         answer:
-          "You do. They run in your accounts, and we document how each one works in plain English.",
-      },
-    ],
-  }),
-
-  page("marketing-automation", {
-    hero: {
-      headingLead: "The right message,",
-      headingAccent: "at the right time.",
-      description:
-        "We set up campaigns, nurturing, and reporting that run on their own, on the tools you already pay for. Your contacts hear from you when it's relevant, and you can see what's working.",
-    },
-    problems: [
-      {
-        title: "Campaigns sent by hand",
-        description:
-          "Every newsletter and promotion means hours of list exports and manual sends.",
-      },
-      {
-        title: "Everyone gets the same email",
-        description:
-          "New leads and loyal customers get the same message, so neither feels it was meant for them.",
-      },
-      {
-        title: "No idea what's working",
-        description:
-          "The numbers live in five dashboards, so decisions come down to guesswork.",
-      },
-    ],
-    builds: {
-      "Lead nurturing":
-        "Email and message sequences that move new contacts from interested to ready to buy.",
-      "Campaign automation":
-        "Campaigns started by sign-ups, purchases, or dates, instead of manual sends.",
-      "Customer journeys":
-        "Welcome, repeat-purchase, and win-back flows that match how your customers behave.",
-      Segmentation:
-        "Contacts grouped by what they do and buy, and kept up to date on their own.",
-    },
-    example: {
-      kind: "Customer journey",
-      icon: "flow",
-      demo: {
-        window: "New subscriber",
-        note: "Runs on its own",
-        rows: [
-          { label: "Signs up", value: "Website form" },
-          { label: "Welcome email", value: "Same minute" },
-          { label: "Tagged by interest", value: "From first clicks" },
-          { label: "Offer sent", value: "Day 5" },
-        ],
-      },
-    },
-    tools: ["hubspot", "gohighlevel", "gmail", "shopify", "zapier", "make"],
-    faq: [
-      {
-        question: "Which email or marketing platform do you use?",
-        answer:
-          "Yours. We build on the platform you already have, and only suggest a change if it's holding you back.",
-      },
-      {
-        question: "Can you move our contacts and lists from another tool?",
-        answer:
-          "Yes. We move contacts, tags, and history across, check the result, and protect your sending reputation along the way.",
-      },
-      {
-        question: "Will we be able to edit the campaigns ourselves?",
-        answer:
-          "Yes. We set things up so your team can change the copy, timing, and offers without calling us.",
-      },
-      {
-        question: "How do we know if it's working?",
-        answer:
-          "You get a simple report on what was sent, who engaged, and what it led to, in plain English.",
-      },
-    ],
-  }),
-
-  page("ai-agents", {
-    hero: {
-      headingLead: "AI agents that take on",
-      headingAccent: "the repetitive work.",
-      description:
-        "We build AI agents that answer questions, read documents, and route work, connected to your systems and following your rules. They take the repetitive load off your team, and people stay in charge of the decisions.",
-    },
-    problems: [
-      {
-        title: "The same questions, all day",
-        description:
-          "Your team answers the same enquiries every day instead of the ones that need them.",
-      },
-      {
-        title: "Documents typed in by hand",
-        description:
-          "Invoices, forms, and reports are read and re-keyed one at a time.",
-      },
-      {
-        title: "Knowledge stuck in people's heads",
-        description:
-          "When the one person who knows is away, the work waits for them.",
-      },
-    ],
-    builds: {
-      "Sales agents":
-        "Answer enquiries, qualify leads, and book calls, day or night.",
-      "Support agents":
-        "Resolve common questions from your own help content, and hand over to a person when needed.",
-      "Knowledge agents":
-        "An internal assistant that answers from your documents and policies.",
-      "Document agents":
-        "Read invoices, forms, and PDFs, and put the details where they belong.",
-    },
-    example: {
-      kind: "Support agent",
-      icon: "ai",
-      demo: {
-        window: "Customer question",
-        note: "Answered in seconds",
-        rows: [
-          { label: "Message arrives", value: "WhatsApp" },
-          { label: "Agent checks", value: "Your order system" },
-          { label: "Not sure?", value: "Hands to a person" },
-          { label: "Customer answered", value: "Same minute" },
-        ],
-      },
-    },
-    tools: ["whatsapp", "gmail", "hubspot", "googlesheets", "airtable", "n8n"],
-    faq: [
-      {
-        question: "Is our data used to train public AI models?",
-        answer:
-          "No. We use providers and settings that don't train on your data, and the agent can only reach the systems you approve.",
-      },
-      {
-        question: "What happens when the agent doesn't know the answer?",
-        answer:
-          "It says so and hands the conversation to a person, with the context attached. We agree those limits with you before launch.",
-      },
-      {
-        question: "Can we see what the agent is doing?",
-        answer:
-          "Yes. Every conversation and action is logged, so you can review it and correct it.",
-      },
-      {
-        question: "What does it cost to run?",
-        answer:
-          "Running costs depend on how much it's used. We estimate them in your plan before we build, and show you the real numbers each month.",
-      },
-    ],
-  }),
-
-  page("business-automation", {
-    hero: {
-      headingLead: "Less admin.",
-      headingAccent: "More business.",
-      description:
-        "We automate the operational, admin, and finance work that eats your team's week: approvals, data entry, notifications, and reports. Your tools stay in sync, and nothing waits on someone remembering.",
-    },
-    problems: [
-      {
-        title: "The same data typed twice",
-        description:
-          "Orders, invoices, and customer details are copied between tools by hand.",
-      },
-      {
-        title: "Approvals stuck in inboxes",
-        description:
-          "Requests wait for days because the right person never saw them.",
-      },
-      {
-        title: "Reports built every Monday",
-        description:
-          "Someone spends hours pulling numbers into a spreadsheet before anyone can decide anything.",
-      },
-    ],
-    builds: {
-      "Workflow automation":
-        "Processes that run from start to finish, without hand-offs between people.",
-      Approvals:
-        "Requests sent to the right person, with reminders and a clear record.",
-      "Data synchronization":
-        "Your CRM, accounting, and spreadsheets kept in step automatically.",
-      Reporting: "Numbers collected from every tool and delivered on schedule.",
-    },
-    example: {
-      kind: "Order to accounts",
-      icon: "flow",
-      demo: {
-        window: "New order",
-        note: "No copy-paste",
-        rows: [
-          { label: "Order placed", value: "Online store" },
-          { label: "Invoice created", value: "In accounting" },
-          { label: "Stock updated", value: "Inventory sheet" },
-          { label: "Team notified", value: "Automatically" },
-        ],
-      },
-    },
-    tools: ["zapier", "make", "n8n", "quickbooks", "xero", "googlesheets"],
-    faq: [
-      {
-        question: "Zapier, Make, n8n, or custom code: which do you use?",
-        answer:
-          "Whichever fits the job and your budget. Simple flows often suit Zapier or Make, while heavier ones may need n8n or custom code. We explain the trade-off before we build.",
-      },
-      {
-        question: "What happens when an automation fails?",
-        answer:
-          "We add alerts, so failures are caught and fixed quickly instead of quietly losing data.",
-      },
-      {
-        question: "Do we need to change how our team works?",
-        answer:
-          "Usually very little. We automate the process you have, and tidy it up only where that helps.",
-      },
-      {
-        question: "Who looks after the automations?",
-        answer:
-          "We can, as part of ongoing support. They also live in your accounts with documentation, so you're never stuck.",
+          "Fixes, security monitoring, backups, and updates, within an agreed monthly scope. Anything beyond it waits for your approval.",
       },
     ],
   }),
@@ -370,15 +163,16 @@ export const ServiceLandingDetails = [
           "Key numbers are scattered, so decisions wait for someone to pull a report.",
       },
     ],
+    faqTopic: "custom software",
     builds: {
+      "Internal tools":
+        "Tools for quoting, scheduling, stock, or approvals, built around your process.",
       Dashboards:
         "Your key numbers in one place, up to date, instead of pulled together by hand.",
       Portals:
         "Secure places for customers, partners, or patients to log in and get what they need.",
-      "Internal applications":
-        "Tools for quoting, scheduling, stock, or approvals, built around your process.",
-      "SaaS products":
-        "From a first version to a product you can sell, built to grow.",
+      "Spreadsheet replacements":
+        "Reliable software in place of the spreadsheets you've outgrown, with one version of the truth.",
     },
     example: {
       kind: "Client portal",
@@ -416,7 +210,7 @@ export const ServiceLandingDetails = [
       {
         question: "Can you take over software another team built?",
         answer:
-          "Yes. That's part of our Run service: we review it, document it, and keep it working before building anything new.",
+          "Yes. That's our Take Over and Maintain service: we review it, document it, and keep it working before building anything new.",
       },
       {
         question: "What happens after launch?",
@@ -425,7 +219,163 @@ export const ServiceLandingDetails = [
       },
     ],
   }),
+
+  page("integrations-automation", {
+    hero: {
+      headingLead: "Your tools, connected.",
+      headingAccent: "Your busywork, automated.",
+      description:
+        "We connect your CRM, accounting, email, and spreadsheets so data moves on its own, then automate the follow-ups, approvals, campaigns, and reports your team does by hand. Nothing waits on someone remembering.",
+    },
+    problems: [
+      {
+        title: "The same data typed twice",
+        description:
+          "Orders, invoices, and customer details are copied between tools by hand.",
+      },
+      {
+        title: "Leads slip through",
+        description:
+          "Enquiries arrive by form, email, phone, and WhatsApp, and some never make it into the CRM.",
+      },
+      {
+        title: "Reports built every Monday",
+        description:
+          "Someone spends hours pulling numbers into a spreadsheet before anyone can decide anything.",
+      },
+    ],
+    faqTopic: "integrations and automation",
+    builds: {
+      "System integrations":
+        "Your CRM, accounting, store, and spreadsheets kept in step, with no copy-paste.",
+      "Workflow automation":
+        "Approvals, notifications, and hand-offs that run from start to finish on their own.",
+      "Sales and CRM automation":
+        "Every lead captured, scored, assigned, and followed up on time.",
+      "Marketing automation":
+        "Nurturing, campaigns, and customer journeys that run on the tools you already pay for.",
+    },
+    example: {
+      kind: "Order to accounts",
+      icon: "flow",
+      demo: {
+        window: "New order",
+        note: "No copy-paste",
+        rows: [
+          { label: "Order placed", value: "Online store" },
+          { label: "Invoice created", value: "In accounting" },
+          { label: "Stock updated", value: "Inventory sheet" },
+          { label: "Team notified", value: "Automatically" },
+        ],
+      },
+    },
+    tools: ["zapier", "make", "n8n", "hubspot", "quickbooks", "googlesheets"],
+    faq: [
+      {
+        question: "Zapier, Make, n8n, or custom code: which do you use?",
+        answer:
+          "Whichever fits the job and your budget. Simple flows often suit Zapier or Make, while heavier ones may need n8n or custom code. We explain the trade-off before we build.",
+      },
+      {
+        question: "Do we have to switch CRMs?",
+        answer:
+          "No. We work with the CRM you already use, such as HubSpot, GoHighLevel, or Zoho. If it isn't serving you, we'll say so, but the choice is yours.",
+      },
+      {
+        question: "What happens when an automation fails?",
+        answer:
+          "We add alerts, so failures are caught and fixed quickly instead of quietly losing data.",
+      },
+      {
+        question: "Who owns the automations once they're built?",
+        answer:
+          "You do. They run in your accounts, and we document how each one works in plain English.",
+      },
+    ],
+  }),
+
+  page("ai-systems", {
+    hero: {
+      headingLead: "Practical AI that",
+      headingAccent: "does real work.",
+      description:
+        "We build AI systems that read documents, answer questions, and route work, connected to your systems and following your rules. They take the repetitive load off your team, and people stay in charge of the decisions.",
+    },
+    problems: [
+      {
+        title: "The same questions, all day",
+        description:
+          "Your team answers the same enquiries every day instead of the ones that need them.",
+      },
+      {
+        title: "Documents typed in by hand",
+        description:
+          "Invoices, forms, and reports are read and re-keyed one at a time.",
+      },
+      {
+        title: "Knowledge stuck in people's heads",
+        description:
+          "When the one person who knows is away, the work waits for them.",
+      },
+    ],
+    faqTopic: "AI systems",
+    builds: {
+      "Document processing":
+        "Invoices, forms, and PDFs read, checked, and filed where they belong.",
+      "AI agents":
+        "Agents that answer enquiries, qualify leads, and book calls, day or night.",
+      "Internal assistants":
+        "An assistant that answers your team's questions from your own documents and policies.",
+      "Lead routing":
+        "New enquiries read, sorted, and sent to the right person straight away.",
+    },
+    example: {
+      kind: "Document processing",
+      icon: "ai",
+      demo: {
+        window: "Supplier invoice",
+        note: "Read in seconds",
+        rows: [
+          { label: "PDF arrives", value: "By email" },
+          { label: "AI reads it", value: "Supplier, amount, due date" },
+          { label: "Checked", value: "Matches the order" },
+          { label: "In accounts", value: "Ready to pay" },
+        ],
+      },
+    },
+    tools: ["whatsapp", "gmail", "hubspot", "googlesheets", "airtable", "n8n"],
+    faq: [
+      {
+        question: "Is our data used to train public AI models?",
+        answer:
+          "No. We use providers and settings that don't train on your data, and the AI can only reach the systems you approve.",
+      },
+      {
+        question: "What happens when the AI isn't sure?",
+        answer:
+          "It says so and hands the conversation to a person, with the context attached. We agree those limits with you before launch.",
+      },
+      {
+        question: "Can we see what the AI is doing?",
+        answer:
+          "Yes. Every conversation and action is logged, so you can review it and correct it.",
+      },
+      {
+        question: "What does it cost to run?",
+        answer:
+          "Running costs depend on how much it's used. We estimate them in your plan before we build, and show you the real numbers each month.",
+      },
+    ],
+  }),
 ];
+
+// Earlier service pages and the page that replaced each one
+export const SERVICE_MOVED = {
+  "sales-automation": "integrations-automation",
+  "marketing-automation": "integrations-automation",
+  "business-automation": "integrations-automation",
+  "ai-agents": "ai-systems",
+};
 
 export const findServiceLanding = (slug) =>
   ServiceLandingDetails.find((service) => service.slug === slug);

@@ -46,10 +46,14 @@ const OwnershipSecurity = lazy(
   () => import("../pages/ownership-security/OwnershipSecurity"),
 );
 const NotFound = lazy(() => import("../pages/not-found/NotFound"));
+const Book = lazy(() => import("../pages/book/Book"));
 
 const ProjectRoutes = () => {
   return (
     <Routes>
+      {/* Redirects to the booking page; no nav or footer */}
+      <Route path="/book" element={<Book />} />
+
       <Route element={<ProtectedLayout />}>
         <Route index element={<Home />} />
         <Route path="/home" element={<Navigate to="/" replace />} />

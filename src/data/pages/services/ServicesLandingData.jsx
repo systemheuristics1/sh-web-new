@@ -7,6 +7,13 @@ import { BOOKING_URL, HomeLandingData } from "../home/HomeLandingData";
 
 const [runCard, buildCard] = HomeLandingData.whatWeDo.cards;
 
+// The services (HomeLandingData.services), all shown as cards under the
+// Run / Build summary: the Run one also has a link under the Run section;
+// the Build ones are listed on the Build summary card
+const services = HomeLandingData.services.items;
+const runService = services.find((item) => item.group === "run");
+const buildServices = services.filter((item) => item.group === "build");
+
 // The tech review page
 const TECH_REVIEW_URL = "/tech-review";
 
@@ -42,7 +49,7 @@ export const ServicesLandingData = {
       kicker: "02 · Build",
       title: buildCard.title,
       summary: buildCard.summary,
-      items: HomeLandingData.services.items.map((item) => item.title),
+      items: buildServices.map((item) => item.title),
       linkLabel: "See Build services",
     },
   ],
@@ -61,6 +68,11 @@ export const ServicesLandingData = {
     nextLabel: "Next service",
     pauseLabel: "Pause the slideshow",
     playLabel: "Play the slideshow",
+    // Link to the Run service's own page, under the slideshow
+    more: runService && {
+      label: `More about ${runService.title}`,
+      href: `/services/${runService.slug}`,
+    },
     // Icons, in order: apps, bug, lock, server. Examples: the home page demos.
     items: runCard.items.map((item, i) => ({
       ...item,
@@ -74,7 +86,6 @@ export const ServicesLandingData = {
     headingAccent: "needs next.",
     description:
       "New tools, automations, and AI systems, shaped around how your team works and connected to the software you already use.",
-    // The service cards come from HomeLandingData.services
     practice: {
       eyebrow: "In practice",
       title: "What it looks like once it's built",

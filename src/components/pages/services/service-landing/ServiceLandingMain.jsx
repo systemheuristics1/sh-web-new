@@ -13,11 +13,13 @@ import ServiceLandingProblems from "./ServiceLandingProblems";
 import ServiceLandingRelated from "./ServiceLandingRelated";
 
 export default function ServiceLandingMain({ service }) {
+  // faqTopic: how the FAQ heading names the service (else its title)
+  const topic = service.faqTopic || service.title.toLowerCase();
   const faq = {
     eyebrow: ServiceLandingCommon.faq.eyebrow,
     headingLead: ServiceLandingCommon.faq.headingLead,
-    headingAccent: `${service.title.toLowerCase()}.`,
-    description: `Straight answers about ${service.title.toLowerCase()}, in plain English.`,
+    headingAccent: `${topic}.`,
+    description: `Straight answers about ${topic}, in plain English.`,
     items: service.faq,
   };
 
@@ -26,7 +28,7 @@ export default function ServiceLandingMain({ service }) {
     <div className={shared.page} key={service.slug}>
       <ServiceLandingHero service={service} />
       <ServiceLandingProblems service={service} />
-      <ServiceLandingBuild service={service} />
+      <ServiceLandingBuild service={service} copy={service.buildCopy} />
       <HomeHowItWorks />
       <HomeFaq data={faq} />
       <ServiceLandingRelated service={service} />

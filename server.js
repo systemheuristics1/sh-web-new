@@ -22,6 +22,13 @@ app.get('/home/', (req, res) => {
   res.redirect(301, '/');
 }); 
 
+// /book: straight to the booking page (temporary, so the link can change).
+// Keep in step with BOOKING_URL in src/data/pages/home/HomeLandingData.jsx
+const BOOKING_URL = 'https://cal.com/byshoaib/15min';
+app.get(['/book', '/book/'], (req, res) => {
+  res.redirect(302, BOOKING_URL);
+});
+
 // SEO: Redirect www to non-www
 app.use((req, res, next) => {
   const host = req.headers.host;

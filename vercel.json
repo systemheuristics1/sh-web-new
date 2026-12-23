@@ -2,6 +2,11 @@
   "rewrites": [{ "source": "/(.*)", "destination": "/" }],
   "redirects": [
     {
+      "source": "/book",
+      "destination": "https://cal.com/byshoaib/15min",
+      "permanent": false
+    },
+    {
       "source": "/home",
       "destination": "/",
       "permanent": true
