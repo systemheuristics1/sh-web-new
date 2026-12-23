@@ -82,6 +82,8 @@ const toItem = (p, i) => ({
   stack: (p.proposedSolution?.techStackUsed || [])
     .slice(0, 4)
     .map((t) => t.name),
+  // Every tool name, for the project directory's search
+  tools: (p.proposedSolution?.techStackUsed || []).map((t) => t.name),
   // Filter ids this project shows under
   kinds: FILTERS.filter((f) =>
     f.match ? (p.category || []).some((c) => f.match.test(c)) : true,
@@ -123,6 +125,37 @@ export const CaseStudiesPageData = {
     shownLabel: (shown, total) => `Showing ${shown} of ${total} projects`,
     clientLabel: "Client",
     stackLabel: "Built with",
+    readLabel: "Read the case study",
+    items,
+  },
+};
+
+// Project directory (/private-portfolio, redesign): every project on one
+// page, for sharing with a client directly. Not linked from the menus.
+export const PrivatePortfolioPageData = {
+  hero: {
+    eyebrow: "Project directory",
+    headingLead: "Every project,",
+    headingAccent: "in one place.",
+    description:
+      "A private collection of the systems we've built, from full platforms to focused automations, gathered for review and sharing.",
+    cta: { label: "Book a 15-minute intro", href: BOOKING_URL },
+    link: { label: "See featured case studies", href: "/case-study" },
+  },
+
+  directory: {
+    eyebrow: "All projects",
+    headingLead: "Browse the",
+    headingAccent: "full directory.",
+    description:
+      "Search by project, client or tool, or narrow it down by the kind of work. Pick a project to read the full case study.",
+    searchLabel: "Search projects",
+    searchPlaceholder: "Search by project, client or tool",
+    filterLabel: "Filter projects",
+    filters: CaseStudiesPageData.work.filters,
+    countLabel: (n) => (n === 1 ? "1 project" : `${n} projects`),
+    emptyText: "No projects match that search.",
+    clearLabel: "Clear search and filters",
     readLabel: "Read the case study",
     items,
   },

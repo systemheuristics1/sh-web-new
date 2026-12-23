@@ -7,28 +7,31 @@ import {
   Instagram,
 } from "lucide-react";
 import { Constants } from "../../../utils/global/Constants";
+import { HomeLandingData } from "../../pages/home/HomeLandingData";
 export const FooterData = {
   tagline:
     "Our mission is to leverage technical expertise and industry insight to craft custom software solutions that help clients thrive in a complex digital landscape.",
+  // SH Media (/media) is left out on purpose; the page still works by URL
   usefulLinks: [
     { name: "Home", href: "/" },
+    { name: "What We Do", href: "/what-we-do" },
     { name: "Services", href: "/services" },
     { name: "Industries", href: "/industries" },
+    { name: "Case Studies", href: "/case-study" },
+    { name: "How It Works", href: "/how-it-works" },
+    { name: "Ownership & Security", href: "/ownership-security" },
+    { name: "Tech Review", href: "/tech-review" },
     { name: "About", href: "/about-us" },
-    { name: "SH Media", href: "/media" },
     { name: "Careers", href: "/careers" },
+    { name: "FAQ", href: "/faq" },
     { name: "Contact", href: "/contact" },
   ],
-  servicesLinks: [
-    { name: "Generative AI", href: "/services/generative-ai" },
-    { name: "Language Processing", href: "/services/language-processing" },
-    { name: "Machine Learning", href: "/services/machine-learning" },
-    { name: "Computer Vision", href: "/services/computer-vision" },
-    { name: "Data Analytics", href: "/services/data-analytics" },
-    { name: "AI-Driven Security", href: "/services/ai-driven-security" },
-    { name: "Web Scraping", href: "/services/web-scraping" },
-    { name: "Web Automation", href: "/services/web-automation" },
-  ],
+  // The services on the Services page, in the same order (from the home
+  // page data), so a service added or renamed there shows here too
+  servicesLinks: HomeLandingData.services.items.map((item) => ({
+    name: item.title,
+    href: `/services/${item.slug}`,
+  })),
   contactLinks: [
     { icon: Phone, text: Constants?.company?.contactNo },
     { icon: Mail, text: Constants?.company?.email },

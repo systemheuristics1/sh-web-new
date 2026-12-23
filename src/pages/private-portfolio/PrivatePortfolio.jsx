@@ -1,8 +1,8 @@
-import PortfolioMain from "../../components/pages/portfolio/PortfolioMain";
+import PrivatePortfolioMain from "../../components/pages/portfolio/directory/PrivatePortfolioMain";
 
-// The full project directory keeps the previous case-study layout
+// Project directory: every project, in the redesign's look
 const PrivatePortfolio = () => {
-  return <PortfolioMain private={true} />;
+  return <PrivatePortfolioMain />;
 };
 
 export default PrivatePortfolio;

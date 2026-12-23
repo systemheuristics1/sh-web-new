@@ -3,8 +3,8 @@
 // filterable list of alternating rows with a "Load more" button, and the
 // home page's closing call to action. Copy:
 // data/pages/portfolio/CaseStudiesPageData.jsx; the projects come from
-// PortfolioData.jsx. The old project directory page (/private-portfolio)
-// still uses PortfolioMain.jsx.
+// PortfolioData.jsx. The project directory page (/private-portfolio) is
+// directory/PrivatePortfolioMain.jsx.
 import { CaseStudiesPageData } from "../../../data/pages/portfolio/CaseStudiesPageData";
 import HomeFinalCta from "../home/home-final-cta/HomeFinalCta";
 import shared from "../home/home-shared.module.css";

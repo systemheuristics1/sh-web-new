@@ -1,0 +1,290 @@
+/* Project directory (redesign). Colours are the theme roles from
+   home-shared.module.css (.page); corners use --radius. The filter chips and
+   picture frame come from ../landing/case-studies.module.css. */
+
+/* ---------- Search and filters ---------- */
+.tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: clamp(32px, 3.6vw, 48px);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(560px, 100%);
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow: 0 1px 2px rgba(0, 33, 58, 0.04);
+  color: var(--sh-muted);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.search:focus-within {
+  border-color: var(--sh-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sh-accent) 22%, transparent);
+}
+
+.search svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--sh-navy);
+  font: inherit;
+  font-size: 16px;
+}
+
+.search input::placeholder {
+  color: var(--sh-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.filters {
+  margin: 0;
+}
+
+.count {
+  margin: clamp(28px, 3vw, 40px) 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--sh-muted);
+}
+
+/* ---------- Project cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  box-shadow: 0 1px 2px rgba(0, 33, 58, 0.04);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.4s,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--sh-accent) 55%, var(--sh-border));
+  box-shadow:
+    0 1px 2px rgba(0, 33, 58, 0.04),
+    0 30px 60px -40px rgba(0, 33, 58, 0.45);
+  transform: translateY(-3px);
+}
+
+.card:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--sh-accent);
+  outline-offset: 3px;
+}
+
+.cardStage {
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--sh-border);
+}
+
+.card:hover .cardStage img {
+  transform: scale(1.04);
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: clamp(18px, 2vw, 24px);
+}
+
+.cardSector {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sh-muted);
+}
+
+.cardName {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(20px, 1.7vw, 23px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--sh-navy);
+}
+
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink:focus {
+  outline: none;
+}
+
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.cardClient {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--sh-navy);
+}
+
+.cardText {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sh-tint);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sh-navy);
+}
+
+.cardMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sh-navy);
+}
+
+.cardMore svg {
+  width: 17px;
+  height: 17px;
+  color: var(--sh-accent);
+  transition: transform 0.3s;
+}
+
+.card:hover .cardMore svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Nothing found ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding: clamp(32px, 4vw, 48px) 20px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--sh-border);
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.clear {
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sh-navy);
+  color: var(--sh-surface);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear:focus-visible {
+  outline: 2px solid var(--sh-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Breakpoints ---------- */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardMore svg,
+  .search {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .card:hover .cardStage img {
+    transform: none;
+  }
+}
