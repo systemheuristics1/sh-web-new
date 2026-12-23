@@ -2,7 +2,7 @@
 // ScrollTrigger is dynamically imported so it does not block the first Home LCP paint.
 
 import { useLayoutEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 
 const importScrollTrigger = async () => {
@@ -25,7 +25,7 @@ const runAfterPaint = (callback) => {
 
 export default function LenisScrollSync() {
   const lenis = useLenis();
-  const location = useLocation();
+  const pathname = usePathname();
   const scrollTriggerRef = useRef(null);
   const hasMountedRouteRef = useRef(false);
 
@@ -107,7 +107,7 @@ export default function LenisScrollSync() {
       window.clearTimeout(timerOne);
       window.clearTimeout(timerTwo);
     };
-  }, [location.pathname, location.search, lenis]);
+  }, [pathname, lenis]);
 
   useLayoutEffect(() => {
     if (!lenis) return undefined;

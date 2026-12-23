@@ -1,5 +1,8 @@
+"use client";
+
 import { forwardRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   PAGE_REVEAL_NAV_DELAY,
   PAGE_REVEAL_START_EVENT,
@@ -19,6 +22,8 @@ const isInternalHref = (href) => {
 
 const normalizePath = (value = "") => value.replace(/\/$/, "") || "/";
 
+// Site pages open through the Next router (prefetched, no full reload); hash,
+// external, mailto/tel links and links with a target stay plain <a> links.
 const AppLink = forwardRef(
   (
     {
@@ -33,21 +38,37 @@ const AppLink = forwardRef(
     },
     ref,
   ) => {
-    const navigate = useNavigate();
-    const location = useLocation();
+    const router = useRouter();
     const destination = to || href || "#";
     const shouldUseRouter = isInternalHref(destination) && !target;
+
+    if (!shouldUseRouter) {
+      return (
+        <a
+          ref={ref}
+          href={destination}
+          target={target}
+          className={className}
+          onClick={onClick}
+          {...props}
+        >
+          {children}
+        </a>
+      );
+    }
 
     const handleClick = (event) => {
       onClick?.(event);
       if (event.defaultPrevented) return;
-      if (!shouldUseRouter) return;
       if (event.button !== 0 || isModifiedClick(event)) return;
 
+      // Navigate ourselves, a moment after the page-reveal event
       event.preventDefault();
 
-      const currentUrl = `${location.pathname}${location.search}${location.hash}`;
-      const isSameDestination = normalizePath(currentUrl) === normalizePath(destination);
+      const { pathname, search, hash } = window.location;
+      const currentUrl = `${pathname}${search}${hash}`;
+      const isSameDestination =
+        normalizePath(currentUrl) === normalizePath(destination);
 
       if (isSameDestination) {
         try {
@@ -61,21 +82,22 @@ const AppLink = forwardRef(
       window.dispatchEvent(new CustomEvent(PAGE_REVEAL_START_EVENT));
 
       window.setTimeout(() => {
-        navigate(destination, { replace });
+        if (replace) router.replace(destination);
+        else router.push(destination);
       }, PAGE_REVEAL_NAV_DELAY);
     };
 
     return (
-      <a
+      <Link
         ref={ref}
         href={destination}
-        target={target}
+        replace={replace}
         className={className}
         onClick={handleClick}
         {...props}
       >
         {children}
-      </a>
+      </Link>
     );
   },
 );
