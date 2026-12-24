@@ -308,7 +308,16 @@ npm run start    # http://localhost:5000
 Environment variables go in `.env.local` (not committed). Copy
 `.env.example` and fill it in: booking link (`BOOKING_CALENDAR_LINK`, the only
 place it is set), Google SMTP (`SMTP_*`, a Gmail app password), the addresses
-that receive form emails, and the Cloudflare Turnstile keys.
+that receive form emails, and the Cloudflare Turnstile keys. Optional:
+Google Analytics 4 (`NEXT_PUBLIC_GA_MEASUREMENT_ID`), Microsoft Clarity
+(`NEXT_PUBLIC_CLARITY_PROJECT_ID`) and Bing Webmaster Tools verification
+(`BING_SITE_VERIFICATION`); each loads only when its value is set.
+
+SEO and AI visibility: page titles, descriptions and JSON-LD come from
+`src/components/seo/Seo.jsx`; `sitemap.xml` and `llms-full.txt` are built from
+the page data (`src/app/sitemap.js`, `src/app/llms-full.txt/route.js`);
+`public/robots.txt` and `public/llms.txt` are edited by hand. The Guides
+(`/guides`) are in `src/data/pages/guides/GuidesData.jsx`.
 
 Forms send email through Google SMTP from the server (`src/app/api/contact`,
 `src/app/api/newsletter`), with an automatic reply to the visitor. The email

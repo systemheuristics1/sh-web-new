@@ -23,7 +23,7 @@ export const OgData = [
     slug: "careers",
     title: "Careers at System Heuristics | Software & AI Roles",
     description:
-      "Explore career opportunities at System Heuristics for developers, designers, automation builders, and technology professionals working on custom software and AI solutions.",
+      "Career opportunities at System Heuristics for developers, designers, and automation builders working on custom software and AI systems for growing businesses.",
     canonicalUrl: "https://www.systemheuristics.com/careers",
     ogType: "website",
     keywords:
@@ -33,7 +33,7 @@ export const OgData = [
     slug: "contact",
     title: "Contact System Heuristics | Tell Us What's on Your Plate",
     description:
-      "Tell us about the software, tools, or AI ideas on your plate. A real person replies, or book a 15-minute intro with the team.",
+      "Tell System Heuristics about the software, tools, or AI ideas on your plate. A real person replies, or you can book a 15-minute intro with the team.",
     canonicalUrl: "https://www.systemheuristics.com/contact",
     ogType: "website",
     keywords:
@@ -81,7 +81,7 @@ export const OgData = [
   },
   {
     slug: "industries",
-    title: "Industries | Software & Automation for Healthcare, Construction & Education",
+    title: "Industries | Healthcare, Construction & Education Software",
     description:
       "Different industries, the same tech headaches. See how we connect tools, automate admin, and add practical AI for healthcare, construction, and education teams.",
     canonicalUrl: "https://www.systemheuristics.com/industries",
@@ -123,7 +123,7 @@ export const OgData = [
     slug: "ownership-security",
     title: "Ownership & Security | Your Code, Accounts, and Data in Your Name",
     description:
-      "Your code, accounts, billing, and data stay in your name, protected while we run them. If we part ways, everything you own leaves with you.",
+      "Your code, accounts, billing, and data stay in your name, protected while we run them. If we ever part ways, everything you own leaves with you.",
     canonicalUrl: "https://www.systemheuristics.com/ownership-security",
     ogType: "website",
     keywords:
@@ -143,7 +143,7 @@ export const OgData = [
     slug: "faq",
     title: "FAQ | Straight Answers About Working With System Heuristics",
     description:
-      "Straight answers to the questions small business owners ask most: contracts, time zones, ownership, support, and how we work.",
+      "Straight answers to the questions small business owners ask System Heuristics most: contracts, time zones, ownership of your code, support, and how we work.",
     canonicalUrl: "https://www.systemheuristics.com/faq",
     ogType: "website",
     keywords:

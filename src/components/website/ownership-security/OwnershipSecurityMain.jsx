@@ -4,6 +4,7 @@
 import { TopicPagesData } from "../../../data/pages/topics/TopicPagesData";
 import HomeFinalCta from "../home/home-final-cta/HomeFinalCta";
 import HomeOwnership from "../home/home-ownership/HomeOwnership";
+import { GuideLinks } from "../guides/GuideSections";
 import shared from "../home/home-shared.module.css";
 import { TopicCards, TopicChecklist, TopicHero } from "../topics/TopicSections";
 
@@ -16,6 +17,7 @@ const OwnershipSecurityMain = () => {
       <HomeOwnership />
       <TopicCards id="security" data={data.security} />
       <TopicChecklist id="leaving" data={data.leaving} />
+      <GuideLinks page="/ownership-security" />
       <HomeFinalCta />
     </div>
   );

@@ -1,6 +1,6 @@
 // /sitemap.xml, built from the same data as the pages, so new services,
 // industries and case studies are listed without editing this file.
-// Pages kept off the menus on purpose (SH Media, Careers) are left out.
+// SH Media is kept off the menus on purpose, so it is left out.
 
 import { ServiceLandingDetails } from "../data/pages/services/ServiceLandingDetailsData";
 import { IndustryLandingDetails } from "../data/pages/industries/IndustryLandingDetailsData";
@@ -31,6 +31,7 @@ export default function sitemap() {
     page("/ownership-security", 0.8),
     page("/tech-review", 0.8),
     page("/about-us", 0.8),
+    page("/careers", 0.5),
     page("/faq", 0.7),
     page("/guides", 0.7),
     page("/contact", 0.8),

@@ -4,6 +4,7 @@
 
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import RootProviders from "../utils/layout/RootProviders";
+import Analytics from "../components/seo/Analytics";
 import { SAVED_STYLE_SCRIPT } from "../utils/global/siteStyle";
 import "../globals.css";
 
@@ -23,7 +24,13 @@ export const metadata = {
     "System Heuristics, external tech team, software maintenance, take over existing software, custom software development, internal tools, business automation, AI systems",
   authors: [{ name: "System Heuristics" }],
   robots: "index,follow",
-  verification: { google: "br2IDEsEOGnMfp-l0IQVJXuunr5q-mGucJ4vQtHhhGs" },
+  // Google Search Console; Bing Webmaster Tools when BING_SITE_VERIFICATION is set
+  verification: {
+    google: "br2IDEsEOGnMfp-l0IQVJXuunr5q-mGucJ4vQtHhhGs",
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+      : {}),
+  },
   appleWebApp: { capable: true, statusBarStyle: "black-translucent" },
   icons: {
     icon: [
@@ -102,6 +109,7 @@ export default function RootLayout({ children }) {
             <div className="app">{children}</div>
           </RootProviders>
         </AppRouterCacheProvider>
+        <Analytics />
       </body>
     </html>
   );

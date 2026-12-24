@@ -1,4 +1,4 @@
-import { GuidesCommon } from "../../../data/pages/guides/GuidesData";
+import { GuidesCommon, guidesOn } from "../../../data/pages/guides/GuidesData";
 import AppLink from "../../ui/app-link/AppLink";
 import Eyebrow from "../../ui/eyebrow/Eyebrow";
 import PillButton from "../../ui/pill-button/PillButton";
@@ -159,12 +159,18 @@ export function GuideArticle({ guide }) {
             )}
           </Reveal>
         ))}
-        {guide.updated && (
-          <p className={styles.updated}>
-            {GuidesCommon.updatedLabel}:{" "}
-            <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>
-          </p>
-        )}
+        <p className={styles.updated}>
+          <AppLink href={GuidesCommon.byline.href} rel="author">
+            {GuidesCommon.byline.label}
+          </AppLink>
+          {guide.updated && (
+            <>
+              {" · "}
+              {GuidesCommon.updatedLabel}:{" "}
+              <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>
+            </>
+          )}
+        </p>
       </div>
     </article>
   );
@@ -207,6 +213,38 @@ export function GuideRelated({ guide }) {
           </Reveal>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/* "Guides" block on a service or topic page: the guides listed for that
+   page in GUIDES_ON, and a link to all guides */
+export function GuideLinks({ page }) {
+  const guides = guidesOn(page);
+  if (!guides.length) return null;
+  const { links } = GuidesCommon;
+
+  return (
+    <section id="guides" className={`${shared.wrap} ${shared.sec}`}>
+      <Head data={links} />
+      <ul className={styles.related}>
+        {guides.map((guide, i) => (
+          <Reveal as="li" key={guide.slug} delay={i + 1}>
+            <AppLink
+              href={`/guides/${guide.slug}`}
+              className={styles.relatedLink}
+            >
+              {guide.question}
+              <Icon name="arrow" width={2.2} />
+            </AppLink>
+          </Reveal>
+        ))}
+      </ul>
+      <p className={styles.allGuides}>
+        <AppLink href={GuidesCommon.breadcrumb.href} className={shared.tlink}>
+          {links.allLabel}
+        </AppLink>
+      </p>
     </section>
   );
 }

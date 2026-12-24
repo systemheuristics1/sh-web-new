@@ -93,7 +93,12 @@ export function CaseHero({ data, back, book, liveLabel, demoLabel }) {
           className={`${styles.showcase} ${hero.ld}`}
           style={{ animationDelay: ".5s" }}
         >
-          <Stage src={data.image} className={styles.showcaseStage} eager />
+          <Stage
+            src={data.image}
+            className={styles.showcaseStage}
+            eager
+            alt={data.name ? `${data.name}: screens from the project` : ""}
+          />
         </div>
       </div>
     </section>

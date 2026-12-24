@@ -1,12 +1,13 @@
 # Robots.txt for System Heuristics
+# Search engines, AI answer engines and AI agents are all welcome: the goal
+# is to be found, read and cited. Only the form endpoints are kept out.
+# Re-check the AI user-agent list every quarter; new bots appear regularly.
 
 User-agent: *
 Allow: /
-
-# Form endpoints, not pages
 Disallow: /api/
 
-# Major search engines
+# Traditional search engines
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
@@ -15,7 +16,15 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 
-# AI and answer-engine crawlers
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+# OpenAI (training, ChatGPT Search, and pages users open in ChatGPT)
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
@@ -28,15 +37,16 @@ User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
 
-User-agent: CCBot
-Allow: /
-Disallow: /api/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-
+# Anthropic (training, Claude search, and pages users open in Claude)
 User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
 Allow: /
 Disallow: /api/
 
@@ -44,7 +54,35 @@ User-agent: anthropic-ai
 Allow: /
 Disallow: /api/
 
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# Google Gemini and AI Overviews training (does not affect Google Search)
 User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+# Apple Intelligence training
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+# Other AI assistants and answer engines
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /api/
 
@@ -52,7 +90,16 @@ User-agent: FacebookBot
 Allow: /
 Disallow: /api/
 
-# AI-readable site summary
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+
+# AI-readable site summary and full content
 # https://www.systemheuristics.com/llms.txt
+# https://www.systemheuristics.com/llms-full.txt
 
 Sitemap: https://www.systemheuristics.com/sitemap.xml

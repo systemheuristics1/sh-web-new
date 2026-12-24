@@ -6,6 +6,7 @@ import { ServiceLandingCommon } from "../../../../data/pages/services/ServiceLan
 import HomeFaq from "../../home/home-faq/HomeFaq";
 import HomeFinalCta from "../../home/home-final-cta/HomeFinalCta";
 import HomeHowItWorks from "../../home/home-how-it-works/HomeHowItWorks";
+import { GuideLinks } from "../../guides/GuideSections";
 import shared from "../../home/home-shared.module.css";
 import ServiceLandingBuild from "./ServiceLandingBuild";
 import ServiceLandingHero from "./ServiceLandingHero";
@@ -31,6 +32,7 @@ export default function ServiceLandingMain({ service }) {
       <ServiceLandingBuild service={service} copy={service.buildCopy} />
       <HomeHowItWorks />
       <HomeFaq data={faq} />
+      <GuideLinks page={`/services/${service.slug}`} />
       <ServiceLandingRelated service={service} />
       <HomeFinalCta />
     </div>

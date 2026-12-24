@@ -20,7 +20,9 @@ import styles from "./case-studies.module.css";
 /* A project picture shown whole (the pictures are cut-out collages of
    different shapes), centred on a soft dotted backdrop. Hides itself if the
    picture fails to load. Also used by the case study page. */
-export function Stage({ src, className = "", eager = false }) {
+// `alt` describes the picture where it stands alone (the case study hero);
+// next to the project's name it stays empty, so it isn't read twice
+export function Stage({ src, className = "", eager = false, alt = "" }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) return null;
 
@@ -28,7 +30,7 @@ export function Stage({ src, className = "", eager = false }) {
     <span className={`${styles.stage} ${className}`}>
       <img
         src={src}
-        alt=""
+        alt={alt}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
         onError={() => setFailed(true)}

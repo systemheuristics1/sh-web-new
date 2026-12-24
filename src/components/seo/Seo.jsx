@@ -13,6 +13,7 @@ import { HomeLandingData } from "../../data/pages/home/HomeLandingData";
 import { AboutPageData } from "../../data/pages/about-us/AboutUsData";
 import { getCaseStudy } from "../../data/pages/portfolio/CaseStudyDetailData";
 import { Guides, findGuide } from "../../data/pages/guides/GuidesData";
+import { TopicPagesData } from "../../data/pages/topics/TopicPagesData";
 
 const SITE_URL = "https://www.systemheuristics.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/system-heuristics-og.png`;
@@ -21,6 +22,41 @@ const COMPANY_NAME = "System Heuristics";
 // Answers still holding a design placeholder such as "[your response time]"
 // stay out of the structured data until the real wording is filled in
 const hasPlaceholder = (value = "") => /\[[^\]]+\]/.test(String(value));
+
+// Search results show about 60 characters of a title: a longer title drops
+// the " | System Heuristics" ending (the brand is still in the page's
+// structured data and site name)
+const TITLE_LIMIT = 60;
+const BRAND_SUFFIX = ` | ${COMPANY_NAME}`;
+const fitTitle = (title = "") =>
+  title.length > TITLE_LIMIT && title.endsWith(BRAND_SUFFIX)
+    ? title.slice(0, -BRAND_SUFFIX.length)
+    : title;
+
+// The logo as an image object, for the organisation and article publisher
+const LOGO = {
+  "@type": "ImageObject",
+  "@id": `${SITE_URL}#logo`,
+  url: `${SITE_URL}/logo.svg`,
+  contentUrl: `${SITE_URL}/logo.svg`,
+  caption: COMPANY_NAME,
+};
+
+// Step-by-step pages, marked up as HowTo: the three steps of working
+// together, and the three steps of the tech review
+const buildHowTo = (canonicalUrl, name, description, steps) => ({
+  "@type": "HowTo",
+  "@id": `${canonicalUrl}#howto`,
+  name,
+  description,
+  step: steps.map((step, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: step.name,
+    text: step.text,
+    url: `${canonicalUrl}#${step.anchor || "steps"}`,
+  })),
+});
 
 // Pages that show the home page FAQ (HomeLandingData.faq)
 const HOME_FAQ_PAGES = ["", "faq", "how-it-works"];
@@ -55,7 +91,10 @@ const stripMarkdown = (value = "") =>
     .replace(/`{1,3}[^`]*`{1,3}/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/[#>*_~|-]+/g, " ")
+    .replace(/[#>*_~|]+/g, " ")
+    // list dashes and dashes between words, but not hyphens inside words
+    // such as "e-commerce"
+    .replace(/(^|\s)[-–—]+(?=\s|$)/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -231,9 +270,10 @@ const buildRouteSchema = ({ routeEntity, normalizedPathname, canonicalUrl, seoDa
       breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
     };
 
+    // How it works also carries a HowTo (below)
     // The FAQ page is itself the FAQPage; the home and How it works pages
     // carry the same questions as a separate FAQPage node
-    if (HOME_FAQ_PAGES.includes(slug)) {
+    if (HOME_FAQ_PAGES.includes(slug) && slug !== "how-it-works") {
       const faq = buildFaqSchema(HomeLandingData.faq?.items, canonicalUrl, COMPANY_NAME);
       if (faq && slug === "faq") {
         return [{ ...webPage, mainEntity: faq.mainEntity }];
@@ -256,6 +296,38 @@ const buildRouteSchema = ({ routeEntity, normalizedPathname, canonicalUrl, seoDa
             })),
           },
         },
+      ];
+    }
+
+    if (slug === "how-it-works") {
+      const { hero, steps } = TopicPagesData.howItWorks;
+      const howTo = buildHowTo(
+        canonicalUrl,
+        "How working with System Heuristics works",
+        hero.description,
+        steps.items.map((step) => ({
+          name: step.title,
+          text: step.text,
+        })),
+      );
+      const faq = buildFaqSchema(HomeLandingData.faq?.items, canonicalUrl, COMPANY_NAME);
+      return [webPage, howTo, faq].filter(Boolean);
+    }
+
+    if (slug === "tech-review") {
+      const { hero } = TopicPagesData.techReview;
+      return [
+        webPage,
+        buildHowTo(
+          canonicalUrl,
+          "How the System Heuristics tech review works",
+          hero.description,
+          HomeLandingData.review.steps.map((step) => ({
+            name: step.title,
+            text: step.text,
+            anchor: "review",
+          })),
+        ),
       ];
     }
 
@@ -418,7 +490,7 @@ const buildOrganization = () => {
     "@id": `${SITE_URL}#organization`,
     name: COMPANY_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.svg`,
+    logo: LOGO,
     image: DEFAULT_OG_IMAGE,
     slogan: "Your external tech team",
     description:
@@ -538,11 +610,23 @@ const getSeoData = ({ normalizedPathname, routeEntity }) => {
 
   if (routeEntity?.type === "case-study") {
     const project = routeEntity.item;
+    const summary =
+      project?.display?.description || project?.banner?.description ||
+      "View a System Heuristics software development case study.";
     return {
-      title: `${project.projectName} Case Study | ${COMPANY_NAME}`,
+      // A long project name drops the "Case Study" ending too (fitTitle
+      // drops the brand)
+      title:
+        `${project.projectName} Case Study`.length > TITLE_LIMIT
+          ? project.projectName
+          : `${project.projectName} Case Study | ${COMPANY_NAME}`,
+      // Short summaries name the company, so the snippet runs 140 to 160
+      // characters and says who did the work
       description: truncate(
-        project?.display?.description || project?.banner?.description ||
-          "View a System Heuristics software development case study.",
+        stripMarkdown(summary).length < 140
+          ? `${stripMarkdown(summary).replace(/\.?$/, ".")} A case study by ${COMPANY_NAME}.`
+          : summary,
+        160,
       ),
       keywords: `${project.projectName}, case study, software development case study, AI automation case study, System Heuristics`,
       canonicalUrl: buildCanonicalUrl(normalizedPathname),
@@ -602,6 +686,7 @@ export const getPageSeo = (pathname = "/") => {
     ...(data || {}),
     canonicalUrl: buildCanonicalUrl(normalizedPathname),
   };
+  seoData.title = fitTitle(seoData.title);
 
   const structuredData = buildStructuredData({
     normalizedPathname,

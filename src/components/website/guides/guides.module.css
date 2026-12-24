@@ -302,6 +302,21 @@
   transform: translateX(4px);
 }
 
+.allGuides {
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  text-align: center;
+}
+
+.updated a {
+  color: var(--sh-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.updated a:hover {
+  color: var(--color-primary);
+}
+
 .updated {
   margin: clamp(36px, 4vw, 52px) 0 0;
   font-size: 14px;

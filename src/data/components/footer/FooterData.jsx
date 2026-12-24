@@ -11,8 +11,7 @@ import { HomeLandingData } from "../../pages/home/HomeLandingData";
 export const FooterData = {
   tagline:
     "Our mission is to leverage technical expertise and industry insight to craft custom software solutions that help clients thrive in a complex digital landscape.",
-  // SH Media (/media) and Careers (/careers) are left out on purpose; the
-  // pages still work by URL
+  // SH Media (/media) is left out on purpose; the page still works by URL
   usefulLinks: [
     { name: "Home", href: "/" },
     { name: "What We Do", href: "/what-we-do" },
@@ -23,7 +22,7 @@ export const FooterData = {
     { name: "Ownership & Security", href: "/ownership-security" },
     { name: "Tech Review", href: "/tech-review" },
     { name: "About", href: "/about-us" },
-    // { name: "Careers", href: "/careers" },
+    { name: "Careers", href: "/careers" },
     { name: "FAQ", href: "/faq" },
     { name: "Guides", href: "/guides" },
     { name: "Contact", href: "/contact" },

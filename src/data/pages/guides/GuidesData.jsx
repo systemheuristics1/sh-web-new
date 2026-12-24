@@ -36,6 +36,15 @@ export const GuidesCommon = {
   },
   updatedLabel: "Last updated",
   readLabel: "Read the guide",
+  // Shown above the last-updated date on every guide
+  byline: { label: "By the System Heuristics team", href: "/about-us" },
+  // The "Guides" block on other pages (GUIDES_ON below)
+  links: {
+    eyebrow: "Guides",
+    headingLead: "Questions owners",
+    headingAccent: "ask first.",
+    allLabel: "See all guides",
+  },
 };
 
 export const Guides = [
@@ -396,7 +405,7 @@ export const Guides = [
     headingLead: "What does a",
     headingAccent: "tech review include?",
     answer:
-      "A tech review is a hands-on check of your software, security, and bottlenecks that ends in a written, plain-English plan. Ours takes 5 working days, and the plan is yours to keep, whether or not we work together.",
+      "A tech review is a hands-on check of your software, security, and bottlenecks that ends in a written, plain-English plan. A System Heuristics tech review takes 5 working days, and the plan is yours to keep, whether or not you work with us.",
     link: { label: "See the tech review", href: "/tech-review" },
     metaTitle: "What Does a Tech Review Include? Areas, Steps & Plan",
     metaDescription:
@@ -475,3 +484,52 @@ export const GuidesIndexData = {
 };
 
 export const findGuide = (slug) => Guides.find((guide) => guide.slug === slug);
+
+// Guides linked from other pages, by page path: each service and topic page
+// links to the guides that answer its buyers' questions, and each guide
+// links back (its "Read next" list)
+export const GUIDES_ON = {
+  "/services/take-over": [
+    "take-over-app-developer-left",
+    "cost-to-maintain-custom-app",
+    "own-your-code",
+  ],
+  "/services/custom-software": [
+    "own-your-code",
+    "agency-vs-freelancer-vs-in-house",
+    "cost-to-maintain-custom-app",
+  ],
+  "/services/integrations-automation": [
+    "agency-vs-freelancer-vs-in-house",
+    "own-your-code",
+    "what-a-tech-review-includes",
+  ],
+  "/services/ai-systems": [
+    "what-a-tech-review-includes",
+    "agency-vs-freelancer-vs-in-house",
+    "own-your-code",
+  ],
+  "/tech-review": [
+    "what-a-tech-review-includes",
+    "take-over-app-developer-left",
+    "cost-to-maintain-custom-app",
+  ],
+  "/ownership-security": [
+    "own-your-code",
+    "take-over-app-developer-left",
+    "agency-vs-freelancer-vs-in-house",
+  ],
+  "/how-it-works": [
+    "what-a-tech-review-includes",
+    "agency-vs-freelancer-vs-in-house",
+    "cost-to-maintain-custom-app",
+  ],
+  "/faq": [
+    "take-over-app-developer-left",
+    "cost-to-maintain-custom-app",
+    "own-your-code",
+  ],
+};
+
+export const guidesOn = (path) =>
+  (GUIDES_ON[path] || []).map(findGuide).filter(Boolean);

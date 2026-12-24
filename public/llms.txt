@@ -49,5 +49,6 @@
 
 - [Full site content](https://www.systemheuristics.com/llms-full.txt): services, industries, how it works, FAQ, guides, and case studies as plain text
 - [Project directory](https://www.systemheuristics.com/private-portfolio): every project on one page
+- [Careers](https://www.systemheuristics.com/careers): open roles at System Heuristics
 - [Privacy Policy](https://www.systemheuristics.com/privacy-policy)
 - [Terms and Conditions](https://www.systemheuristics.com/terms-and-conditions)
